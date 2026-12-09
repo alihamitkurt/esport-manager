@@ -6,8 +6,8 @@
   --bozok-bg-secondary: #111318;
   --bozok-bg-card: #17191f;
   --bozok-border: #292c34;
-  --bozok-primary: #d62835;
-  --bozok-primary-hover: #f03b48;
+  --bozok-primary: #c9a646;
+  --bozok-primary-hover: #e8d28a;
   --bozok-text: #f5f5f5;
   --bozok-muted: #9297a3;
   --theme-bg-app: var(--bozok-bg);
@@ -15,26 +15,26 @@
   --theme-bg-card: var(--bozok-bg-card);
   --theme-bg-inner: #0d0f14;
   --theme-border-base: var(--bozok-border);
-  --theme-accent-100: #ffe4e6;
-  --theme-accent-200: #fecdd3;
-  --theme-accent-300: #fda4af;
-  --theme-accent-400: #fb7185;
-  --theme-accent-500: #f43f5e;
-  --theme-accent-600: #e11d48;
-  --theme-accent-700: #d62835;
-  --theme-accent-800: #9f1239;
-  --theme-accent-900: #881337;
-  --theme-accent-950: #4c0519;
-  --theme-primary: #d62835;
-  --theme-hover: #f03b48;
-  --theme-rgb: 244 63 94;
+  --theme-accent-100: #fff8df;
+  --theme-accent-200: #f6e8b8;
+  --theme-accent-300: #ead48b;
+  --theme-accent-400: #dfbf62;
+  --theme-accent-500: #c9a646;
+  --theme-accent-600: #b58f2e;
+  --theme-accent-700: #a98526;
+  --theme-accent-800: #80621c;
+  --theme-accent-900: #624a17;
+  --theme-accent-950: #3b2b0d;
+  --theme-primary: #a98526;
+  --theme-hover: #b58f2e;
+  --theme-rgb: 201 166 70;
   --accent-contrast-text: #ffffff;
   --accent-hover-contrast-text: #ffffff;
   --accent-tint-contrast-text: #ffffff;
   --accent-deep-contrast-text: #ffffff;
-  --accent-tint-15: rgb(244 63 94 / 15%);
-  --accent-tint-20: rgb(244 63 94 / 20%);
-  --accent-outline: #fda4af;
+  --accent-tint-15: rgb(201 166 70 / 15%);
+  --accent-tint-20: rgb(201 166 70 / 20%);
+  --accent-outline: #ead48b;
 }
 
 @theme inline {
@@ -195,8 +195,8 @@
   @layer utilities {
     .bozok-arena {
       background:
-        radial-gradient(ellipse at 74% 32%, rgb(214 40 53 / 24%), transparent 37%),
-        radial-gradient(ellipse at 92% 78%, rgb(240 59 72 / 12%), transparent 36%),
+        radial-gradient(ellipse at 74% 32%, rgb(201 166 70 / 22%), transparent 37%),
+        radial-gradient(ellipse at 92% 78%, rgb(232 210 138 / 10%), transparent 36%),
         linear-gradient(118deg, #0b0c0f 8%, #111318 52%, #17191f 100%);
     }
 
