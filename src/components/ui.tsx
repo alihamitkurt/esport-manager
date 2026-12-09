@@ -154,23 +154,23 @@ export const DataTable = <T,>({
   rowKey: (row: T) => React.Key;
   caption: string;
 }) => (
-  <div className="overflow-x-auto rounded-xl border border-bozok-border">
-    <table className="w-full border-collapse text-left text-sm">
+  <div className="arena-data-table-wrap overflow-x-auto rounded-2xl border border-bozok-border bg-bozok-card shadow-xl shadow-black/10">
+    <table className="arena-data-table w-full min-w-[680px] border-collapse text-left text-sm">
       <caption className="sr-only">{caption}</caption>
-      <thead className="bg-bozok-secondary text-xs uppercase tracking-wide text-bozok-muted">
+      <thead>
         <tr>
           {columns.map((column) => (
-            <th key={column.id} scope="col" className={`px-4 py-3 font-semibold ${column.className || ''}`}>
+            <th key={column.id} scope="col" className={`px-5 py-4 font-extrabold ${column.className || ''}`}>
               {column.header}
             </th>
           ))}
         </tr>
       </thead>
-      <tbody className="divide-y divide-bozok-border bg-bozok-card">
+      <tbody>
         {rows.map((row) => (
-          <tr key={rowKey(row)} className="text-bozok-text">
+          <tr key={rowKey(row)}>
             {columns.map((column) => (
-              <td key={column.id} className={`px-4 py-3 ${column.className || ''}`}>
+              <td key={column.id} className={`px-5 py-4 ${column.className || ''}`}>
                 {column.render(row)}
               </td>
             ))}
