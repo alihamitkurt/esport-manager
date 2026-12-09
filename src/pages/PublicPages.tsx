@@ -135,9 +135,9 @@ export const PublicPlayersPage: React.FC = () => {
       {(profiles.length > 0 || players.length > 0) && (
         <PublicSearchInput value={search} onChange={setSearch} placeholder="Oyuncu, kullanıcı adı veya oyun ara..." />
       )}
-      <section aria-labelledby="community-player-profiles">
+      <section aria-labelledby="public-player-profiles">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 id="community-player-profiles" className="text-xl font-black text-bozok-text">Topluluk oyuncuları</h2>
+          <h2 id="public-player-profiles" className="text-xl font-black text-bozok-text">Oyuncu profilleri</h2>
           <Badge>{filteredProfiles.length} / {profiles.length} profil</Badge>
         </div>
         {loadingProfiles ? (
@@ -386,7 +386,7 @@ export const PublicTeamsPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-      <PageHeading eyebrow="Takım kadroları" title="Takımlar" description="Toplulukta yayımlanan rekabetçi kadroları keşfet." />
+      <PageHeading eyebrow="Takım kadroları" title="Takımlar" description="Yayımlanan rekabetçi takım kadrolarını keşfet." />
       {loading ? <LoadingState label="Takımlar yükleniyor..." /> : error ? (
         <Card className="p-5"><p role="alert" className="text-sm text-red-300">{error}</p></Card>
       ) : hasTeams ? (
@@ -1003,7 +1003,7 @@ export const PublicEventsPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <PageHeading
-        eyebrow="Topluluk takvimi"
+        eyebrow="Organizasyon takvimi"
         title="Etkinlikler"
         description="Katılımcı organizasyonların kampüs buluşmaları ve e-spor etkinlikleri."
       />
@@ -1039,7 +1039,7 @@ export const PublicEventsPage: React.FC = () => {
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="rounded-lg bg-bozok-primary/10 px-3 py-1 text-xs font-bold text-bozok-primary">
-                      {event.university_name || 'Topluluk etkinliği'}
+                      {event.university_name || 'Platform etkinliği'}
                     </span>
                     <span className="text-xs text-bozok-muted">
                       {new Date(event.starts_at).toLocaleDateString('tr-TR', { dateStyle: 'medium' })}
@@ -1106,7 +1106,7 @@ export const PublicAboutPage: React.FC = () => (
       <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Users className="h-6 w-6" /></div>
       <h2 className="mt-5 text-xl font-black text-bozok-text">Birlikte oynuyor, birlikte gelişiyoruz.</h2>
       <p className="mt-3 text-sm leading-7 text-bozok-muted">
-        {PLATFORM_BRAND.name}, üniversitelerin ve e-spor topluluklarının oyuncu
+        {PLATFORM_BRAND.name}, üniversitelerin ve e-spor organizasyonlarının oyuncu
         profillerini, takımlarını, turnuvalarını ve etkinliklerini bir araya
         getirmeyi amaçlayan bağımsız bir platformdur.
       </p>
