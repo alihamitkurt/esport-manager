@@ -504,16 +504,6 @@ export const PublicTournamentsPage: React.FC = () => {
   useEffect(() => {
     if (!isSupabaseConfigured) return;
     let active = true;
-    void listPublicPlayerRankings()
-      .then((items) => { if (active) setPlayerRankings(items); })
-      .catch((cause: unknown) => { if (active) setPlayerRankingsError(cause instanceof Error ? cause.message : 'Oyuncu sıralaması yüklenemedi.'); })
-      .finally(() => { if (active) setPlayerRankingsLoading(false); });
-    return () => { active = false; };
-  }, []);
-
-  useEffect(() => {
-    if (!isSupabaseConfigured) return;
-    let active = true;
     void listPublicTournaments()
       .then((items) => { if (active) setRemoteTournaments(items || []); })
       .catch((cause: unknown) => {
@@ -824,6 +814,16 @@ export const PublicLeaderboardPage: React.FC = () => {
       rows: calculateStandings(tournament, db.settings).filter((row) => row.played > 0),
     }))
     .filter((entry) => entry.rows.length > 0);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let active = true;
+    void listPublicPlayerRankings()
+      .then((items) => { if (active) setPlayerRankings(items); })
+      .catch((cause: unknown) => { if (active) setPlayerRankingsError(cause instanceof Error ? cause.message : 'Oyuncu sıralaması yüklenemedi.'); })
+      .finally(() => { if (active) setPlayerRankingsLoading(false); });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
