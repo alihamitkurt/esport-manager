@@ -203,7 +203,7 @@ const AdminAccessGate: React.FC = () => {
                   )
                 );
               }}
-              className="rounded-lg border border-rose-900 bg-rose-950/50 px-3 py-2 text-sm font-medium text-rose-200 hover:bg-rose-900/70"
+              className="rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 px-3 py-2 text-sm font-medium text-bozok-primary hover:bg-bozok-primary/10"
             >
               Boş veritabanıyla devam et
             </button>
