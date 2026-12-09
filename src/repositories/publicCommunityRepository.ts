@@ -34,10 +34,53 @@ export interface PublicTournament {
   approved_entry_count: number;
 }
 
+export interface PublicTournamentTeam {
+  id: string;
+  name: string;
+  roster_count: number;
+}
+
+export interface PublicTournamentFixture {
+  id: string;
+  round_label: string | null;
+  team_a_name: string;
+  team_b_name: string;
+  scheduled_at: string | null;
+  status: string;
+  score_a: number | null;
+  score_b: number | null;
+}
+
+export interface PublicTournamentBracketMatch {
+  match_id: string;
+  round_index: number;
+  match_order: number;
+  team_a_name: string;
+  team_b_name: string;
+  winner_team_name: string | null;
+  best_of: string;
+  status: string;
+  score_a: number | null;
+  score_b: number | null;
+}
+
+export interface PublicTournamentExternalResult {
+  team_name: string;
+  placement: string;
+}
+
+export interface PublicTournamentCompetition {
+  teams: PublicTournamentTeam[];
+  fixtures: PublicTournamentFixture[];
+  bracket: PublicTournamentBracketMatch[];
+  external_results: PublicTournamentExternalResult[];
+}
+
 export interface PublicTournamentDetail extends PublicTournament {
   registration_deadline: string | null;
   rules: unknown;
   prize: unknown;
+  competition: PublicTournamentCompetition;
 }
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -131,16 +174,78 @@ export async function listPublicTournaments(): Promise<PublicTournament[] | null
   return rows(data, 'Herkese açık turnuvalar').map(mapTournament);
 }
 
+function nullableCount(row: Record<string, unknown>, key: string): number | null {
+  if (row[key] === null || row[key] === undefined) return null;
+  return count(row, key);
+}
+
+function mapPublicTournamentCompetition(value: unknown): PublicTournamentCompetition {
+  const root = asRecord(value);
+  if (!root) throw new Error('Turnuva karşılaşma detayları beklenen biçimde değil.');
+  const mapArray = (key: string) => {
+    const value = root[key];
+    if (value === null || value === undefined) return [];
+    if (!Array.isArray(value)) throw new Error(`Turnuva ${key} listesi geçersiz.`);
+    return value.map((item) => {
+      const row = asRecord(item);
+      if (!row) throw new Error(`Turnuva ${key} kaydında geçersiz veri var.`);
+      return row;
+    });
+  };
+
+  return {
+    teams: mapArray('teams').map((row) => ({
+      id: requiredText(row, 'id'),
+      name: requiredText(row, 'name'),
+      roster_count: count(row, 'roster_count'),
+    })),
+    fixtures: mapArray('fixtures').map((row) => ({
+      id: requiredText(row, 'id'),
+      round_label: nullableText(row, 'round_label'),
+      team_a_name: requiredText(row, 'team_a_name'),
+      team_b_name: requiredText(row, 'team_b_name'),
+      scheduled_at: nullableText(row, 'scheduled_at'),
+      status: requiredText(row, 'status'),
+      score_a: nullableCount(row, 'score_a'),
+      score_b: nullableCount(row, 'score_b'),
+    })),
+    bracket: mapArray('bracket').map((row) => ({
+      match_id: requiredText(row, 'match_id'),
+      round_index: count(row, 'round_index'),
+      match_order: count(row, 'match_order'),
+      team_a_name: requiredText(row, 'team_a_name'),
+      team_b_name: requiredText(row, 'team_b_name'),
+      winner_team_name: nullableText(row, 'winner_team_name'),
+      best_of: requiredText(row, 'best_of'),
+      status: requiredText(row, 'status'),
+      score_a: nullableCount(row, 'score_a'),
+      score_b: nullableCount(row, 'score_b'),
+    })),
+    external_results: mapArray('external_results').map((row) => ({
+      team_name: requiredText(row, 'team_name'),
+      placement: requiredText(row, 'placement'),
+    })),
+  };
+}
+
 export async function getPublicTournament(tournamentId: string): Promise<PublicTournamentDetail | null> {
   if (!supabase) return null;
   const { data, error } = await supabase.rpc('get_public_tournament', { p_tournament_id: tournamentId });
   if (error) throw error;
   const result = rows(data, 'Turnuva detayı');
   if (!result.length) return null;
+
+  const { data: competitionData, error: competitionError } = await supabase.rpc(
+    'get_public_tournament_competition',
+    { p_tournament_id: tournamentId }
+  );
+  if (competitionError) throw competitionError;
+
   return {
     ...mapTournament(result[0]),
     registration_deadline: nullableText(result[0], 'registration_deadline'),
     rules: result[0].rules ?? null,
     prize: result[0].prize ?? null,
+    competition: mapPublicTournamentCompetition(competitionData),
   };
 }
