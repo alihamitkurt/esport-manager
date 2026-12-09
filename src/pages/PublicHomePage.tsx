@@ -28,7 +28,7 @@ export const PublicHomePage: React.FC = () => {
       .then((items) => {
         if (active) {
           const now = Date.now();
-          setUpcomingEvents(items.filter((event) => new Date(event.starts_at).getTime() >= now).slice(0, 2));
+          setUpcomingEvents(items.filter((event) => new Date(event.ends_at || event.starts_at).getTime() >= now).slice(0, 2));
         }
       })
       .catch((error: unknown) => {
