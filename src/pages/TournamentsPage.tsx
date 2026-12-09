@@ -184,7 +184,7 @@ export const TournamentsPage: React.FC<TournamentsPageProps> = ({
                 <TournamentStatusBadge status={selectedTournament.status} />
               </div>
               <div className="mt-0.5 flex flex-wrap items-center gap-3 text-xs text-zinc-400">
-                <span className="text-rose-300">{selectedTournament.gameSnapshot.name}</span>
+                <span className="text-bozok-primary">{selectedTournament.gameSnapshot.name}</span>
                 {selectedTournament.organizer && <span>{selectedTournament.organizer}</span>}
                 <span>
                   {formatDisplayDate(selectedTournament.date)}
@@ -206,7 +206,7 @@ export const TournamentsPage: React.FC<TournamentsPageProps> = ({
             <button
               type="button"
               onClick={() => setDeletingTournament(selectedTournament)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#13151c] px-3 py-1.5 text-xs font-medium text-rose-400 hover:border-rose-900 hover:bg-rose-950/40"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#13151c] px-3 py-1.5 text-xs font-medium text-bozok-primary hover:border-bozok-primary/35 hover:bg-bozok-primary/10"
             >
               <Trash2 className="h-3.5 w-3.5" />
               Turnuvayı Sil
@@ -225,7 +225,7 @@ export const TournamentsPage: React.FC<TournamentsPageProps> = ({
                 onClick={() => onChangeTab(tab.id)}
                 className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-medium transition-colors ${
                   active
-                    ? 'border border-rose-800/80 bg-rose-950/70 text-rose-100'
+                    ? 'border border-bozok-primary/35 bg-bozok-primary/10 text-bozok-primary'
                     : 'border border-transparent bg-[#13151c] text-zinc-400 hover:border-zinc-800 hover:text-zinc-200'
                 }`}
               >
@@ -234,7 +234,7 @@ export const TournamentsPage: React.FC<TournamentsPageProps> = ({
                 {tab.count !== undefined && (
                   <span
                     className={`rounded-full px-1.5 py-0.5 text-[10px] ${
-                      active ? 'bg-rose-900 text-rose-100' : 'bg-zinc-800 text-zinc-400'
+                      active ? 'bg-bozok-primary/10 text-bozok-primary' : 'bg-zinc-800 text-zinc-400'
                     }`}
                   >
                     {tab.count}
@@ -331,7 +331,7 @@ export const TournamentsPage: React.FC<TournamentsPageProps> = ({
               onClick={() => setCategoryFilter(category)}
               className={`rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors ${
                 categoryFilter === category
-                  ? 'border-rose-800 bg-rose-950/70 text-rose-100'
+                  ? 'border-bozok-primary/35 bg-bozok-primary/10 text-bozok-primary'
                   : 'border-zinc-800 bg-[#13151c] text-zinc-400 hover:text-zinc-200'
               }`}
             >
@@ -346,7 +346,7 @@ export const TournamentsPage: React.FC<TournamentsPageProps> = ({
             setEditingTournament(null);
             setIsFormOpen(true);
           }}
-          className="inline-flex items-center gap-2 rounded-lg bg-rose-800 px-4 py-2 text-sm font-medium text-white hover:bg-rose-700"
+          className="inline-flex items-center gap-2 rounded-lg bg-bozok-primary text-[#11100b] px-4 py-2 text-sm font-medium text-white hover:bg-bozok-primary/10"
         >
           <Plus className="h-4 w-4" />
           Yeni Turnuva Oluştur
@@ -362,7 +362,7 @@ export const TournamentsPage: React.FC<TournamentsPageProps> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Turnuva adı, oyun veya açıklama ara..."
-            className="w-full rounded-lg border border-zinc-700 bg-[#0c0e13] py-2 pr-3 pl-9 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+            className="w-full rounded-lg border border-zinc-700 bg-[#0c0e13] py-2 pr-3 pl-9 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
           />
         </div>
 
@@ -370,7 +370,7 @@ export const TournamentsPage: React.FC<TournamentsPageProps> = ({
           <select
             value={gameFilter}
             onChange={(e) => setGameFilter(e.target.value)}
-            className="w-full rounded-lg border border-zinc-700 bg-[#0c0e13] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+            className="w-full rounded-lg border border-zinc-700 bg-[#0c0e13] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
           >
             <option value="all">Tüm Oyunlar</option>
             {db.games.map((g) => (
@@ -385,7 +385,7 @@ export const TournamentsPage: React.FC<TournamentsPageProps> = ({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | TournamentStatus)}
-            className="w-full rounded-lg border border-zinc-700 bg-[#0c0e13] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+            className="w-full rounded-lg border border-zinc-700 bg-[#0c0e13] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
           >
             <option value="all">Tüm Durumlar ({db.tournaments.length})</option>
             {TOURNAMENT_STATUSES.map((status) => (
@@ -427,7 +427,7 @@ export const TournamentsPage: React.FC<TournamentsPageProps> = ({
                       onSelectTournament(t.id);
                       onChangeTab('overview');
                     }}
-                    className="text-left text-base font-semibold text-zinc-100 hover:text-rose-300"
+                    className="text-left text-base font-semibold text-zinc-100 hover:text-bozok-primary"
                   >
                     <span>{t.name}</span>
                   </button>
@@ -457,7 +457,7 @@ export const TournamentsPage: React.FC<TournamentsPageProps> = ({
                 )}
 
                 <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-zinc-400">
-                  <span className="inline-flex items-center gap-1 text-rose-300">
+                  <span className="inline-flex items-center gap-1 text-bozok-primary">
                     <Gamepad2 className="h-3.5 w-3.5" />
                     {t.gameSnapshot.name}
                   </span>
@@ -497,7 +497,7 @@ export const TournamentsPage: React.FC<TournamentsPageProps> = ({
                     onSelectTournament(t.id);
                     onChangeTab('teams');
                   }}
-                  className="rounded-lg bg-rose-800/90 px-3 py-1.5 text-xs font-medium text-white hover:bg-rose-700"
+                  className="rounded-lg bg-bozok-primary text-[#11100b] px-3 py-1.5 text-xs font-medium text-white hover:bg-bozok-primary/10"
                 >
                   Yönetim Ekranı
                 </button>
@@ -525,7 +525,7 @@ export const TournamentsPage: React.FC<TournamentsPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setDeletingTournament(t)}
-                    className="rounded-lg p-1.5 text-zinc-400 hover:bg-rose-950/60 hover:text-rose-400"
+                    className="rounded-lg p-1.5 text-zinc-400 hover:bg-bozok-primary/10 hover:text-bozok-primary"
                     title="Sil"
                   >
                     <Trash2 className="h-4 w-4" />
