@@ -5,11 +5,13 @@ import { useEsports } from '../context/EsportsContext';
 import { formatDisplayDate } from '../utils/date';
 import { TournamentStatusBadge } from '../components/StatusBadge';
 import { BrandMark } from '../components/BozokBrand';
-import { Button, Card, EmptyState } from '../components/ui';
+import { Avatar, Badge, Button, Card, EmptyState } from '../components/ui';
 import { PLATFORM_BRAND } from '../constants/brand';
 import { DEFAULT_SETTINGS } from '../services/storage';
 import { isSupabaseConfigured } from '../lib/supabase';
 import { listPublicEvents, type PublicEvent } from '../repositories/publicEventRepository';
+import { listPublicTeams, listPublicTournaments, type PublicTeam, type PublicTournament } from '../repositories/publicCommunityRepository';
+import { listPublicPlayerProfiles, type PublicProfileListItem } from '../repositories/publicProfileRepository';
 import {
   isPublicTournamentInDiscovery,
   isPublicTournamentListItem,
@@ -20,6 +22,32 @@ export const PublicHomePage: React.FC = () => {
   const [upcomingEvents, setUpcomingEvents] = useState<PublicEvent[]>([]);
   const [eventsLoading, setEventsLoading] = useState(isSupabaseConfigured);
   const [eventsError, setEventsError] = useState('');
+  const [publicProfiles, setPublicProfiles] = useState<PublicProfileListItem[]>([]);
+  const [publicTeams, setPublicTeams] = useState<PublicTeam[]>([]);
+  const [publicTournaments, setPublicTournaments] = useState<PublicTournament[]>([]);
+  const [communityLoading, setCommunityLoading] = useState(isSupabaseConfigured);
+  const [communityError, setCommunityError] = useState('');
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let active = true;
+    void Promise.allSettled([
+      listPublicPlayerProfiles(),
+      listPublicTeams(),
+      listPublicTournaments(),
+    ]).then((results) => {
+      if (!active) return;
+      const errors: string[] = [];
+      if (results[0].status === 'fulfilled') setPublicProfiles(results[0].value);
+      else errors.push('oyuncular');
+      if (results[1].status === 'fulfilled') setPublicTeams(results[1].value || []);
+      else errors.push('takımlar');
+      if (results[2].status === 'fulfilled') setPublicTournaments(results[2].value || []);
+      else errors.push('turnuvalar');
+      if (errors.length) setCommunityError(`Bazı topluluk verileri yüklenemedi: ${errors.join(', ')}.`);
+    }).finally(() => { if (active) setCommunityLoading(false); });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
@@ -38,22 +66,29 @@ export const PublicHomePage: React.FC = () => {
     return () => { active = false; };
   }, []);
 
-  const publicTournamentCount = db.tournaments.filter(isPublicTournamentListItem).length;
+  const publicTournamentCount = isSupabaseConfigured
+    ? publicTournaments.length
+    : db.tournaments.filter(isPublicTournamentListItem).length;
   const tournaments = [...db.tournaments]
     .filter(isPublicTournamentInDiscovery)
     .sort((a, b) => a.date.localeCompare(b.date))
     .slice(0, 3);
   const activePlayers = db.players.filter((player) => player.status === 'active').slice(0, 4);
   const teams = db.clubTeams.slice(0, 3);
+  const featuredRemoteTournaments = publicTournaments.slice(0, 3);
+  const featuredRemotePlayers = publicProfiles.slice(0, 4);
+  const featuredRemoteTeams = publicTeams.slice(0, 3);
+  const publicGameCount = new Set([
+    ...publicTeams.map((team) => team.game_name),
+    ...publicTournaments.map((tournament) => tournament.game_name),
+  ].filter(Boolean)).size;
   const organizationName =
     databaseReady && db.settings.clubName.trim() !== DEFAULT_SETTINGS.clubName
       ? db.settings.clubName.trim()
       : '';
-  const hasCommunityData =
-    db.players.length > 0 ||
-    db.clubTeams.length > 0 ||
-    publicTournamentCount > 0 ||
-    db.games.length > 0;
+  const hasCommunityData = isSupabaseConfigured
+    ? publicProfiles.length > 0 || publicTeams.length > 0 || publicTournaments.length > 0
+    : db.players.length > 0 || db.clubTeams.length > 0 || publicTournamentCount > 0 || db.games.length > 0;
   const discordInviteUrl = import.meta.env.VITE_DISCORD_INVITE_URL?.trim();
 
   return (
@@ -127,13 +162,13 @@ export const PublicHomePage: React.FC = () => {
               Hakkımızda <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          {databaseReady && hasCommunityData ? (
+          {((isSupabaseConfigured && !communityLoading) || (!isSupabaseConfigured && databaseReady)) && hasCommunityData ? (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {[
-                { label: 'Aktif Oyuncu', value: db.players.filter((player) => player.status === 'active').length, icon: <Users className="h-5 w-5" /> },
-                { label: 'Organizasyon Takımı', value: db.clubTeams.length, icon: <Shield className="h-5 w-5" /> },
-                { label: 'Turnuva', value: publicTournamentCount, icon: <Trophy className="h-5 w-5" /> },
-                { label: 'Oyun', value: db.games.length, icon: <Gamepad2 className="h-5 w-5" /> },
+                { label: 'Herkese Açık Oyuncu', value: isSupabaseConfigured ? publicProfiles.length : db.players.filter((player) => player.status === 'active').length, icon: <Users className="h-5 w-5" /> },
+                { label: 'Yayımlanmış Takım', value: isSupabaseConfigured ? publicTeams.length : db.clubTeams.length, icon: <Shield className="h-5 w-5" /> },
+                { label: 'Yayımlanmış Turnuva', value: publicTournamentCount, icon: <Trophy className="h-5 w-5" /> },
+                { label: 'Aktif Oyun', value: isSupabaseConfigured ? publicGameCount : db.games.length, icon: <Gamepad2 className="h-5 w-5" /> },
               ].map((stat) => (
                 <Card key={stat.label} className="p-5">
                   <div className="flex items-center justify-between text-bozok-muted">
@@ -146,8 +181,8 @@ export const PublicHomePage: React.FC = () => {
             </div>
           ) : (
             <EmptyState
-              title={databaseReady ? 'Topluluk verileri henüz yayınlanmadı' : 'Topluluk bilgileri yükleniyor'}
-              description="Yayınlanabilir oyuncu, takım ve turnuva bilgileri erişilebilir olduğunda burada gösterilecek. Doğrulanmamış istatistik gösterilmez."
+              title={(isSupabaseConfigured && communityLoading) || (!isSupabaseConfigured && !databaseReady) ? 'Topluluk bilgileri yükleniyor' : 'Topluluk verileri henüz yayınlanmadı'}
+              description={communityError || 'Yayınlanabilir oyuncu, takım ve turnuva bilgileri erişilebilir olduğunda burada gösterilecek. Doğrulanmamış istatistik gösterilmez.'}
             />
           )}
         </section>
@@ -162,9 +197,26 @@ export const PublicHomePage: React.FC = () => {
               Tüm turnuvalar <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          {tournaments.length ? (
+          {(isSupabaseConfigured ? featuredRemoteTournaments.length : tournaments.length) ? (
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {tournaments.map((tournament) => (
+              {isSupabaseConfigured ? featuredRemoteTournaments.map((tournament) => (
+                <Link
+                  key={tournament.tournament_id}
+                  to={`/tournaments/${encodeURIComponent(tournament.tournament_id)}`}
+                  className="group rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:-translate-y-0.5 hover:border-bozok-primary/50"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Trophy className="h-5 w-5" /></span>
+                    <Badge>{tournament.status.replaceAll('_', ' ')}</Badge>
+                  </div>
+                  <h3 className="mt-5 text-lg font-bold text-bozok-text group-hover:text-red-200">{tournament.name}</h3>
+                  <p className="mt-1 text-sm text-bozok-muted">{tournament.game_name}</p>
+                  <div className="mt-5 flex items-center justify-between border-t border-bozok-border pt-4 text-xs text-bozok-muted">
+                    <span>{tournament.starts_at ? new Date(tournament.starts_at).toLocaleDateString('tr-TR') : 'Tarih açıklanmadı'}</span>
+                    <span>{tournament.approved_entry_count}{tournament.max_entries ? ` / ${tournament.max_entries}` : ''} katılımcı</span>
+                  </div>
+                </Link>
+              )) : tournaments.map((tournament) => (
                 <Link
                   key={tournament.id}
                   to={`/tournaments/${tournament.id}`}
@@ -205,9 +257,20 @@ export const PublicHomePage: React.FC = () => {
                 Tümünü gör <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            {activePlayers.length ? (
+            {(isSupabaseConfigured ? featuredRemotePlayers.length : activePlayers.length) ? (
               <div className="space-y-2">
-                {activePlayers.map((player) => (
+                {isSupabaseConfigured ? featuredRemotePlayers.map((player) => (
+                  <Link key={player.profile_id} to={`/players/${encodeURIComponent(player.username)}`} className="flex items-center justify-between gap-3 rounded-xl border border-bozok-border bg-bozok-card p-4 hover:border-bozok-primary/40">
+                    <span className="flex min-w-0 items-center gap-3">
+                      <Avatar name={player.nickname} src={player.avatar_path || undefined} className="h-10 w-10" />
+                      <span className="min-w-0">
+                        <span className="block truncate font-bold text-bozok-text">{player.nickname}</span>
+                        <span className="mt-1 block truncate text-xs text-bozok-muted">@{player.username}</span>
+                      </span>
+                    </span>
+                    <Users className="h-4 w-4 shrink-0 text-bozok-primary" />
+                  </Link>
+                )) : activePlayers.map((player) => (
                   <Link key={player.id} to={`/players/${player.id}`} className="flex items-center justify-between gap-3 rounded-xl border border-bozok-border bg-bozok-card p-4 hover:border-bozok-primary/40">
                     <span className="min-w-0">
                       <span className="block truncate font-bold text-bozok-text">{player.nickname}</span>
@@ -234,9 +297,19 @@ export const PublicHomePage: React.FC = () => {
                 Tümünü gör <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            {teams.length ? (
+            {(isSupabaseConfigured ? featuredRemoteTeams.length : teams.length) ? (
               <div className="grid gap-3 sm:grid-cols-2">
-                {teams.map((team) => {
+                {isSupabaseConfigured ? featuredRemoteTeams.map((team) => (
+                  <Link key={team.team_id} to={`/teams/${encodeURIComponent(team.team_id)}`} className="rounded-xl border border-bozok-border bg-bozok-card p-4 transition hover:border-bozok-primary/40">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-bozok-primary/30 bg-bozok-primary/10 text-bozok-primary"><Shield className="h-5 w-5" /></span>
+                      <span className="min-w-0">
+                        <span className="block truncate font-bold text-bozok-text">{team.name}</span>
+                        <span className="block truncate text-xs text-bozok-muted">{team.game_name}</span>
+                      </span>
+                    </div>
+                  </Link>
+                )) : teams.map((team) => {
                   const game = db.games.find((item) => item.id === team.gameId);
                   return (
                     <Link key={team.id} to={`/teams/${team.id}`} className="rounded-xl border border-bozok-border bg-bozok-card p-4 transition hover:border-bozok-primary/40">
