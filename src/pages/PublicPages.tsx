@@ -892,7 +892,7 @@ export const PublicLeaderboardPage: React.FC = () => {
               rows={globalStandings}
               rowKey={(row) => row.key}
               columns={[
-                { id: 'rank', header: '#', render: (_row, index) => <span className="font-mono text-bozok-muted">{index + 1}</span> },
+                { id: 'rank', header: '#', render: (row) => <span className="font-mono text-bozok-muted">{globalStandings.indexOf(row) + 1}</span> },
                 { id: 'team', header: 'Takım', render: (row) => <span className="font-bold text-bozok-text">{row.teamName}</span> },
                 { id: 'game', header: 'Oyun / Üniversite', render: (row) => <span className="text-xs text-bozok-muted">{row.gameName} · {row.universityName}</span> },
                 { id: 'played', header: 'O', render: (row) => row.played },
