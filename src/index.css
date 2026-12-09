@@ -1568,16 +1568,13 @@ body {
 .arena-dashboard-view-all,.arena-dashboard-section-kicker svg { color: #d9bd70; }
 
 
-/* Keep legacy semantic utility classes within the single gold accent palette. */
-.arena-public-app [class*="text-rose-"],
-.arena-admin-app [class*="text-rose-"],
-.arena-public-app [class*="text-red-"],
-.arena-admin-app [class*="text-red-"] { color: #d9bd70 !important; }
-.arena-public-app [class*="border-rose-"],
-.arena-admin-app [class*="border-rose-"],
-.arena-public-app [class*="border-red-"],
-.arena-admin-app [class*="border-red-"] { border-color: rgb(217 189 112 / 32%) !important; }
-.arena-public-app [class*="bg-rose-"],
-.arena-admin-app [class*="bg-rose-"],
-.arena-public-app [class*="bg-red-"],
-.arena-admin-app [class*="bg-red-"] { background-color: rgb(217 189 112 / 10%) !important; }
+/* Gold primary actions keep readable dark text even when legacy utility classes remain. */
+.arena-public-app button.bg-bozok-primary,
+.arena-admin-app button.bg-bozok-primary {
+  color: #11100b;
+}
+.arena-public-app button.bg-bozok-primary:hover,
+.arena-admin-app button.bg-bozok-primary:hover {
+  background-color: var(--bozok-primary-hover);
+  color: #11100b;
+}
