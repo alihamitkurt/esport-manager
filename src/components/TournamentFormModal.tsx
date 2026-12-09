@@ -108,7 +108,7 @@ export const TournamentFormModal: React.FC<TournamentFormModalProps> = ({
       <div className="w-full max-w-xl rounded-xl border border-zinc-800 bg-[#14161d] p-6 shadow-2xl">
         <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-rose-900/60 bg-rose-950/60 text-rose-400">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 text-bozok-primary">
               <Trophy className="h-5 w-5" />
             </div>
             <div>
@@ -131,21 +131,21 @@ export const TournamentFormModal: React.FC<TournamentFormModalProps> = ({
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           {error && (
-            <div className="rounded-lg border border-rose-800 bg-rose-950/60 px-3 py-2 text-sm text-rose-200">
+            <div className="rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 px-3 py-2 text-sm text-bozok-primary">
               {error}
             </div>
           )}
 
           <div>
             <label className="mb-1 block text-xs font-medium text-zinc-300">
-              Turnuva Adı <span className="text-rose-400">*</span>
+              Turnuva Adı <span className="text-bozok-primary">*</span>
             </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Örn: Valorant Kulüp Kupası #4"
-              className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
               required
             />
           </div>
@@ -153,12 +153,12 @@ export const TournamentFormModal: React.FC<TournamentFormModalProps> = ({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label>
               <span className="mb-1 block text-xs font-medium text-zinc-300">
-                Turnuva Türü <span className="text-rose-400">*</span>
+                Turnuva Türü <span className="text-bozok-primary">*</span>
               </span>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as TournamentCategory)}
-                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                 required
               >
                 <option value="internal">İç Saha Turnuvası</option>
@@ -175,7 +175,7 @@ export const TournamentFormModal: React.FC<TournamentFormModalProps> = ({
                   value={organizer}
                   onChange={(e) => setOrganizer(e.target.value)}
                   placeholder="Örn. Optimi.gg"
-                  className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
                 />
               </label>
             )}
@@ -184,12 +184,12 @@ export const TournamentFormModal: React.FC<TournamentFormModalProps> = ({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1 block text-xs font-medium text-zinc-300">
-                Oyun <span className="text-rose-400">*</span>
+                Oyun <span className="text-bozok-primary">*</span>
               </label>
               <select
                 value={gameId}
                 onChange={(e) => setGameId(e.target.value)}
-                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
               >
                 {editingTournament &&
                   !games.some((g) => g.id === editingTournament.gameId) && (
@@ -215,7 +215,7 @@ export const TournamentFormModal: React.FC<TournamentFormModalProps> = ({
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as TournamentStatus)}
-                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
               >
                 {TOURNAMENT_STATUSES.map((tournamentStatus) => (
                   <option key={tournamentStatus} value={tournamentStatus}>
@@ -231,7 +231,7 @@ export const TournamentFormModal: React.FC<TournamentFormModalProps> = ({
               <select
                 value={visibility}
                 onChange={(e) => setVisibility(e.target.value as TournamentVisibility)}
-                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
               >
                 <option value="private">Özel</option>
                 <option value="public">Herkese açık</option>
@@ -242,13 +242,13 @@ export const TournamentFormModal: React.FC<TournamentFormModalProps> = ({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1 block text-xs font-medium text-zinc-300">
-                Tarih <span className="text-rose-400">*</span>
+                Tarih <span className="text-bozok-primary">*</span>
               </label>
               <input
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                 required
               />
             </div>
@@ -261,7 +261,7 @@ export const TournamentFormModal: React.FC<TournamentFormModalProps> = ({
                 type="time"
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
-                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
               />
             </div>
           </div>
@@ -275,7 +275,7 @@ export const TournamentFormModal: React.FC<TournamentFormModalProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Turnuva formatı, ödül, katılım kuralları vb."
-              className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
             />
           </div>
 
@@ -290,7 +290,7 @@ export const TournamentFormModal: React.FC<TournamentFormModalProps> = ({
             <button
               type="submit"
               disabled={games.length === 0 && !editingTournament}
-              className="rounded-lg bg-rose-800 px-4 py-2 text-sm font-medium text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-lg bg-bozok-primary text-[#11100b] px-4 py-2 text-sm font-medium text-white hover:bg-bozok-primary/10 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {editingTournament ? 'Güncelle' : 'Turnuvayı Oluştur'}
             </button>
