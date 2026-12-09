@@ -618,7 +618,7 @@ describe('App UI Integration', () => {
     expect(container.querySelector('main')?.textContent).not.toContain('BOZOK E-SPORT');
     expect(document.title).toBe('Ayarlar · esport-manager');
     const themes = [
-      ['Bordo', 'bordo'],
+      ['Altın', 'bordo'],
       ['Kırmızı', 'kirmizi'],
       ['Mavi', 'mavi'],
       ['Lacivert', 'lacivert'],
@@ -626,7 +626,7 @@ describe('App UI Integration', () => {
       ['Yeşil', 'yesil'],
       ['Zümrüt', 'zumrut'],
       ['Turuncu', 'turuncu'],
-      ['Altın', 'altin'],
+      ['Şampanya', 'altin'],
       ['Gri', 'gri'],
     ];
     for (const [name, id] of themes) {
