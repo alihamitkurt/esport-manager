@@ -137,7 +137,7 @@ export const ClubTeamFormModal: React.FC<ClubTeamFormModalProps> = ({
 
         <div className="space-y-4 overflow-y-auto p-5">
           {error && (
-            <div role="alert" className="rounded-lg border border-rose-800 bg-rose-950/50 px-3 py-2 text-sm text-rose-200">
+            <div role="alert" className="rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 px-3 py-2 text-sm text-bozok-primary">
               {error}
             </div>
           )}
@@ -290,7 +290,7 @@ export const ClubTeamFormModal: React.FC<ClubTeamFormModalProps> = ({
           </button>
           <button
             type="submit"
-            className="rounded-lg bg-accent-700 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700"
+            className="rounded-lg bg-accent-700 px-4 py-2 text-sm font-semibold text-white hover:bg-bozok-primary/10"
           >
             {editingTeam ? 'Değişiklikleri Kaydet' : 'Takımı Oluştur'}
           </button>
