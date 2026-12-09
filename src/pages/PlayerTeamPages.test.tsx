@@ -21,6 +21,7 @@ const { repositoryMock } = vi.hoisted(() => ({
     markNotificationRead: vi.fn(),
     markAllNotificationsRead: vi.fn(),
     subscribeToMyNotifications: vi.fn(),
+    NOTIFICATIONS_CHANGED_EVENT: 'esport-manager:notifications-changed',
     removePlayerFromTeam: vi.fn(),
     respondToTeamInvitation: vi.fn(),
     searchPlayerByCode: vi.fn(),
