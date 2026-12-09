@@ -106,7 +106,7 @@ export const AdminLayout: React.FC = () => {
 
   return (
     <AdminActionsContext.Provider value={actions}>
-      <div className="min-h-screen bg-bozok-bg text-bozok-text">
+      <div className="arena-admin-app min-h-screen bg-bozok-bg text-bozok-text">
         <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-bozok-border bg-bozok-bg-secondary px-4 lg:hidden">
           <BrandLockup />
           <button
