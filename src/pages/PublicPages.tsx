@@ -783,8 +783,24 @@ export const PublicTournamentDetailPage: React.FC = () => {
   );
 };
 
+type GlobalTeamStanding = {
+  key: string;
+  teamName: string;
+  gameName: string;
+  universityName: string;
+  played: number;
+  wins: number;
+  draws: number;
+  losses: number;
+  scoreDiff: number;
+  points: number;
+};
+
 export const PublicLeaderboardPage: React.FC = () => {
   const { db } = useEsports();
+  const [globalStandings, setGlobalStandings] = useState<GlobalTeamStanding[]>([]);
+  const [globalLoading, setGlobalLoading] = useState(isSupabaseConfigured);
+  const [globalError, setGlobalError] = useState('');
   const standings = db.tournaments
     .filter(
       (tournament) =>
@@ -796,16 +812,106 @@ export const PublicLeaderboardPage: React.FC = () => {
     }))
     .filter((entry) => entry.rows.length > 0);
 
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let active = true;
+    void listPublicTournaments()
+      .then(async (tournaments) => {
+        const details = await Promise.all(tournaments.map((tournament) => getPublicTournament(tournament.tournament_id)));
+        const totals = new Map<string, GlobalTeamStanding>();
+        for (const detail of details) {
+          if (!detail) continue;
+          const matches = [
+            ...detail.competition.bracket.map((match) => ({
+              teamA: match.team_a_name,
+              teamB: match.team_b_name,
+              scoreA: match.score_a,
+              scoreB: match.score_b,
+              winner: match.winner_team_name,
+              status: match.status,
+            })),
+            ...detail.competition.fixtures.map((match) => ({
+              teamA: match.team_a_name,
+              teamB: match.team_b_name,
+              scoreA: match.score_a,
+              scoreB: match.score_b,
+              winner: null as string | null,
+              status: match.status,
+            })),
+          ];
+          for (const match of matches) {
+            if (match.status !== 'completed' || match.scoreA === null || match.scoreB === null) continue;
+            if (!match.teamA || !match.teamB || match.teamA === 'Bekleniyor' || match.teamB === 'Bekleniyor') continue;
+            const identity = (teamName: string) => `${detail.game_name}::${detail.university_name || 'Genel'}::${teamName.toLocaleLowerCase('tr-TR')}`;
+            const ensure = (teamName: string) => {
+              const key = identity(teamName);
+              if (!totals.has(key)) totals.set(key, {
+                key, teamName, gameName: detail.game_name, universityName: detail.university_name || 'Genel',
+                played: 0, wins: 0, draws: 0, losses: 0, scoreDiff: 0, points: 0,
+              });
+              return totals.get(key)!;
+            };
+            const teamA = ensure(match.teamA);
+            const teamB = ensure(match.teamB);
+            teamA.played += 1;
+            teamB.played += 1;
+            teamA.scoreDiff += match.scoreA - match.scoreB;
+            teamB.scoreDiff += match.scoreB - match.scoreA;
+            const winner = match.winner || (match.scoreA > match.scoreB ? match.teamA : match.scoreB > match.scoreA ? match.teamB : null);
+            if (winner === match.teamA) {
+              teamA.wins += 1; teamA.points += 3; teamB.losses += 1;
+            } else if (winner === match.teamB) {
+              teamB.wins += 1; teamB.points += 3; teamA.losses += 1;
+            } else {
+              teamA.draws += 1; teamB.draws += 1; teamA.points += 1; teamB.points += 1;
+            }
+          }
+        }
+        const rows = [...totals.values()].sort((a, b) => b.points - a.points || b.scoreDiff - a.scoreDiff || b.wins - a.wins || a.teamName.localeCompare(b.teamName, 'tr'));
+        if (active) setGlobalStandings(rows);
+      })
+      .catch((cause: unknown) => {
+        if (active) setGlobalError(cause instanceof Error ? cause.message : 'Genel sıralama yüklenemedi.');
+      })
+      .finally(() => { if (active) setGlobalLoading(false); });
+    return () => { active = false; };
+  }, []);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-      <PageHeading eyebrow="Rekabet tablosu" title="Sıralamalar" description="Tamamlanan turnuva maçlarına göre hesaplanan takım puan tabloları." />
+      <PageHeading eyebrow="Rekabet tablosu" title="Sıralamalar" description="Onaylanmış maç sonuçlarından hesaplanan takım ve turnuva sıralamaları." />
+      {isSupabaseConfigured && (
+        <Card className="mb-8 overflow-hidden">
+          <div className="border-b border-bozok-border p-5">
+            <h2 className="font-bold text-bozok-text">Genel takım sıralaması</h2>
+            <p className="mt-1 text-xs text-bozok-muted">Açık turnuvalardaki tamamlanmış maçlar · Galibiyet 3, beraberlik 1 puan</p>
+          </div>
+          {globalLoading ? <div className="p-5"><LoadingState label="Genel sıralama hesaplanıyor..." /></div> : globalError ? <p role="alert" className="p-5 text-sm text-rose-300">{globalError}</p> : globalStandings.length ? (
+            <DataTable
+              caption="Genel takım sıralaması"
+              rows={globalStandings}
+              rowKey={(row) => row.key}
+              columns={[
+                { id: 'rank', header: '#', render: (_row, index) => <span className="font-mono text-bozok-muted">{index + 1}</span> },
+                { id: 'team', header: 'Takım', render: (row) => <span className="font-bold text-bozok-text">{row.teamName}</span> },
+                { id: 'game', header: 'Oyun / Üniversite', render: (row) => <span className="text-xs text-bozok-muted">{row.gameName} · {row.universityName}</span> },
+                { id: 'played', header: 'O', render: (row) => row.played },
+                { id: 'record', header: 'G / B / M', render: (row) => `${row.wins} / ${row.draws} / ${row.losses}` },
+                { id: 'difference', header: 'Av', render: (row) => row.scoreDiff },
+                { id: 'points', header: 'Puan', render: (row) => <Badge tone="red">{row.points}</Badge> },
+              ]}
+            />
+          ) : <NoPublicData title="Henüz genel sıralama yok" description="Açık turnuvalarda maçlar tamamlanıp sonuçlar onaylandığında takımlar burada sıralanacak." />}
+        </Card>
+      )}
       {standings.length ? (
         <div className="space-y-8">
+          <h2 className="text-xl font-black text-bozok-text">Turnuva sıralamaları</h2>
           {standings.map(({ tournament, rows }) => (
             <Card key={tournament.id} className="overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-bozok-border p-5">
                 <div>
-                  <h2 className="font-bold text-bozok-text">{tournament.name}</h2>
+                  <h3 className="font-bold text-bozok-text">{tournament.name}</h3>
                   <p className="mt-1 text-xs text-bozok-muted">{tournament.gameSnapshot.name} · {formatDisplayDate(tournament.date)}</p>
                 </div>
                 <Link to={`/tournaments/${tournament.id}`} className="inline-flex items-center gap-1 text-sm font-semibold text-bozok-muted hover:text-bozok-text">
@@ -829,7 +935,7 @@ export const PublicLeaderboardPage: React.FC = () => {
           ))}
         </div>
       ) : (
-        <NoPublicData title="Henüz sıralama oluşturulmadı" description="Tamamlanmış maç sonuçları girildiğinde gerçek turnuva puan tabloları burada gösterilecek." />
+        <NoPublicData title="Henüz turnuva sıralaması oluşturulmadı" description="Tamamlanmış maç sonuçları girildiğinde turnuva puan tabloları burada gösterilecek." />
       )}
     </div>
   );
