@@ -135,7 +135,7 @@ export const AccountProfilePage: React.FC = () => {
       <header className="mb-7">
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-bozok-primary">Oyuncu hesabı</p>
         <h1 className="mt-2 text-3xl font-black text-bozok-text">Profilim</h1>
-        <p className="mt-2 text-sm text-bozok-muted">Profil bilgilerini yalnızca sen görebilirsin. Herkese açık profil yayını henüz etkin değil.</p>
+        <p className="mt-2 text-sm text-bozok-muted">Profil görünürlüğünü ve hangi bilgilerin herkese açık olacağını hesap ayarlarından kontrol edebilirsin.</p>
       </header>
 
       <Card className="mb-5 p-5 sm:p-6">
@@ -222,8 +222,7 @@ export const AccountProfilePage: React.FC = () => {
               <Trophy className="h-4 w-4 text-bozok-primary" /> Başarımlar ve rekabet geçmişi
             </h3>
             <p className="mt-3 text-sm leading-6 text-bozok-muted">
-              Hesap profilleri, mevcut organizasyon çalışma alanındaki turnuva oyuncularına henüz bağlanmıyor.
-              İstatistik veya başarım gösterilmiyor.
+              Turnuva katılım geçmişini Turnuvalarım bölümünden takip edebilirsin. Profilindeki oyun hesapları ve sosyal bağlantılar, gizlilik tercihlerine göre paylaşılır.
             </p>
           </section>
           <section className="md:col-span-2">
