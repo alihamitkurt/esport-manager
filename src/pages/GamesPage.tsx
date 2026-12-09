@@ -36,7 +36,7 @@ export const GamesPage: React.FC = () => {
             setEditingGame(null);
             setIsFormOpen(true);
           }}
-          className="inline-flex items-center gap-2 rounded-lg bg-rose-800 px-4 py-2 text-sm font-medium text-white hover:bg-rose-700"
+          className="inline-flex items-center gap-2 rounded-lg bg-bozok-primary text-[#11100b] px-4 py-2 text-sm font-medium text-white hover:bg-bozok-primary/10"
         >
           <Plus className="h-4 w-4" />
           Yeni Oyun Ekle
@@ -56,7 +56,7 @@ export const GamesPage: React.FC = () => {
               setEditingGame(null);
               setIsFormOpen(true);
             }}
-            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-rose-800 px-4 py-2 text-sm font-medium text-white hover:bg-rose-700"
+            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-bozok-primary text-[#11100b] px-4 py-2 text-sm font-medium text-white hover:bg-bozok-primary/10"
           >
             <Plus className="h-4 w-4" />
             İlk Oyunu Ekle
@@ -81,7 +81,7 @@ export const GamesPage: React.FC = () => {
                       <div className="flex items-center gap-2">
                         <h3 className="text-lg font-semibold text-zinc-100">{game.name}</h3>
                         {game.shortName && (
-                          <span className="rounded border border-rose-900/60 bg-rose-950/50 px-2 py-0.5 text-[11px] font-semibold text-rose-300">
+                          <span className="rounded border border-bozok-primary/35 bg-bozok-primary/10 px-2 py-0.5 text-[11px] font-semibold text-bozok-primary">
                             {game.shortName}
                           </span>
                         )}
@@ -106,7 +106,7 @@ export const GamesPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setDeletingGame(game)}
-                        className="rounded-lg p-1.5 text-zinc-400 hover:bg-rose-950/60 hover:text-rose-400"
+                        className="rounded-lg p-1.5 text-zinc-400 hover:bg-bozok-primary/10 hover:text-bozok-primary"
                         title="Sil"
                       >
                         <Trash2 className="h-4 w-4" />
