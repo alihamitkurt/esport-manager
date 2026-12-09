@@ -145,7 +145,7 @@ export const PublicHomePage: React.FC = () => {
               <div className="relative z-10">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#e8d28a]">KEŞFET · BAĞLAN · YARIŞ</span>
-                  <BrandMark className="h-9 w-9 text-[#d2b45c]" />
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#d2b45c]/35 bg-[#090a0d] p-1.5 shadow-[0_0_28px_rgba(210,180,92,0.16)]"><BrandMark className="h-full w-full object-contain" /></span>
                 </div>
                 <div className="mt-14">
                   <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">KENDİ TOPLULUĞUNU OLUŞTUR</p>
