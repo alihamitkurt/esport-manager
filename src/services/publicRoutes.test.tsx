@@ -41,7 +41,8 @@ describe('public platform routes', () => {
     expect(app.textContent).toContain('OYUNCU OL.');
     expect(app.textContent).toContain('Hemen katıl');
     expect(app.textContent).toContain('Yaklaşan turnuvalar');
-    expect(app.textContent).toContain('Duyurular');
+    expect(app.textContent).not.toContain('Duyurular');
+    expect(app.textContent).not.toContain('Henüz haber yayınlanmadı');
     expect(app.textContent).not.toContain('Topluluk özeti');
     expect(app.querySelector('a[href="/login"]')?.textContent).toContain('Giriş yap');
     expect(app.querySelector('a[href="/register"]')?.textContent).toContain('Kayıt ol');
@@ -52,6 +53,8 @@ describe('public platform routes', () => {
     await act(async () => playersLink?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })));
     expect(window.location.pathname).toBe('/players');
     expect(app.textContent).toContain('Platformdaki oyuncuların oyun profillerini');
+    expect(app.textContent).toContain('Oyuncu profilleri');
+    expect(app.textContent).not.toContain('Topluluk oyuncuları');
   });
 
   it('removes the community feed and redirects old links home', async () => {
