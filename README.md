@@ -50,3 +50,9 @@ Detaylar, erişim modeli, migration sırası, Edge Function ve yerel veritabanı
 - Gizli profil alanları doğrudan anonim API'ye açılmaz.
 - Public RPC'ler yalnızca allowlist alanlar döndürmek üzere tasarlanmıştır.
 - Secret/service-role anahtarları yalnızca güvenilir sunucu tarafında tutulmalıdır.
+
+### Turnuva verisi eşitlemesi
+
+Admin panelindeki mevcut ayrıntılı turnuva editörü (katılımcılar, kadrolar, fikstür, turnuva ağacı, dış turnuva sonuçları ve notlar) korunur. Her başarılı bulut çalışma alanı kaydından sonra turnuva özetleri Supabase'in normalize `public.tournaments` tablosuna güvenli biçimde yansıtılır. Böylece herkese açık turnuva sayfaları yeni kayıtları aynı veritabanı kaynağından okuyabilir.
+
+Eski turnuva JSON'u kayıpsız uyumluluk için özel `legacy_payload` alanında tutulur; herkese açık RPC yanıtlarına eklenmez. Eski kayıttan kaldırılan turnuvalar silinmez, yalnızca arşivlenir.
