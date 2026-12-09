@@ -21,6 +21,18 @@ export interface PublicPlayerAchievement {
   description: string;
 }
 
+export interface PublicPlayerRanking {
+  profile_id: string;
+  username: string;
+  nickname: string;
+  avatar_path: string | null;
+  matches_played: number;
+  wins: number;
+  losses: number;
+  tournaments_played: number;
+  win_rate: number;
+}
+
 export interface PublicPlayerCareer {
   matches_played: number;
   wins: number;
@@ -188,4 +200,30 @@ export async function getPublicPlayerCareer(username: string): Promise<PublicPla
     win_rate: number(row.win_rate),
     achievements,
   };
+}
+
+export async function listPublicPlayerRankings(): Promise<PublicPlayerRanking[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase.rpc('list_public_player_rankings', { p_limit: 100 });
+  if (error) throw error;
+  if (!Array.isArray(data)) return [];
+  const number = (value: unknown) => typeof value === 'number' && Number.isFinite(value) ? value : Number(value) || 0;
+  return data.flatMap((value) => {
+    const row = record(value);
+    if (!row) return [];
+    const profileId = text(row.profile_id, 160);
+    const username = text(row.username, 30);
+    if (!profileId || !username) return [];
+    return [{
+      profile_id: profileId,
+      username,
+      nickname: text(row.nickname, 80) || username,
+      avatar_path: text(row.avatar_path, 2048) || null,
+      matches_played: number(row.matches_played),
+      wins: number(row.wins),
+      losses: number(row.losses),
+      tournaments_played: number(row.tournaments_played),
+      win_rate: number(row.win_rate),
+    }];
+  });
 }
