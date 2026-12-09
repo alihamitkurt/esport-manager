@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Gamepad2, Shield, Trophy, Users } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { useEsports } from '../context/EsportsContext';
@@ -6,8 +6,9 @@ import { calculateStandings } from '../services/domain';
 import { formatDisplayDate } from '../utils/date';
 import { TournamentStatusBadge } from '../components/StatusBadge';
 import { Avatar } from '../components/ui';
-import { Badge, Card, DataTable, EmptyState } from '../components/ui';
+import { Badge, Card, DataTable, EmptyState, LoadingState } from '../components/ui';
 import { PLATFORM_BRAND } from '../constants/brand';
+import { getPublicPlayerProfile, listPublicPlayerProfiles, type PublicProfile, type PublicProfileListItem } from '../repositories/publicProfileRepository';
 import {
   isPublicTournamentDetail,
   isPublicTournamentListItem,
@@ -32,37 +33,87 @@ const NoPublicData: React.FC<{ title: string; description: string }> = ({ title,
 export const PublicPlayersPage: React.FC = () => {
   const { db } = useEsports();
   const players = db.players.filter((player) => player.status === 'active');
+  const [profiles, setProfiles] = useState<PublicProfileListItem[]>([]);
+  const [loadingProfiles, setLoadingProfiles] = useState(true);
+  const [profileError, setProfileError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    void listPublicPlayerProfiles()
+      .then((items) => { if (active) setProfiles(items); })
+      .catch((error: unknown) => {
+        if (active) setProfileError(error instanceof Error ? error.message : 'Oyuncu profilleri yüklenemedi.');
+      })
+      .finally(() => { if (active) setLoadingProfiles(false); });
+    return () => { active = false; };
+  }, []);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <PageHeading
         eyebrow="Oyuncu kadrosu"
         title="Oyuncular"
-        description="Topluluklarda yer alan oyuncuların oyun profilleri ve rekabet bilgileri."
+        description="Topluluğa katılan oyuncuları keşfet, oyun profillerini incele ve rekabet edeceğin kişileri bul."
       />
-      {players.length ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {players.map((player) => (
-            <Link key={player.id} to={`/players/${player.id}`} className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50">
-              <div className="flex items-center gap-4">
-                <Avatar name={player.nickname} />
-                <div className="min-w-0">
-                  <h2 className="truncate text-lg font-bold text-bozok-text">{player.nickname}</h2>
-                  <p className="mt-1 truncate text-sm text-bozok-muted">
-                    {player.gameProfiles.map((profile) => profile.gameNameSnapshot).filter(Boolean).join(' · ') || 'Oyun profili eklenmedi'}
-                  </p>
-                </div>
-              </div>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {player.gameProfiles.slice(0, 3).map((profile) => (
-                  <Badge key={profile.id} tone="red">{profile.rank || profile.gameNameSnapshot}</Badge>
-                ))}
-              </div>
-            </Link>
-          ))}
+      <section aria-labelledby="community-player-profiles">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <h2 id="community-player-profiles" className="text-xl font-black text-bozok-text">Topluluk oyuncuları</h2>
+          <Badge>{profiles.length} profil</Badge>
         </div>
-      ) : (
-        <NoPublicData title="Yayınlanmış oyuncu profili bulunmuyor" description="Oyuncu profilleri herkese açık olarak yayımlandığında burada listelenecek." />
-      )}
+        {loadingProfiles ? (
+          <LoadingState label="Oyuncu profilleri yükleniyor..." />
+        ) : profileError ? (
+          <Card className="p-5">
+            <p role="alert" className="text-sm text-red-300">{profileError}</p>
+          </Card>
+        ) : profiles.length ? (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {profiles.map((profile) => (
+              <Link key={profile.profile_id} to={`/players/${encodeURIComponent(profile.username)}`} className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50">
+                <div className="flex items-center gap-4">
+                  <Avatar name={profile.nickname} src={profile.avatar_path || undefined} />
+                  <div className="min-w-0">
+                    <h3 className="truncate text-lg font-bold text-bozok-text">{profile.nickname}</h3>
+                    <p className="mt-1 truncate text-sm text-bozok-primary">@{profile.username}</p>
+                  </div>
+                </div>
+                {profile.bio && <p className="mt-4 line-clamp-3 text-sm leading-6 text-bozok-muted">{profile.bio}</p>}
+                <p className="mt-4 text-xs font-semibold text-bozok-primary">Profili görüntüle →</p>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <NoPublicData title="Henüz herkese açık oyuncu yok" description="Hesap ayarlarından profil görünürlüğünü açan oyuncular burada listelenir." />
+        )}
+      </section>
+
+      <section className="mt-12" aria-labelledby="organization-player-roster">
+        <h2 id="organization-player-roster" className="mb-4 text-xl font-black text-bozok-text">Organizasyon kadrosu</h2>
+        {players.length ? (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {players.map((player) => (
+              <Link key={player.id} to={`/players/${player.id}`} className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50">
+                <div className="flex items-center gap-4">
+                  <Avatar name={player.nickname} />
+                  <div className="min-w-0">
+                    <h3 className="truncate text-lg font-bold text-bozok-text">{player.nickname}</h3>
+                    <p className="mt-1 truncate text-sm text-bozok-muted">
+                      {player.gameProfiles.map((profile) => profile.gameNameSnapshot).filter(Boolean).join(' · ') || 'Oyun profili eklenmedi'}
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {player.gameProfiles.slice(0, 3).map((profile) => (
+                    <Badge key={profile.id} tone="red">{profile.rank || profile.gameNameSnapshot}</Badge>
+                  ))}
+                </div>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <NoPublicData title="Organizasyon oyuncusu bulunmuyor" description="Yönetim panelinden yayımlanan oyuncular burada listelenir." />
+        )}
+      </section>
     </div>
   );
 };
@@ -70,15 +121,68 @@ export const PublicPlayersPage: React.FC = () => {
 export const PublicPlayerDetailPage: React.FC = () => {
   const { id = '' } = useParams();
   const { db } = useEsports();
-  const player = db.players.find((item) => item.id === id && item.status === 'active');
+  const legacyPlayer = db.players.find((item) => item.id === id && item.status === 'active');
+  const [profile, setProfile] = useState<PublicProfile | null>(null);
+  const [loading, setLoading] = useState(!legacyPlayer);
+  const [error, setError] = useState('');
 
-  if (!player) {
+  useEffect(() => {
+    if (legacyPlayer) return;
+    let active = true;
+    void getPublicPlayerProfile(id)
+      .then((item) => { if (active) setProfile(item); })
+      .catch((loadError: unknown) => {
+        if (active) setError(loadError instanceof Error ? loadError.message : 'Oyuncu profili yüklenemedi.');
+      })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [id, legacyPlayer]);
+
+  if (loading) {
+    return <div className="mx-auto max-w-4xl px-4 py-16"><LoadingState label="Oyuncu profili yükleniyor..." /></div>;
+  }
+
+  if (!legacyPlayer && !profile) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-        <NoPublicData title="Oyuncu profili bulunamadı" description="Bu profil mevcut değil veya herkese açık olarak yayımlanmamış." />
+        <NoPublicData title="Oyuncu profili bulunamadı" description={error || 'Bu profil mevcut değil veya herkese açık olarak yayımlanmamış.'} />
         <Link to="/players" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text">
           <ArrowLeft className="h-4 w-4" /> Oyunculara dön
         </Link>
+      </div>
+    );
+  }
+
+  if (legacyPlayer) {
+    return (
+      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <Link to="/players" className="inline-flex items-center gap-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text">
+          <ArrowLeft className="h-4 w-4" /> Oyuncular
+        </Link>
+        <Card className="mt-6 p-6 sm:p-9">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+            <Avatar name={legacyPlayer.nickname} className="h-20 w-20 rounded-2xl text-xl" />
+            <div>
+              <Badge tone="green">Aktif oyuncu</Badge>
+              <h1 className="mt-3 text-3xl font-black text-bozok-text">{legacyPlayer.nickname}</h1>
+              <p className="mt-1 text-sm text-bozok-muted">Organizasyon oyuncu profili</p>
+            </div>
+          </div>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            {legacyPlayer.gameProfiles.map((game) => (
+              <div key={game.id} className="rounded-xl border border-bozok-border bg-bozok-secondary p-4">
+                <div className="flex items-center gap-2 text-sm font-bold text-bozok-text">
+                  <Gamepad2 className="h-4 w-4 text-bozok-primary" /> {game.gameNameSnapshot}
+                </div>
+                <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                  <div><dt className="text-xs text-bozok-muted">Oyun içi ad</dt><dd className="mt-1 font-medium text-bozok-text">{game.inGameName || '—'}</dd></div>
+                  <div><dt className="text-xs text-bozok-muted">Rank</dt><dd className="mt-1 font-medium text-bozok-text">{game.rank || '—'}</dd></div>
+                  {game.primaryRole && <div><dt className="text-xs text-bozok-muted">Rol</dt><dd className="mt-1 font-medium text-bozok-text">{game.primaryRole}</dd></div>}
+                </dl>
+              </div>
+            ))}
+          </div>
+        </Card>
       </div>
     );
   }
@@ -90,38 +194,46 @@ export const PublicPlayerDetailPage: React.FC = () => {
       </Link>
       <Card className="mt-6 p-6 sm:p-9">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-          <Avatar name={player.nickname} className="h-20 w-20 rounded-2xl text-xl" />
-          <div>
-            <Badge tone="green">Aktif oyuncu</Badge>
-            <h1 className="mt-3 text-3xl font-black text-bozok-text">{player.nickname}</h1>
-            <p className="mt-1 text-sm text-bozok-muted">Topluluk oyuncu profili</p>
+          <Avatar name={profile!.nickname} src={profile!.avatar_path || undefined} className="h-20 w-20 rounded-2xl text-xl" />
+          <div className="min-w-0">
+            <Badge tone="green">Herkese açık oyuncu</Badge>
+            <h1 className="mt-3 text-3xl font-black text-bozok-text">{profile!.nickname}</h1>
+            <p className="mt-1 text-sm text-bozok-primary">@{profile!.username}</p>
+            {profile!.full_name && <p className="mt-2 text-sm text-bozok-text">{profile!.full_name}</p>}
+            {profile!.university_name && <p className="mt-1 text-sm text-bozok-muted">{profile!.university_name}</p>}
           </div>
         </div>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2">
-          {player.gameProfiles.map((profile) => (
-            <div key={profile.id} className="rounded-xl border border-bozok-border bg-bozok-secondary p-4">
-              <div className="flex items-center gap-2 text-sm font-bold text-bozok-text">
-                <Gamepad2 className="h-4 w-4 text-bozok-primary" /> {profile.gameNameSnapshot}
-              </div>
-              <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
-                <div>
-                  <dt className="text-xs text-bozok-muted">Oyun içi ad</dt>
-                  <dd className="mt-1 font-medium text-bozok-text">{profile.inGameName || '—'}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-bozok-muted">Rank</dt>
-                  <dd className="mt-1 font-medium text-bozok-text">{profile.rank || '—'}</dd>
-                </div>
-                {profile.primaryRole && (
-                  <div>
-                    <dt className="text-xs text-bozok-muted">Rol</dt>
-                    <dd className="mt-1 font-medium text-bozok-text">{profile.primaryRole}</dd>
+        {profile!.bio && <p className="mt-6 border-t border-bozok-border pt-5 text-sm leading-7 text-bozok-muted">{profile!.bio}</p>}
+        {profile!.game_accounts.length > 0 && (
+          <section className="mt-7">
+            <h2 className="mb-3 text-lg font-bold text-bozok-text">Oyun hesapları</h2>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {profile!.game_accounts.map((game, index) => (
+                <div key={`${game.game}-${index}`} className="rounded-xl border border-bozok-border bg-bozok-secondary p-4">
+                  <h3 className="font-bold text-bozok-text">{game.game}</h3>
+                  <p className="mt-1 text-sm text-bozok-muted">{game.in_game_name}</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {game.rank && <Badge>{game.rank}</Badge>}
+                    {game.division && <Badge>{game.division}</Badge>}
+                    {game.primary_role && <Badge>{game.primary_role}</Badge>}
                   </div>
-                )}
-              </dl>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </section>
+        )}
+        {profile!.social_links.length > 0 && (
+          <section className="mt-7 border-t border-bozok-border pt-6">
+            <h2 className="mb-3 text-lg font-bold text-bozok-text">Sosyal bağlantılar</h2>
+            <div className="flex flex-wrap gap-2">
+              {profile!.social_links.map((link, index) => (
+                <a key={`${link.platform}-${index}`} href={link.url} target="_blank" rel="noreferrer" className="rounded-lg border border-bozok-border px-3 py-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text">
+                  {link.platform} ↗
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
       </Card>
     </div>
   );
