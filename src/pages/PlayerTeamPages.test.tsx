@@ -40,7 +40,6 @@ async function renderPage() {
     root.render(
       <MemoryRouter
         initialEntries={['/profile?tab=teams']}
-        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
       >
         <MyTeamsPage />
       </MemoryRouter>
@@ -190,7 +189,6 @@ describe('MyTeamDetailPage', () => {
       root.render(
         <MemoryRouter
           initialEntries={['/profile/teams/team_0123456789abcdef0123456789abcdef']}
-          future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
         >
           <Routes>
             <Route path="/profile/teams/:teamId" element={<MyTeamDetailPage />} />
@@ -250,7 +248,6 @@ describe('NotificationsPage', () => {
       root.render(
         <MemoryRouter
           initialEntries={['/notifications']}
-          future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
         >
           <NotificationsPage />
           <CurrentPath />
