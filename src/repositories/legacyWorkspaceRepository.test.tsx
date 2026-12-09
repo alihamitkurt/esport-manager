@@ -124,6 +124,7 @@ describe('legacyWorkspaceRepository normalized storage', () => {
     const workspace = { user_id: 'owner-2', club_name: 'Arena', data: database };
     supabaseMock.rpc
       .mockResolvedValueOnce({ data: null, error: null })
+      .mockResolvedValueOnce({ data: { upserted: 0, skipped_conflicts: 0, archived: 0 }, error: null })
       .mockResolvedValueOnce({ data: [workspace], error: null });
 
     await expect(createLegacyWorkspace('owner-2', 'Arena', database)).resolves.toEqual(workspace);
@@ -131,7 +132,10 @@ describe('legacyWorkspaceRepository normalized storage', () => {
       p_club_name: 'Arena',
       p_data: database,
     });
-    expect(supabaseMock.rpc).toHaveBeenNthCalledWith(2, 'load_my_club_workspace');
+    expect(supabaseMock.rpc).toHaveBeenNthCalledWith(2, 'sync_my_legacy_tournaments', {
+      p_tournaments: database.tournaments,
+    });
+    expect(supabaseMock.rpc).toHaveBeenNthCalledWith(3, 'load_my_club_workspace');
   });
 
   it('propagates normalized save errors', async () => {
@@ -146,9 +150,12 @@ describe('legacyWorkspaceRepository normalized storage', () => {
 
     await saveLegacyWorkspace('owner-4', database);
 
-    expect(supabaseMock.rpc).toHaveBeenCalledWith('save_my_club_workspace', {
+    expect(supabaseMock.rpc).toHaveBeenNthCalledWith(1, 'save_my_club_workspace', {
       p_club_name: database.settings.clubName,
       p_data: database,
+    });
+    expect(supabaseMock.rpc).toHaveBeenNthCalledWith(2, 'sync_my_legacy_tournaments', {
+      p_tournaments: database.tournaments,
     });
   });
 
@@ -186,6 +193,7 @@ describe('legacyWorkspaceRepository normalized storage', () => {
     supabaseMock.rpc
       .mockResolvedValueOnce({ data: [], error: null })
       .mockResolvedValueOnce({ data: null, error: null })
+      .mockResolvedValueOnce({ data: { upserted: 0, skipped_conflicts: 0, archived: 0 }, error: null })
       .mockResolvedValueOnce({
         data: [{
           user_id: user.id,
@@ -197,7 +205,7 @@ describe('legacyWorkspaceRepository normalized storage', () => {
 
     const { container, root } = await renderProvider(user);
     try {
-      expect(supabaseMock.rpc).toHaveBeenCalledTimes(3);
+      expect(supabaseMock.rpc).toHaveBeenCalledTimes(4);
       expect(supabaseMock.rpc).toHaveBeenNthCalledWith(1, 'load_my_club_workspace');
       expect(supabaseMock.rpc).toHaveBeenNthCalledWith(2, 'save_my_club_workspace', {
         p_club_name: 'Initial Arena',
@@ -205,7 +213,10 @@ describe('legacyWorkspaceRepository normalized storage', () => {
           settings: expect.objectContaining({ clubName: 'Initial Arena' }),
         }),
       });
-      expect(supabaseMock.rpc).toHaveBeenNthCalledWith(3, 'load_my_club_workspace');
+      expect(supabaseMock.rpc).toHaveBeenNthCalledWith(3, 'sync_my_legacy_tournaments', {
+        p_tournaments: database.tournaments,
+      });
+      expect(supabaseMock.rpc).toHaveBeenNthCalledWith(4, 'load_my_club_workspace');
       expect(container.querySelector('[data-testid="workspace"]')?.textContent).toContain(
         '"clubName":"Initial Arena","databaseReady":true'
       );
