@@ -56,3 +56,7 @@ Detaylar, erişim modeli, migration sırası, Edge Function ve yerel veritabanı
 Admin panelindeki mevcut ayrıntılı turnuva editörü (katılımcılar, kadrolar, fikstür, turnuva ağacı, dış turnuva sonuçları ve notlar) korunur. Her başarılı bulut çalışma alanı kaydından sonra turnuva özetleri Supabase'in normalize `public.tournaments` tablosuna güvenli biçimde yansıtılır. Böylece herkese açık turnuva sayfaları yeni kayıtları aynı veritabanı kaynağından okuyabilir.
 
 Eski turnuva JSON'u kayıpsız uyumluluk için özel `legacy_payload` alanında tutulur; herkese açık RPC yanıtlarına eklenmez. Eski kayıttan kaldırılan turnuvalar silinmez, yalnızca arşivlenir.
+
+### Turnuva alt kayıtlarının normalize edilmesi
+
+`0031` ve sonraki migration'lar ile turnuva katılımcıları, turnuvaya özel takım/kadro kayıtları, fikstürler, skorlar, eleme ağacı ve dış turnuva dereceleri ilişkisel tablolara eşitlenir. Eski oyuncu ve takım anlık görüntüleri korunur; küresel kulüp takımları üzerine yazılmaz. Kaldırılan kayıtlar fiziksel olarak silinmez, arşivlenir. Eşitleme yalnızca platform yöneticileri tarafından çalıştırılabilir.
