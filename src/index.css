@@ -749,3 +749,108 @@ body {
   color: inherit;
   text-shadow: none;
 }
+
+
+/* Refined data tables: clear hierarchy, comfortable spacing and usable horizontal scrolling. */
+.arena-admin-workspace main .arena-data-table-wrap,
+.arena-public-app .arena-data-table-wrap {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #5a4a25 #111318;
+}
+.arena-admin-workspace main .arena-data-table,
+.arena-public-app .arena-data-table {
+  min-width: 680px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #ececf0;
+}
+.arena-admin-workspace main .arena-data-table thead,
+.arena-public-app .arena-data-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, #202127, #191b20);
+}
+.arena-admin-workspace main .arena-data-table th,
+.arena-public-app .arena-data-table th {
+  white-space: nowrap;
+  border-bottom: 1px solid rgb(214 182 95 / 22%);
+  color: #c9b77f;
+  font-size: 10px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.arena-admin-workspace main .arena-data-table td,
+.arena-public-app .arena-data-table td {
+  border-bottom: 1px solid rgb(255 255 255 / 5%);
+  vertical-align: middle;
+  line-height: 1.55;
+}
+.arena-admin-workspace main .arena-data-table tbody tr:last-child td,
+.arena-public-app .arena-data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.arena-admin-workspace main .arena-data-table tbody tr,
+.arena-public-app .arena-data-table tbody tr {
+  background: rgb(255 255 255 / 0%);
+  transition: background-color .16s ease;
+}
+.arena-admin-workspace main .arena-data-table tbody tr:nth-child(even),
+.arena-public-app .arena-data-table tbody tr:nth-child(even) {
+  background: rgb(255 255 255 / 1.5%);
+}
+.arena-admin-workspace main .arena-data-table tbody tr:hover,
+.arena-public-app .arena-data-table tbody tr:hover {
+  background: rgb(214 182 95 / 7%);
+}
+.arena-admin-workspace main .arena-data-table tbody tr:last-child:hover td:first-child,
+.arena-public-app .arena-data-table tbody tr:last-child:hover td:first-child {
+  border-bottom-left-radius: 1rem;
+}
+.arena-admin-workspace main .arena-data-table tbody tr:last-child:hover td:last-child,
+.arena-public-app .arena-data-table tbody tr:last-child:hover td:last-child {
+  border-bottom-right-radius: 1rem;
+}
+
+/* Keep older page-specific tables visually consistent without changing their data or actions. */
+.arena-admin-workspace main .overflow-x-auto > table:not(.arena-data-table),
+.arena-public-app .overflow-x-auto > table:not(.arena-data-table) {
+  min-width: 640px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.arena-admin-workspace main .overflow-x-auto > table:not(.arena-data-table) thead,
+.arena-public-app .overflow-x-auto > table:not(.arena-data-table) thead {
+  background: linear-gradient(180deg, #202127, #191b20);
+}
+.arena-admin-workspace main .overflow-x-auto > table:not(.arena-data-table) th,
+.arena-public-app .overflow-x-auto > table:not(.arena-data-table) th {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgb(214 182 95 / 22%);
+  color: #c9b77f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.arena-admin-workspace main .overflow-x-auto > table:not(.arena-data-table) td,
+.arena-public-app .overflow-x-auto > table:not(.arena-data-table) td {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgb(255 255 255 / 5%);
+  vertical-align: middle;
+}
+.arena-admin-workspace main .overflow-x-auto > table:not(.arena-data-table) tbody tr:hover,
+.arena-public-app .overflow-x-auto > table:not(.arena-data-table) tbody tr:hover {
+  background: rgb(214 182 95 / 6%);
+}
+@media (max-width: 640px) {
+  .arena-admin-workspace main .arena-data-table,
+  .arena-public-app .arena-data-table { min-width: 620px; }
+  .arena-admin-workspace main .arena-data-table th,
+  .arena-admin-workspace main .arena-data-table td,
+  .arena-public-app .arena-data-table th,
+  .arena-public-app .arena-data-table td { padding: 12px 14px; }
+}
