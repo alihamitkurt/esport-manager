@@ -185,9 +185,16 @@ export const AccountProfilePage: React.FC = () => {
               {playerProfile.department ? ` · ${playerProfile.department}` : ''}
             </p>
           </div>
-          <Link to="/account/settings">
-            <Button variant="secondary"><UserRound className="h-4 w-4" /> Profili düzenle</Button>
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            {playerProfile.privacy.visible && playerProfile.username && (
+              <Link to={`/players/${encodeURIComponent(playerProfile.username)}`}>
+                <Button variant="secondary"><ExternalLink className="h-4 w-4" /> Herkese açık profilim</Button>
+              </Link>
+            )}
+            <Link to="/account/settings">
+              <Button variant="secondary"><UserRound className="h-4 w-4" /> Profili düzenle</Button>
+            </Link>
+          </div>
         </div>
 
         {playerProfile.bio && (
@@ -436,7 +443,7 @@ export const AccountSettingsPage: React.FC = () => {
                 <div>
                   <h2 className="text-lg font-bold text-bozok-text">Gizlilik tercihleri</h2>
                   <p className="mt-1 text-sm leading-6 text-bozok-muted">
-                    Tercihler hesabında kaydedilir. Herkese açık profil ve diğer kullanıcıların erişebileceği profil API'si henüz bulunmadığından bilgiler şu anda yayınlanmaz.
+                    Profil görünürlüğünü açtığında kullanıcı adın, takma adın, avatarın ve biyografin herkese açık oyuncu dizininde görünür. Gerçek ad, üniversite, oyun hesapları ve sosyal bağlantılar yalnızca ilgili paylaşım seçeneğini açtığında gösterilir. E-posta adresin hiçbir zaman yayınlanmaz.
                   </p>
                 </div>
                 {([
