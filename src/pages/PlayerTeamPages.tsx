@@ -37,6 +37,7 @@ import {
   listPendingTeamInvitations,
   listPlayerTeamMembers,
   markNotificationRead,
+  markAllNotificationsRead,
   removePlayerFromTeam,
   respondToTeamInvitation,
   searchPlayerByCode,
@@ -938,10 +939,35 @@ export const NotificationsPage: React.FC = () => {
 
   return (
     <main className={pageClass}>
-      <header className="mb-6">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-bozok-primary">Hesap</p>
-        <h1 className="mt-2 text-3xl font-black text-bozok-text">Bildirimler</h1>
-        <p className="mt-2 text-sm text-bozok-muted">Bildirimler kişisel Auth oturumuna göre sunucuda filtrelenir.</p>
+      <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-bozok-primary">Hesap</p>
+          <h1 className="mt-2 text-3xl font-black text-bozok-text">Bildirimler</h1>
+          <p className="mt-2 text-sm text-bozok-muted">Arkadaşlık, takım ve platform bildirimlerini buradan takip edebilirsin.</p>
+        </div>
+        {notifications.some((notification) => !notification.read_at) && (
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={Boolean(openingId)}
+            onClick={async () => {
+              setOpeningId('all');
+              setError('');
+              try {
+                const readAt = await markAllNotificationsRead();
+                setNotifications((current) => current.map((item) => (
+                  item.read_at ? item : { ...item, read_at: readAt }
+                )));
+              } catch (markError) {
+                setError(getPlayerTeamErrorMessage(markError));
+              } finally {
+                setOpeningId('');
+              }
+            }}
+          >
+            {openingId === 'all' ? 'İşaretleniyor...' : 'Tümünü okundu işaretle'}
+          </Button>
+        )}
       </header>
       {loading ? (
         <LoadingState label="Bildirimlerin yükleniyor..." />
