@@ -253,15 +253,15 @@ export const AdminLayout: React.FC = () => {
         </aside>
 
         <div className="min-w-0 pt-14 lg:ml-[17rem] lg:pt-0">
-          <div className="mx-auto min-h-screen max-w-[1500px] px-4 pb-10 pt-5 sm:px-6 lg:px-8 lg:pt-8">
-            <div className="mb-6 hidden items-center justify-between border-b border-bozok-border pb-4 lg:flex">
+          <div className="arena-admin-workspace mx-auto min-h-screen max-w-[1500px] px-4 pb-10 pt-5 sm:px-6 lg:px-8 lg:pt-8">
+            <div className="arena-admin-topbar mb-7 hidden items-center justify-between rounded-2xl border border-bozok-border bg-bozok-bg-secondary/80 px-5 py-4 lg:flex">
               <div>
                 <div className="text-xs font-semibold uppercase tracking-[0.18em] text-bozok-muted">
                   {APPLICATION_NAME} · Yönetim
                 </div>
                 <div className="mt-1 text-sm text-bozok-text">{db.settings.clubName}</div>
               </div>
-              <div className="text-xs text-bozok-muted">Kontrol Merkezi</div>
+              <div className="flex items-center gap-2 rounded-full border border-bozok-primary/20 bg-bozok-primary/5 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-bozok-muted"><Shield className="h-3.5 w-3.5 text-bozok-primary" /> Yönetim Alanı</div>
             </div>
             <main>
               <Outlet context={actions} />
