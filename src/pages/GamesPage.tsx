@@ -22,8 +22,8 @@ export const GamesPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="arena-admin-list-page arena-games-page space-y-6">
+      <div className="arena-page-heading flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-100">Oyun Yönetimi</h1>
           <p className="mt-1 text-sm text-zinc-400">
@@ -63,7 +63,7 @@ export const GamesPage: React.FC = () => {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="arena-entity-grid grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {db.games.map((game) => {
             const playerCount = db.players.filter((p) =>
               p.gameProfiles.some((gp) => gp.gameId === game.id)
@@ -73,7 +73,7 @@ export const GamesPage: React.FC = () => {
             return (
               <div
                 key={game.id}
-                className="flex flex-col justify-between rounded-xl border border-zinc-800 bg-[#13151c] p-5"
+                className="arena-entity-card flex flex-col justify-between rounded-xl border border-zinc-800 bg-[#13151c] p-5"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
