@@ -854,3 +854,136 @@ body {
   .arena-public-app .arena-data-table th,
   .arena-public-app .arena-data-table td { padding: 12px 14px; }
 }
+
+
+/* Unified admin UI polish: consistent page headers, cards, controls and responsive spacing. */
+.arena-admin-workspace main {
+  color: #f1f1f3;
+}
+.arena-admin-workspace main > .space-y-6,
+.arena-admin-workspace main > .space-y-7,
+.arena-admin-workspace main > .space-y-8 {
+  --arena-card-radius: 18px;
+}
+.arena-admin-workspace main h1 {
+  margin-bottom: .35rem;
+  color: #fafafa;
+  letter-spacing: -.045em;
+}
+.arena-admin-workspace main h1 + p,
+.arena-admin-workspace main header h1 ~ p {
+  max-width: 760px;
+  color: #a1a1aa;
+  line-height: 1.7;
+}
+.arena-admin-workspace main :is(section, article, [class*="rounded-xl"][class*="border"], [class*="rounded-2xl"][class*="border"]) {
+  scroll-margin-top: 120px;
+}
+.arena-admin-workspace main [class*="rounded-xl"][class*="border"][class*="bg-"],
+.arena-admin-workspace main [class*="rounded-2xl"][class*="border"][class*="bg-"] {
+  border-color: rgb(255 255 255 / 8%);
+}
+.arena-admin-workspace main .grid > [class*="rounded-xl"],
+.arena-admin-workspace main .grid > [class*="rounded-2xl"] {
+  min-width: 0;
+}
+.arena-admin-workspace main button:not(:disabled) {
+  -webkit-tap-highlight-color: transparent;
+}
+.arena-admin-workspace main button[class*="rounded-lg"],
+.arena-admin-workspace main button[class*="rounded-xl"] {
+  min-height: 38px;
+}
+.arena-admin-workspace main button[class*="bg-rose-800"],
+.arena-admin-workspace main button[class*="bg-accent-700"],
+.arena-admin-workspace main button[class*="bg-bozok-primary"] {
+  font-weight: 750;
+  letter-spacing: .005em;
+}
+.arena-admin-workspace main button[class*="border-zinc-700"],
+.arena-admin-workspace main button[class*="border-bozok-border"] {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 2%), transparent);
+}
+.arena-admin-workspace main input:not([type="checkbox"]):not([type="radio"]),
+.arena-admin-workspace main select,
+.arena-admin-workspace main textarea {
+  min-height: 42px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.arena-admin-workspace main textarea {
+  min-height: 96px;
+  line-height: 1.6;
+}
+.arena-admin-workspace main label > span:first-child,
+.arena-admin-workspace main label > div:first-child {
+  line-height: 1.45;
+}
+.arena-admin-workspace main :is(.text-xs, .text-\[11px\]) {
+  letter-spacing: .01em;
+}
+.arena-admin-workspace main [class*="rounded-full"][class*="border"] {
+  line-height: 1.35;
+}
+.arena-admin-workspace main .arena-stat-card,
+.arena-admin-workspace main .arena-panel {
+  border-color: rgb(255 255 255 / 8%);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(214 182 95 / 7%), transparent 55%),
+    linear-gradient(145deg, #1b1d23, #121419);
+}
+.arena-admin-workspace main .arena-stat-card:hover {
+  border-color: rgb(214 182 95 / 35%);
+  transform: translateY(-2px);
+}
+.arena-admin-workspace main :is(.overflow-x-auto, [class*="overflow-x-auto"]) {
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.arena-admin-workspace main :is(.text-zinc-500, .text-zinc-600) {
+  color: #858995;
+}
+.arena-admin-workspace main .border-dashed {
+  border-color: rgb(214 182 95 / 24%);
+}
+.arena-admin-workspace main :is(input, select, textarea):disabled,
+.arena-admin-workspace main button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+.arena-admin-workspace main :is(button, a, input, select, textarea) {
+  transition-duration: 160ms;
+}
+.arena-admin-workspace main :is(button, a):focus-visible {
+  outline: 2px solid #e8d28a;
+  outline-offset: 3px;
+}
+.arena-admin-workspace main [role="dialog"] {
+  max-height: min(88vh, 900px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (max-width: 768px) {
+  .arena-admin-workspace main {
+    padding-bottom: 2rem;
+  }
+  .arena-admin-workspace main > :is(.space-y-6, .space-y-7, .space-y-8) {
+    gap: 1.15rem;
+  }
+  .arena-admin-workspace main header {
+    align-items: flex-start;
+  }
+  .arena-admin-workspace main header > div,
+  .arena-admin-workspace main > div > div:first-child {
+    min-width: 0;
+  }
+  .arena-admin-workspace main button {
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arena-admin-workspace main * {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
