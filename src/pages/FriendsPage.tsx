@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Check, Copy, UserPlus, Users, X } from 'lucide-react';
 import { Avatar, Badge, Button, Card, EmptyState, Input, LoadingState } from '../components/ui';
-import { cancelFriendRequest, ensureFriendshipIdentity, listMyFriendships, removeFriend, respondToFriendRequest, sendFriendRequest, type FriendshipRow } from '../repositories/friendshipRepository';
+import { cancelFriendRequest, ensureFriendshipIdentity, listMyFriendships, removeFriend, respondToFriendRequest, sendFriendRequest, subscribeToFriendPresence, type FriendshipRow } from '../repositories/friendshipRepository';
 
 const pageClass = 'mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8';
 const nameOf = (item: FriendshipRow) => item.nickname || (item.username ? `@${item.username}` : item.player_code);
@@ -13,6 +13,8 @@ const dateOf = (value: string) => {
 export const FriendsPage: React.FC = () => {
   const [code, setCode] = useState('');
   const [myCode, setMyCode] = useState('');
+  const [myProfileId, setMyProfileId] = useState('');
+  const [onlineIds, setOnlineIds] = useState<Set<string>>(() => new Set());
   const [items, setItems] = useState<FriendshipRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -25,13 +27,25 @@ export const FriendsPage: React.FC = () => {
     setError('');
     try {
       const [identity, friendships] = await Promise.all([ensureFriendshipIdentity(), listMyFriendships()]);
-      setMyCode(identity);
+      setMyCode(identity.player_code);
+      setMyProfileId(identity.profile_id);
       setItems(friendships);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Arkadaş listesi yüklenemedi.');
     } finally { setLoading(false); }
   }, []);
   useEffect(() => { void load(); }, [load]);
+
+  useEffect(() => {
+    if (!myProfileId) return;
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
+    const friendIds = items.filter((item) => item.relationship === 'friend' && item.presence_key).map((item) => item.presence_key as string);
+    void subscribeToFriendPresence(myProfileId, friendIds, setOnlineIds)
+      .then((stop) => { if (cancelled) stop(); else cleanup = stop; })
+      .catch(() => setOnlineIds(new Set()));
+    return () => { cancelled = true; cleanup?.(); };
+  }, [myProfileId, items]);
 
   const send = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -66,6 +80,7 @@ export const FriendsPage: React.FC = () => {
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold text-bozok-text">{nameOf(item)}</p>
         <p className="text-xs text-bozok-muted">{item.username ? `@${item.username} · ` : ''}{item.player_code} · {dateOf(item.created_at)}</p>
+        {item.relationship === 'friend' && <p className={`mt-1 flex items-center gap-1.5 text-xs ${item.presence_key && onlineIds.has(item.presence_key) ? 'text-emerald-400' : 'text-bozok-muted'}`}><span className={`h-2 w-2 rounded-full ${item.presence_key && onlineIds.has(item.presence_key) ? 'bg-emerald-400' : 'bg-bozok-muted/60'}`} />{item.presence_key && onlineIds.has(item.presence_key) ? 'Çevrimiçi' : 'Çevrimdışı'}</p>
       </div>
       {actions}
     </Card>
