@@ -13,7 +13,7 @@ import { PLATFORM_BRAND } from '../constants/brand';
 import { ensureMyPlayerIdentity } from '../repositories/playerTeamRepository';
 import { createCommunityComment, createCommunityPost, deleteCommunityPost, listCommunityPosts, reportCommunityPost, toggleCommunityReaction, type CommunityPost } from '../repositories/communityRepository';
 import { listPublicEvents, type PublicEvent } from '../repositories/publicEventRepository';
-import { getPublicPlayerCareer, getPublicPlayerProfile, listPublicPlayerProfiles, type PublicPlayerCareer, type PublicProfile, type PublicProfileListItem } from '../repositories/publicProfileRepository';
+import { getPublicPlayerCareer, getPublicPlayerProfile, listPublicPlayerProfiles, listPublicPlayerRankings, type PublicPlayerCareer, type PublicPlayerRanking, type PublicProfile, type PublicProfileListItem } from '../repositories/publicProfileRepository';
 import {
   isPublicTournamentDetail,
   isPublicTournamentListItem,
@@ -504,6 +504,16 @@ export const PublicTournamentsPage: React.FC = () => {
   useEffect(() => {
     if (!isSupabaseConfigured) return;
     let active = true;
+    void listPublicPlayerRankings()
+      .then((items) => { if (active) setPlayerRankings(items); })
+      .catch((cause: unknown) => { if (active) setPlayerRankingsError(cause instanceof Error ? cause.message : 'Oyuncu sıralaması yüklenemedi.'); })
+      .finally(() => { if (active) setPlayerRankingsLoading(false); });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let active = true;
     void listPublicTournaments()
       .then((items) => { if (active) setRemoteTournaments(items || []); })
       .catch((cause: unknown) => {
@@ -801,6 +811,9 @@ export const PublicLeaderboardPage: React.FC = () => {
   const [globalStandings, setGlobalStandings] = useState<GlobalTeamStanding[]>([]);
   const [globalLoading, setGlobalLoading] = useState(isSupabaseConfigured);
   const [globalError, setGlobalError] = useState('');
+  const [playerRankings, setPlayerRankings] = useState<PublicPlayerRanking[]>([]);
+  const [playerRankingsLoading, setPlayerRankingsLoading] = useState(isSupabaseConfigured);
+  const [playerRankingsError, setPlayerRankingsError] = useState('');
   const standings = db.tournaments
     .filter(
       (tournament) =>
@@ -902,6 +915,30 @@ export const PublicLeaderboardPage: React.FC = () => {
               ]}
             />
           ) : <NoPublicData title="Henüz genel sıralama yok" description="Açık turnuvalarda maçlar tamamlanıp sonuçlar onaylandığında takımlar burada sıralanacak." />}
+        </Card>
+      )}
+      {isSupabaseConfigured && (
+        <Card className="mb-8 overflow-hidden">
+          <div className="border-b border-bozok-border p-5">
+            <h2 className="font-bold text-bozok-text">Oyuncu sıralaması</h2>
+            <p className="mt-1 text-xs text-bozok-muted">Bireysel açık turnuvalardaki onaylanmış maç sonuçlarına göre</p>
+          </div>
+          {playerRankingsLoading ? <div className="p-5"><LoadingState label="Oyuncu sıralaması yükleniyor..." /></div> : playerRankingsError ? <p role="alert" className="p-5 text-sm text-rose-300">{playerRankingsError}</p> : playerRankings.length ? (
+            <DataTable
+              caption="Oyuncu sıralaması"
+              rows={playerRankings}
+              rowKey={(row) => row.profile_id}
+              columns={[
+                { id: 'rank', header: '#', render: (row) => <span className="font-mono text-bozok-muted">{playerRankings.indexOf(row) + 1}</span> },
+                { id: 'player', header: 'Oyuncu', render: (row) => <Link to={`/players/${encodeURIComponent(row.username)}`} className="font-bold text-bozok-text hover:text-bozok-primary">{row.nickname}</Link> },
+                { id: 'played', header: 'Maç', render: (row) => row.matches_played },
+                { id: 'wins', header: 'Galibiyet', render: (row) => row.wins },
+                { id: 'losses', header: 'Mağlubiyet', render: (row) => row.losses },
+                { id: 'rate', header: 'Galibiyet %', render: (row) => <Badge tone="red">%{row.win_rate.toLocaleString('tr-TR')}</Badge> },
+                { id: 'tournaments', header: 'Turnuva', render: (row) => row.tournaments_played },
+              ]}
+            />
+          ) : <NoPublicData title="Henüz oyuncu sıralaması yok" description="Bireysel turnuva maçları onaylandıkça oyuncular burada listelenecek." />}
         </Card>
       )}
       {standings.length ? (
