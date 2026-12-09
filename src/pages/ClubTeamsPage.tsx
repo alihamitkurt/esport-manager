@@ -135,8 +135,8 @@ export const ClubTeamsPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="arena-admin-list-page arena-teams-page space-y-6">
+      <header className="arena-page-heading flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-accent-700/50 bg-accent-tint-15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-accent-300">
             <Shield className="h-3.5 w-3.5" />
@@ -164,7 +164,7 @@ export const ClubTeamsPage: React.FC = () => {
         </div>
       )}
 
-      <section className="flex flex-col gap-3 rounded-xl border border-zinc-800 bg-surface-card p-3 sm:flex-row">
+      <section className="arena-filter-bar flex flex-col gap-3 rounded-xl border border-zinc-800 bg-surface-card p-3 sm:flex-row">
         <label className="relative min-w-48 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
           <input
@@ -213,7 +213,7 @@ export const ClubTeamsPage: React.FC = () => {
           )}
         </div>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="arena-entity-grid grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {visibleTeams.map((team) => {
             const game = db.games.find((item) => item.id === team.gameId);
             const captain = db.players.find((player) => player.id === team.captainId);
