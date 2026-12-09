@@ -157,7 +157,7 @@ export const TournamentsPage: React.FC<TournamentsPageProps> = ({
       ];
 
     return (
-      <div className="space-y-5">
+      <div className="arena-tournament-detail space-y-5">
         {/* Top Breadcrumb / Header */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
@@ -308,7 +308,7 @@ export const TournamentsPage: React.FC<TournamentsPageProps> = ({
 
   // Tournament List View
   return (
-    <div className="space-y-6">
+    <div className="arena-tournament-list space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-100">Turnuvalar</h1>
