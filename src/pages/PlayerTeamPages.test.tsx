@@ -229,6 +229,7 @@ describe('NotificationsPage', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    repositoryMock.subscribeToMyNotifications.mockResolvedValue(() => {});
     repositoryMock.getPlayerTeamErrorMessage.mockReturnValue('İşlem tamamlanamadı.');
     repositoryMock.listMyNotifications.mockResolvedValue([{
       id: 'notification_1',
