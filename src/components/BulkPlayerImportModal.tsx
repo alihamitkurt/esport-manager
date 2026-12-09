@@ -29,7 +29,7 @@ const rowStatusLabels = {
 const rowStatusClasses = {
   new: 'border-emerald-800 bg-emerald-950/50 text-emerald-300',
   duplicate: 'border-amber-800 bg-amber-950/50 text-amber-200',
-  invalid: 'border-rose-800 bg-rose-950/50 text-rose-200',
+  invalid: 'border-bozok-primary/35 bg-bozok-primary/10 text-bozok-primary',
 } as const;
 
 export const BulkPlayerImportModal: React.FC<BulkPlayerImportModalProps> = ({
@@ -141,7 +141,7 @@ export const BulkPlayerImportModal: React.FC<BulkPlayerImportModalProps> = ({
         </div>
 
         {fileError && (
-          <div role="alert" className="mt-2 text-xs text-rose-300">{fileError}</div>
+          <div role="alert" className="mt-2 text-xs text-bozok-primary">{fileError}</div>
         )}
 
         <textarea
@@ -152,21 +152,21 @@ export const BulkPlayerImportModal: React.FC<BulkPlayerImportModalProps> = ({
           }}
           placeholder={'Kullanıcı Adı,Gerçek İsim,Discord Adı,Oyun Adı,Oyun İçi Kullanıcı Adı,Rank,Optimi ID\nAyaz,Ayaz Demir,ayaz#1234,Valorant,Ayaz#TR1,Elmas,OPT-123'}
           rows={5}
-          className="mt-3 w-full resize-y rounded-lg border border-zinc-700 bg-[#0d0f14] p-3 font-mono text-xs text-zinc-100 placeholder:text-zinc-600 focus:border-rose-700 focus:outline-none"
+          className="mt-3 w-full resize-y rounded-lg border border-zinc-700 bg-[#0d0f14] p-3 font-mono text-xs text-zinc-100 placeholder:text-zinc-600 focus:border-bozok-primary focus:outline-none"
         />
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-3 text-xs">
             <span className="text-emerald-300">Yeni: {newCount}</span>
             <span className="text-amber-200">Mükerrer: {duplicateCount}</span>
-            <span className="text-rose-300">Hatalı: {invalidCount}</span>
+            <span className="text-bozok-primary">Hatalı: {invalidCount}</span>
           </div>
           <label className="flex items-center gap-2 text-xs text-zinc-300">
             Mükerrer kayıtlar:
             <select
               value={strategy}
               onChange={(event) => setStrategy(event.target.value as DuplicateImportStrategy)}
-              className="rounded-lg border border-zinc-700 bg-[#0d0f14] px-2.5 py-1.5 text-xs text-zinc-100 focus:border-rose-700 focus:outline-none"
+              className="rounded-lg border border-zinc-700 bg-[#0d0f14] px-2.5 py-1.5 text-xs text-zinc-100 focus:border-bozok-primary focus:outline-none"
             >
               <option value="skip">Atla</option>
               <option value="update">Dolu alanları güncelle</option>
@@ -201,7 +201,7 @@ export const BulkPlayerImportModal: React.FC<BulkPlayerImportModalProps> = ({
                           ? `${rowStatusLabels.duplicate} - ${strategy === 'skip' ? 'Atlanacak' : 'Güncellenecek'}`
                           : rowStatusLabels[row.status]}
                       </span>
-                      {row.error && <div className="mt-1 max-w-48 text-[10px] text-rose-300">{row.error}</div>}
+                      {row.error && <div className="mt-1 max-w-48 text-[10px] text-bozok-primary">{row.error}</div>}
                     </td>
                     <td className="max-w-48 truncate px-3 py-2 font-medium text-zinc-100">{row.nickname || '—'}</td>
                     <td className="max-w-48 truncate px-3 py-2 text-zinc-300">{row.realName || '—'}</td>
@@ -227,7 +227,7 @@ export const BulkPlayerImportModal: React.FC<BulkPlayerImportModalProps> = ({
         </div>
 
         {importError && (
-          <div role="alert" className="mt-3 rounded-lg border border-rose-800 bg-rose-950/40 p-3 text-xs text-rose-200">
+          <div role="alert" className="mt-3 rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 p-3 text-xs text-bozok-primary">
             {importError}
           </div>
         )}
@@ -244,7 +244,7 @@ export const BulkPlayerImportModal: React.FC<BulkPlayerImportModalProps> = ({
             type="button"
             onClick={handleImport}
             disabled={newCount + (strategy === 'update' ? duplicateCount : 0) === 0}
-            className="inline-flex items-center gap-2 rounded-lg bg-rose-800 px-3.5 py-2 text-xs font-medium text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-bozok-primary text-[#11100b] px-3.5 py-2 text-xs font-medium text-white hover:bg-bozok-primary/10 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Upload className="h-3.5 w-3.5" />
             İçe Aktar
