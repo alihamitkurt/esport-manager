@@ -10,6 +10,7 @@ import { TournamentStatusBadge } from '../components/StatusBadge';
 import { Avatar } from '../components/ui';
 import { Badge, Card, DataTable, EmptyState, LoadingState } from '../components/ui';
 import { PLATFORM_BRAND } from '../constants/brand';
+import { listPublicEvents, type PublicEvent } from '../repositories/publicEventRepository';
 import { getPublicPlayerProfile, listPublicPlayerProfiles, type PublicProfile, type PublicProfileListItem } from '../repositories/publicProfileRepository';
 import {
   isPublicTournamentDetail,
@@ -732,34 +733,125 @@ export const PublicLeaderboardPage: React.FC = () => {
   );
 };
 
-export const PublicEventsPage: React.FC = () => (
-  <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-    <PageHeading eyebrow="Topluluk takvimi" title="Etkinlikler" description="Katılımcı organizasyonların kampüs buluşmaları ve e-spor etkinlikleri." />
-    <NoPublicData title="Henüz etkinlik duyurusu yok" description="Etkinlik sistemi henüz yayında değil. Yeni etkinlikler duyurulduğunda bu sayfada listelenecek." />
-  </div>
-);
+export const PublicEventsPage: React.FC = () => {
+  const [events, setEvents] = useState<PublicEvent[]>([]);
+  const [loading, setLoading] = useState(isSupabaseConfigured);
+  const [error, setError] = useState('');
+  const [search, setSearch] = useState('');
 
-export const PublicNewsPage: React.FC = () => (
-  <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-    <PageHeading eyebrow="Topluluk haberleri" title="Haberler ve duyurular" description="Katılımcı topluluklardan güncel haberler." />
-    <NoPublicData title="Henüz haber yayınlanmadı" description="Haber ve duyuru yönetimi henüz mevcut değil. İçerikler yayımlanmaya başladığında burada görünecek." />
-  </div>
-);
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let active = true;
+    void listPublicEvents()
+      .then((items) => { if (active) setEvents(items); })
+      .catch((cause: unknown) => {
+        if (active) setError(cause instanceof Error ? cause.message : 'Etkinlikler yüklenemedi.');
+      })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
 
-export const PublicAboutPage: React.FC = () => (
-  <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-    <PageHeading eyebrow="Hakkımızda" title={PLATFORM_BRAND.name} description={PLATFORM_BRAND.description} />
-    <Card className="max-w-3xl p-6 sm:p-9">
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Users className="h-6 w-6" /></div>
-      <h2 className="mt-5 text-xl font-black text-bozok-text">Birlikte oynuyor, birlikte gelişiyoruz.</h2>
-      <p className="mt-3 text-sm leading-7 text-bozok-muted">
-        {PLATFORM_BRAND.name}, üniversitelerin ve e-spor topluluklarının oyuncu
-        profillerini, takımlarını, turnuvalarını ve etkinliklerini bir araya
-        getirmeyi amaçlayan bağımsız bir platformdur.
-      </p>
-      <Link to="/tournaments" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-bozok-text hover:text-bozok-primary">
-        Turnuvaları keşfet <ArrowRight className="h-4 w-4" />
-      </Link>
-    </Card>
-  </div>
-);
+  const normalizedSearch = search.trim().toLocaleLowerCase('tr-TR');
+  const filteredEvents = events.filter((event) =>
+    [event.title, event.description, event.location || '', event.university_name || '']
+      .some((value) => value.toLocaleLowerCase('tr-TR').includes(normalizedSearch))
+  );
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <PageHeading
+        eyebrow="Topluluk takvimi"
+        title="Etkinlikler"
+        description="Katılımcı organizasyonların kampüs buluşmaları ve e-spor etkinlikleri."
+      />
+      {loading ? (
+        <LoadingState label="Etkinlikler yükleniyor..." />
+      ) : error ? (
+        <Card className="p-5">
+          <p role="alert" className="text-sm text-red-300">{error}</p>
+        </Card>
+      ) : events.length === 0 ? (
+        <NoPublicData
+          title="Henüz etkinlik duyurusu yok"
+          description="Organizasyonlar etkinliklerini yayımladığında tarih, konum ve kayıt bilgileri burada görünecek."
+        />
+      ) : (
+        <>
+          <PublicSearchInput
+            value={search}
+            onChange={setSearch}
+            placeholder="Etkinlik, konum veya üniversite ara..."
+          />
+          {filteredEvents.length === 0 ? (
+            <NoPublicData
+              title="Aramana uygun etkinlik bulunamadı"
+              description="Başka bir etkinlik adı, konum veya üniversite deneyebilirsin."
+            />
+          ) : (
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {filteredEvents.map((event) => (
+                <article
+                  key={event.event_id}
+                  className="rounded-2xl border border-bozok-border bg-bozok-card p-5"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="rounded-lg bg-bozok-primary/10 px-3 py-1 text-xs font-bold text-bozok-primary">
+                      {event.university_name || 'Topluluk etkinliği'}
+                    </span>
+                    <span className="text-xs text-bozok-muted">
+                      {new Date(event.starts_at).toLocaleDateString('tr-TR', { dateStyle: 'medium' })}
+                    </span>
+                  </div>
+                  <h2 className="mt-5 text-xl font-black text-bozok-text">{event.title}</h2>
+                  {event.description && (
+                    <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-bozok-muted">
+                      {event.description}
+                    </p>
+                  )}
+                  <dl className="mt-5 space-y-2 border-t border-bozok-border pt-4 text-sm">
+                    <div className="flex items-start justify-between gap-3">
+                      <dt className="text-bozok-muted">Başlangıç</dt>
+                      <dd className="text-right font-medium text-bozok-text">
+                        {new Date(event.starts_at).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' })}
+                      </dd>
+                    </div>
+                    {event.ends_at && (
+                      <div className="flex items-start justify-between gap-3">
+                        <dt className="text-bozok-muted">Bitiş</dt>
+                        <dd className="text-right font-medium text-bozok-text">
+                          {new Date(event.ends_at).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' })}
+                        </dd>
+                      </div>
+                    )}
+                    {event.location && (
+                      <div className="flex items-start justify-between gap-3">
+                        <dt className="text-bozok-muted">Konum</dt>
+                        <dd className="text-right font-medium text-bozok-text">{event.location}</dd>
+                      </div>
+                    )}
+                    {event.capacity && (
+                      <div className="flex items-start justify-between gap-3">
+                        <dt className="text-bozok-muted">Kapasite</dt>
+                        <dd className="text-right font-medium text-bozok-text">{event.capacity} kişi</dd>
+                      </div>
+                    )}
+                  </dl>
+                  {event.registration_url && (
+                    <a
+                      href={event.registration_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bozok-button-primary mt-5 inline-flex min-h-10 w-full items-center justify-center rounded-lg px-4 py-2 text-sm font-bold"
+                    >
+                      Kayıt / detay bağlantısı <ArrowRight className="ml-2 h-4 w-4" />
+                    </a>
+                  )}
+                </article>
+              ))}
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+};
