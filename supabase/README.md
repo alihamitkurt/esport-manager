@@ -34,7 +34,7 @@ and staged cutover are required before the new tables become the write source.
 
 For future schema changes, review them against a fresh local Supabase
 instance and confirm the target project has a backup before deployment. The
-13 migrations listed below are already applied to the connected target project. Each file is
+15 version-controlled migrations listed below are already applied to the connected target project. Each file is
 transaction-wrapped; most schema objects are intentionally created without
 `IF NOT EXISTS`, so unexpected pre-existing objects stop the migration.
 Function definitions use `CREATE OR REPLACE` where specified. Do not run
