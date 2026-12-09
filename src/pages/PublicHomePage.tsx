@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Gamepad2, Shield, Trophy, Users } from 'lucide-react';
+import { ArrowRight, Shield, Trophy, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useEsports } from '../context/EsportsContext';
 import { formatDisplayDate } from '../utils/date';
 import { TournamentStatusBadge } from '../components/StatusBadge';
 import { BrandMark } from '../components/BozokBrand';
-import { Badge, Button, Card, EmptyState } from '../components/ui';
+import { Badge, Button, EmptyState } from '../components/ui';
 import { PLATFORM_BRAND } from '../constants/brand';
-import { DEFAULT_SETTINGS } from '../services/storage';
 import { isSupabaseConfigured } from '../lib/supabase';
 import { listPublicTournaments, type PublicTournament } from '../repositories/publicCommunityRepository';
 import { isPublicTournamentInDiscovery } from '../services/tournamentVisibility';
@@ -19,7 +18,7 @@ const publicStatusLabels: Record<string, string> = {
 };
 
 export const PublicHomePage: React.FC = () => {
-  const { db, databaseReady } = useEsports();
+  const { db } = useEsports();
   const [publicTournaments, setPublicTournaments] = useState<PublicTournament[]>([]);
 
   useEffect(() => {
@@ -36,11 +35,6 @@ export const PublicHomePage: React.FC = () => {
     .sort((a, b) => a.date.localeCompare(b.date))
     .slice(0, 3);
   const featuredRemoteTournaments = publicTournaments.slice(0, 3);
-  const organizationName =
-    databaseReady && db.settings.clubName.trim() !== DEFAULT_SETTINGS.clubName
-      ? db.settings.clubName.trim()
-      : '';
-
   return (
     <div>
       <section className="arena-hero relative isolate overflow-hidden">
@@ -50,15 +44,15 @@ export const PublicHomePage: React.FC = () => {
           <div className="relative z-10 max-w-3xl">
             <div className="arena-kicker">
               <span className="arena-kicker-dot" />
-              {organizationName || 'ÜNİVERSİTE E-SPOR TOPLULUĞU'}
+              E-SPOR PLATFORMU
               <span className="arena-kicker-line" />
               <span className="text-bozok-muted">KEŞFET</span>
             </div>
             <h1 className="arena-display mt-8 text-[3.5rem] font-normal leading-[1.05] tracking-[-0.045em] text-white sm:text-6xl lg:text-[6.2rem]">
-              <span className="arena-brand-initial">E</span>sport-<span className="arena-brand-initial">M</span>anager
+              <span className="arena-brand-initial">e</span>Sport <span className="arena-brand-initial">M</span>anager
             </h1>
             <p className="mt-7 max-w-xl text-base leading-8 text-zinc-300 sm:text-lg">
-              Oyuncuları, takımları ve turnuvaları tek yerde keşfet. Profilini oluştur, takımını kur ve üniversite e-spor topluluğunun bir parçası ol.
+              Oyuncuları, takımları ve turnuvaları tek yerde keşfet. Profilini oluştur, takımını kur ve e-spor ekosisteminin bir parçası ol.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link to="/register" className="arena-cta-primary">
@@ -77,7 +71,7 @@ export const PublicHomePage: React.FC = () => {
 
           <div className="arena-showcase relative mx-auto w-full max-w-[500px]">
             <div className="arena-showcase-top">
-              <span className="flex items-center gap-2"><span className="arena-live-dot" /> E-SPOR TOPLULUK MERKEZİ</span>
+              <span className="flex items-center gap-2"><span className="arena-live-dot" /> E-SPOR PLATFORMU</span>
               <span>KEŞFET / 01</span>
             </div>
             <div className="arena-showcase-main">
@@ -88,7 +82,7 @@ export const PublicHomePage: React.FC = () => {
                   <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#d2b45c]/35 bg-[#090a0d] p-1.5 shadow-[0_0_28px_rgba(210,180,92,0.16)]"><BrandMark className="h-full w-full object-contain" /></span>
                 </div>
                 <div className="mt-14">
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">KENDİ TOPLULUĞUNU OLUŞTUR</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">TAKIMINI KUR, REKABETE KATIL</p>
                   <h2 className="mt-3 max-w-sm text-4xl font-black leading-[1.02] tracking-[-0.055em] text-white sm:text-5xl">OYUNCU OL.<br/>TAKIM KUR.<br/><span className="text-[#d2b45c]">ZİRVEYE OYNA.</span></h2>
                 </div>
                 <div className="mt-12 grid grid-cols-3 gap-2">
@@ -98,7 +92,7 @@ export const PublicHomePage: React.FC = () => {
                 </div>
               </div>
             </div>
-            <div className="arena-showcase-foot"><span>{PLATFORM_BRAND.name}</span><span>ÜNİVERSİTE E-SPOR AĞI</span></div>
+            <div className="arena-showcase-foot"><span>{PLATFORM_BRAND.name}</span><span>OYUNCU VE TURNUVA PLATFORMU</span></div>
             <div className="arena-index-mark">01 / 03</div>
           </div>
         </div>
@@ -163,22 +157,6 @@ export const PublicHomePage: React.FC = () => {
           )}
         </section>
 
-        <section className="arena-section-updates">
-          <Card className="p-6 sm:p-8">
-            <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary">
-                <Gamepad2 className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.15em] text-bozok-primary">Duyurular</p>
-                <h2 className="mt-1 text-xl font-black text-bozok-text">Duyurular</h2>
-              </div>
-            </div>
-            <div className="mt-5">
-              <EmptyState title="Henüz haber yayınlanmadı" description="Topluluk haberleri ve duyuruları yayımlandığında burada görünecek." />
-            </div>
-          </Card>
-        </section>
       </div>
     </div>
   );
