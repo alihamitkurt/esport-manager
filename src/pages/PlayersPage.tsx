@@ -79,8 +79,8 @@ export const PlayersPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="arena-admin-list-page arena-players-page space-y-6">
+      <div className="arena-page-heading flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-100">
             Merkezi Oyuncu Havuzu
@@ -113,7 +113,7 @@ export const PlayersPage: React.FC = () => {
       </div>
 
       {/* Filters */}
-      <div className="grid grid-cols-1 gap-3 rounded-xl border border-zinc-800 bg-[#13151c] p-4 md:grid-cols-12">
+      <div className="arena-filter-bar grid grid-cols-1 gap-3 rounded-xl border border-zinc-800 bg-[#13151c] p-4 md:grid-cols-12">
         <div className="relative md:col-span-6">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-500" />
           <input
@@ -198,7 +198,7 @@ export const PlayersPage: React.FC = () => {
           {filteredPlayers.map((player) => (
             <div
               key={player.id}
-              className="flex flex-col justify-between rounded-xl border border-zinc-800 bg-[#13151c] p-4 transition-colors hover:border-zinc-700"
+              className="arena-entity-card flex flex-col justify-between rounded-xl border border-zinc-800 bg-[#13151c] p-4 transition-colors hover:border-zinc-700"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
