@@ -922,7 +922,10 @@ export const NotificationsPage: React.FC = () => {
   useEffect(() => {
     let active = true;
     let stop: (() => void) | undefined;
-    const subscription = subscribeToMyNotifications(() => { void load(); });
+    const subscription = subscribeToMyNotifications(() => {
+      void load();
+      window.dispatchEvent(new Event(NOTIFICATIONS_CHANGED_EVENT));
+    });
     if (subscription && typeof subscription.then === 'function') {
       void subscription
         .then((cleanup) => {
