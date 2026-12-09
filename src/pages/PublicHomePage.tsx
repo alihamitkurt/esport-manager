@@ -51,7 +51,7 @@ export const PublicHomePage: React.FC = () => {
               Oyuncular, takımlar ve turnuvalar için tek merkez. Organizasyonunu oluştur, rekabeti takip et ve sahadaki yerini al.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link to="/register" className="arena-cta-primary">Platforma katıl <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/register" className="arena-cta-primary">Hemen katıl <ArrowRight className="h-4 w-4" /></Link>
               <Link to="/tournaments" className="arena-cta-secondary">Turnuvaları keşfet <Trophy className="h-4 w-4" /></Link>
             </div>
             <div className="mt-12 grid max-w-xl grid-cols-3 border-t border-white/10 pt-5">
