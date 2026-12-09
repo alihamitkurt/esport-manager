@@ -386,6 +386,32 @@ export async function getPrivateTeamLogoUrl(path: string): Promise<string> {
   return data.signedUrl;
 }
 
+export async function subscribeToMyNotifications(onChange: () => void): Promise<() => void> {
+  const client = getClient();
+  const { data, error } = await client.auth.getUser();
+  if (error) throw error;
+  const userId = data.user?.id;
+  if (!userId) throw new Error('Bildirimleri dinlemek için oturum açmalısın.');
+
+  const channel = client
+    .channel(`user:${userId}:notifications`)
+    .on(
+      'postgres_changes',
+      {
+        event: '*',
+        schema: 'public',
+        table: 'notifications',
+        filter: `user_id=eq.${userId}`,
+      },
+      () => onChange()
+    )
+    .subscribe();
+
+  return () => {
+    void client.removeChannel(channel);
+  };
+}
+
 export async function listMyNotifications(): Promise<TeamNotificationRow[]> {
   const { data, error } = await getClient()
     .from('notifications')
