@@ -16,7 +16,7 @@ interface TournamentFixturesTabProps {
 export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
   tournament,
 }) => {
-  const { db, handleUpsertMatch, handleDeleteMatch } = useEsports();
+  const { db, handleUpsertMatch, handleGenerateRoundRobinFixtures, handleDeleteMatch } = useEsports();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingMatch, setEditingMatch] = useState<TournamentMatch | null>(null);
@@ -128,15 +128,39 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={openNewMatch}
-          disabled={tournament.teams.length < 2}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-rose-800 px-3.5 py-2 text-xs font-medium text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <Plus className="h-3.5 w-3.5" />
-          Maç Ekle
-        </button>
+        <div className="flex flex-wrap gap-2">
+          {tournament.matches.length === 0 && (
+            <>
+              <button
+                type="button"
+                onClick={() => handleGenerateRoundRobinFixtures(tournament.id, 'single')}
+                disabled={tournament.teams.length < 2}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-[#1b1e27] px-3 py-2 text-xs font-medium text-zinc-200 hover:border-rose-700 disabled:cursor-not-allowed disabled:opacity-40"
+                title="Her takım diğer takımlarla bir kez karşılaşır"
+              >
+                <Calendar className="h-3.5 w-3.5" /> Tek Devreli Lig
+              </button>
+              <button
+                type="button"
+                onClick={() => handleGenerateRoundRobinFixtures(tournament.id, 'double')}
+                disabled={tournament.teams.length < 2}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-[#1b1e27] px-3 py-2 text-xs font-medium text-zinc-200 hover:border-rose-700 disabled:cursor-not-allowed disabled:opacity-40"
+                title="Her takım diğer takımlarla iç saha ve deplasmanda karşılaşır"
+              >
+                <Calendar className="h-3.5 w-3.5" /> Çift Devreli Lig
+              </button>
+            </>
+          )}
+          <button
+            type="button"
+            onClick={openNewMatch}
+            disabled={tournament.teams.length < 2}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-rose-800 px-3.5 py-2 text-xs font-medium text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Maç Ekle
+          </button>
+        </div>
       </div>
 
       {tournament.teams.length < 2 && (
