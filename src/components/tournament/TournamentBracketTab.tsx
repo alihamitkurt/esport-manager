@@ -154,7 +154,7 @@ export const TournamentBracketTab: React.FC<TournamentBracketTabProps> = ({ tour
   ).size;
 
   return (
-    <div className="space-y-5">
+    <div className="arena-bracket-workspace space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold text-zinc-100">Turnuva Ağacı</h2>
