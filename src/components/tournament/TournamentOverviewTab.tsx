@@ -78,7 +78,7 @@ export const TournamentOverviewTab: React.FC<TournamentOverviewTabProps> = ({
               <TournamentStatusBadge status={tournament.status} />
             </div>
             <div className="flex flex-wrap items-center gap-4 text-sm text-zinc-300">
-              <span className="inline-flex items-center gap-1.5 text-rose-300">
+              <span className="inline-flex items-center gap-1.5 text-bozok-primary">
                 <Gamepad2 className="h-4 w-4" />
                 {tournament.gameSnapshot.name}
               </span>
@@ -126,11 +126,11 @@ export const TournamentOverviewTab: React.FC<TournamentOverviewTabProps> = ({
         {tournament.category === 'internal' && <button
           type="button"
           onClick={() => onGoToTab('participants')}
-          className="rounded-xl border border-zinc-800 bg-[#13151c] p-4 text-left hover:border-rose-900/70"
+          className="rounded-xl border border-zinc-800 bg-[#13151c] p-4 text-left hover:border-bozok-primary/35"
         >
           <div className="flex items-center justify-between text-xs text-zinc-400">
             <span>Katılımcılar</span>
-            <Users className="h-4 w-4 text-rose-400" />
+            <Users className="h-4 w-4 text-bozok-primary" />
           </div>
           <div className="mt-2 text-2xl font-bold text-zinc-100">
             {tournament.participants.length}
@@ -143,11 +143,11 @@ export const TournamentOverviewTab: React.FC<TournamentOverviewTabProps> = ({
         <button
           type="button"
           onClick={() => onGoToTab('teams')}
-          className="rounded-xl border border-zinc-800 bg-[#13151c] p-4 text-left hover:border-rose-900/70"
+          className="rounded-xl border border-zinc-800 bg-[#13151c] p-4 text-left hover:border-bozok-primary/35"
         >
           <div className="flex items-center justify-between text-xs text-zinc-400">
             <span>{tournament.category === 'external' ? 'Temsilci Takımlar' : 'Takımlar'}</span>
-            <Shield className="h-4 w-4 text-rose-400" />
+            <Shield className="h-4 w-4 text-bozok-primary" />
           </div>
           <div className="mt-2 text-2xl font-bold text-zinc-100">
             {tournament.category === 'external' ? tournament.externalResults.length : tournament.teams.length}
@@ -161,11 +161,11 @@ export const TournamentOverviewTab: React.FC<TournamentOverviewTabProps> = ({
         <button
           type="button"
           onClick={() => onGoToTab('bracket')}
-          className="rounded-xl border border-zinc-800 bg-[#13151c] p-4 text-left hover:border-rose-900/70"
+          className="rounded-xl border border-zinc-800 bg-[#13151c] p-4 text-left hover:border-bozok-primary/35"
         >
           <div className="flex items-center justify-between text-xs text-zinc-400">
             <span>Turnuva Ağacı</span>
-            <GitBranch className="h-4 w-4 text-rose-400" />
+            <GitBranch className="h-4 w-4 text-bozok-primary" />
           </div>
           <div className="mt-2 text-2xl font-bold text-zinc-100">{tournament.bracketRounds.length}</div>
           <div className="mt-1 text-xs text-zinc-500">Eşleşme ve skor yönetimi</div>
@@ -173,11 +173,11 @@ export const TournamentOverviewTab: React.FC<TournamentOverviewTabProps> = ({
         <button
           type="button"
           onClick={() => onGoToTab('fixtures')}
-          className="rounded-xl border border-zinc-800 bg-[#13151c] p-4 text-left hover:border-rose-900/70"
+          className="rounded-xl border border-zinc-800 bg-[#13151c] p-4 text-left hover:border-bozok-primary/35"
         >
           <div className="flex items-center justify-between text-xs text-zinc-400">
             <span>Fikstür / Maçlar</span>
-            <Swords className="h-4 w-4 text-rose-400" />
+            <Swords className="h-4 w-4 text-bozok-primary" />
           </div>
           <div className="mt-2 text-2xl font-bold text-zinc-100">
             {tournament.matches.length}
@@ -191,11 +191,11 @@ export const TournamentOverviewTab: React.FC<TournamentOverviewTabProps> = ({
         <button
           type="button"
           onClick={() => onGoToTab('notes')}
-          className="rounded-xl border border-zinc-800 bg-[#13151c] p-4 text-left hover:border-rose-900/70"
+          className="rounded-xl border border-zinc-800 bg-[#13151c] p-4 text-left hover:border-bozok-primary/35"
         >
           <div className="flex items-center justify-between text-xs text-zinc-400">
             <span>Turnuva Notları</span>
-            <FileText className="h-4 w-4 text-rose-400" />
+            <FileText className="h-4 w-4 text-bozok-primary" />
           </div>
           <div className="mt-2 text-lg font-semibold text-zinc-100">
             {tournament.generalNotes.trim() ? 'Not Mevcut' : 'Boş'}
@@ -221,7 +221,7 @@ export const TournamentOverviewTab: React.FC<TournamentOverviewTabProps> = ({
           <button
             type="button"
             onClick={handleCopyDiscordAll}
-            className="inline-flex items-center gap-2 rounded-lg bg-rose-800 px-3.5 py-2 text-xs font-medium text-white hover:bg-rose-700"
+            className="inline-flex items-center gap-2 rounded-lg bg-bozok-primary text-[#11100b] px-3.5 py-2 text-xs font-medium text-white hover:bg-bozok-primary/10"
           >
             <Copy className="h-3.5 w-3.5" />
             Tüm Takımları Discord Formatında Kopyala
