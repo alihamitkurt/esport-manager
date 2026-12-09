@@ -887,13 +887,26 @@ export const MyTeamDetailPage: React.FC = () => {
   );
 };
 
-function notificationDestination(notification: TeamNotificationRow): string | null {
+export function getNotificationDestination(notification: TeamNotificationRow): string | null {
   if (notification.type.startsWith('friend_')) return '/friends';
-  if (!notification.type.startsWith('team_')) return null;
-  const teamId = notification.payload.team_id;
-  return typeof teamId === 'string'
-    ? `/profile/teams/${encodeURIComponent(teamId)}`
-    : '/profile?tab=teams';
+
+  if (notification.type.startsWith('team_')) {
+    const teamId = notification.payload.team_id;
+    return typeof teamId === 'string' && teamId.trim()
+      ? `/profile/teams/${encodeURIComponent(teamId)}`
+      : '/profile?tab=teams';
+  }
+
+  if (notification.type.startsWith('tournament_')) {
+    const tournamentId = notification.payload.tournament_id;
+    return typeof tournamentId === 'string' && tournamentId.trim()
+      ? `/tournaments/${encodeURIComponent(tournamentId)}`
+      : '/tournaments';
+  }
+
+  if (notification.type.startsWith('event_')) return '/events';
+
+  return null;
 }
 
 export const NotificationsPage: React.FC = () => {
@@ -935,7 +948,7 @@ export const NotificationsPage: React.FC = () => {
           item.id === notification.id ? { ...item, read_at: readAt } : item
         )));
       }
-      const destination = notificationDestination(notification);
+      const destination = getNotificationDestination(notification);
       if (destination) navigate(destination);
     } catch (openError) {
       setError(getPlayerTeamErrorMessage(openError));
@@ -1007,13 +1020,13 @@ export const NotificationsPage: React.FC = () => {
                       variant="ghost"
                       disabled={
                         openingId === notification.id ||
-                        (!notificationDestination(notification) && Boolean(notification.read_at))
+                        (!getNotificationDestination(notification) && Boolean(notification.read_at))
                       }
                       onClick={() => void openNotification(notification)}
                     >
                       {openingId === notification.id
                         ? 'Açılıyor...'
-                        : notificationDestination(notification)
+                        : getNotificationDestination(notification)
                           ? 'İlgili sayfayı aç'
                           : notification.read_at
                             ? 'Okundu'
