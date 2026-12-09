@@ -290,7 +290,7 @@ export const CardExportModal: React.FC<CardExportModalProps> = ({ card, onClose 
                 disabled={!canPan}
                 onChange={(event) => setPanX(Number(event.target.value))}
                 aria-label="Arka plan yatay konumu"
-                className="w-full accent-rose-500 disabled:opacity-40"
+                className="w-full accent-bozok-primary disabled:opacity-40"
               />
               <button
                 type="button"
@@ -308,7 +308,7 @@ export const CardExportModal: React.FC<CardExportModalProps> = ({ card, onClose 
             Gerçek indirme çözünürlüğü: {width} × {height} piksel
           </p>
           {error && (
-            <p role="alert" className="mt-3 rounded-lg border border-rose-900/70 bg-rose-950/40 px-3 py-2 text-xs text-rose-200">
+            <p role="alert" className="mt-3 rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 px-3 py-2 text-xs text-bozok-primary">
               {error}
             </p>
           )}
@@ -334,7 +334,7 @@ export const CardExportModal: React.FC<CardExportModalProps> = ({ card, onClose 
                 type="button"
                 onClick={() => bannerInputRef.current?.click()}
                 disabled={!game || isOptimizingBanner}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:border-rose-800 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:border-bozok-primary/35 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isOptimizingBanner ? (
                   <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
@@ -357,7 +357,7 @@ export const CardExportModal: React.FC<CardExportModalProps> = ({ card, onClose 
                     updateGameBanner(null);
                   }}
                   disabled={!game || isOptimizingBanner}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-300 hover:border-rose-800 hover:text-rose-200 disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-300 hover:border-bozok-primary/35 hover:text-bozok-primary disabled:opacity-50"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Görseli Kaldır
@@ -388,7 +388,7 @@ export const CardExportModal: React.FC<CardExportModalProps> = ({ card, onClose 
                   value={bgOpacity}
                   onChange={(event) => setBgOpacity(Number(event.target.value))}
                   aria-label="Arka plan görünürlüğü"
-                  className="w-full accent-rose-500"
+                  className="w-full accent-bozok-primary"
                 />
               </div>
             )}
@@ -405,7 +405,7 @@ export const CardExportModal: React.FC<CardExportModalProps> = ({ card, onClose 
               type="button"
               onClick={downloadPng}
               disabled={!isReady || isRendering}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-700 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-700 px-4 py-2 text-xs font-semibold text-white hover:bg-bozok-primary/10 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isRendering ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
               PNG İndir
