@@ -265,6 +265,15 @@ const BASE_THEMES: ThemeDefinition[] = [
 export const THEMES: ThemeDefinition[] = BASE_THEMES.map((theme) => ({
   ...theme,
   ...DEEP_ESPORTS_SURFACES,
+  ...(theme.id === 'kirmizi'
+    ? {
+        bgApp: '#0b090c',
+        bgSidebar: '#130d12',
+        bgCard: '#1b1218',
+        bgInner: '#100b10',
+        borderBase: '#38252d',
+      }
+    : {}),
 }));
 
 export function getThemeDefinition(themeId?: string): ThemeDefinition {
