@@ -153,7 +153,7 @@ describe('Esports Manager Domain & Persistence', () => {
     expect(migrated.settings.clubName).toBe('Mevcut Kulüp');
     expect(migrated.settings.applicationName).toBe('eSport Manager');
     expect(migrated.settings.clubSlogan).toBe('');
-    expect(migrated.settings.themeId).toBe('bordo');
+    expect(migrated.settings.themeId).toBe('altin');
 
     migrated.settings = {
       ...migrated.settings,
