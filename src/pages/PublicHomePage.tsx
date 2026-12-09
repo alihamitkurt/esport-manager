@@ -76,7 +76,7 @@ export const PublicHomePage: React.FC = () => {
               <div className="arena-showcase-watermark">EM</div>
               <div className="relative z-10 flex min-h-[330px] flex-col justify-between">
                 <div className="flex items-start justify-between gap-4">
-                  <div><p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#d8b75e]">REKABETİN MERKEZİ</p><p className="mt-3 max-w-[230px] text-sm leading-6 text-zinc-400">Bir kulüpten daha fazlası. Oyuncu, takım ve turnuva yönetimi.</p></div>
+                  <div><p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#d8b75e]">REKABETİN MERKEZİ</p><p className="mt-3 max-w-[230px] text-sm leading-6 text-zinc-400">Bir kulüpten daha fazlası. OYUNCU OL. TAKIM KUR. REKABETE KATIL. Oyuncu, takım ve turnuva yönetimi.</p></div>
                   <span className="flex h-20 w-20 shrink-0 items-center justify-center border border-[#c9a44d]/35 bg-[#0b0c0e] p-2"><BrandMark className="h-full w-full object-contain" /></span>
                 </div>
                 <div className="mt-12">
