@@ -42,7 +42,7 @@ const navItems: Array<{ id: string; label: string; path: string; icon: React.Rea
 
 export const AdminLayout: React.FC = () => {
   const {
-    db, diskStatus, lastSavedAt, supabaseEnabled, authUser, handleSignOut,
+    db, authUser, handleSignOut,
     handleAddGame, handleUpsertPlayer, handleCreateTournament, notify,
   } = useEsports();
   const navigate = useNavigate();
@@ -89,10 +89,6 @@ export const AdminLayout: React.FC = () => {
     ...navItems.filter((item) => item.id !== 'events' || canManageEvents),
     ...(canManageAdmins ? [{ id: 'administrators', label: 'Yöneticiler', path: '/admin/administrators', icon: <UserCog className="h-4 w-4" /> }] : []),
   ];
-  const savedLabel = supabaseEnabled
-    ? diskStatus === 'saved' ? 'Bulut eşitlendi' : diskStatus === 'offline' ? 'Bağlantı yok' : diskStatus === 'saving' ? 'Kaydediliyor' : 'Bulut yükleniyor'
-    : diskStatus === 'saved' ? 'Yerel kayıt aktif' : diskStatus === 'offline' ? 'Disk bağlantısı yok' : diskStatus === 'saving' ? 'Kaydediliyor' : 'Veriler yükleniyor';
-
   return (
     <AdminActionsContext.Provider value={actions}>
       <div className="arena-admin-app min-h-screen bg-bozok-bg text-bozok-text">
@@ -116,10 +112,6 @@ export const AdminLayout: React.FC = () => {
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-3">
-              <div className="arena-admin-sync hidden items-center gap-2 rounded-full px-3 py-2 sm:flex" role="status" aria-live="polite">
-                <span className={`h-2 w-2 rounded-full ${diskStatus === 'saved' ? 'bg-emerald-400' : diskStatus === 'offline' ? 'bg-rose-400' : 'animate-pulse bg-amber-300'}`} />
-                <span>{savedLabel}</span>
-              </div>
               {authUser && (
                 <button
                   type="button"
@@ -176,7 +168,7 @@ export const AdminLayout: React.FC = () => {
                   const active = location.pathname === item.path || (item.path !== '/admin' && location.pathname.startsWith(`${item.path}/`));
                   return <button key={item.id} type="button" onClick={() => navigateTo(item.path)} className={`arena-admin-mobile-link flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm ${active ? 'is-active' : ''}`}>{item.icon}{item.label}<ChevronRight className="ml-auto h-4 w-4 opacity-40" /></button>;
                 })}
-                <div className="mt-3 border-t border-white/10 px-3 pt-3 text-xs text-white/45">{authUser?.email || 'Yönetim hesabı'} · {savedLabel}{lastSavedAt ? ` · Son kayıt ${new Date(lastSavedAt).toLocaleString('tr-TR')}` : ''}</div>
+                <div className="mt-3 border-t border-white/10 px-3 pt-3 text-xs text-white/45">{authUser?.email || 'Yönetim hesabı'}</div>
               </div>
             </>
           )}
@@ -188,7 +180,7 @@ export const AdminLayout: React.FC = () => {
           </main>
           <footer className="arena-admin-footer mt-12 flex flex-wrap items-center justify-between gap-3 border-t pt-5 text-xs">
             <span>{APPLICATION_NAME} <span className="mx-1 opacity-30">/</span> Yönetim alanı</span>
-            <span>Son kayıt: {lastSavedAt ? new Date(lastSavedAt).toLocaleString('tr-TR') : 'Henüz kayıt yok'} <span className="mx-1 opacity-30">·</span> Yapımcı: Ayazesd</span>
+            <span>Yönetim alanı</span> Yapımcı: Ayazesd</span>
           </footer>
         </div>
 
