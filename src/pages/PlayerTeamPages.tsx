@@ -457,7 +457,7 @@ export const MyTeamDetailPage: React.FC = () => {
       const [teamMembers, pending, friendships] = await Promise.all([
         listPlayerTeamMembers(teamId),
         canInvite ? listPendingTeamInvitations(teamId) : Promise.resolve([]),
-        canInvite ? listMyFriendships() : Promise.resolve([]),
+        canInvite ? listMyFriendships().catch(() => []) : Promise.resolve([]),
       ]);
       setMembers(teamMembers);
       setPendingInvitations(pending);
