@@ -62,7 +62,6 @@ describe('authentication page UI (mocked auth actions)', () => {
       root?.render(
         <MemoryRouter
           initialEntries={[path]}
-          future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
         >
           <Routes>
             <Route path="/login" element={<LoginPage />} />
