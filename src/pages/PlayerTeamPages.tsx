@@ -843,6 +843,7 @@ export const MyTeamDetailPage: React.FC = () => {
 };
 
 function notificationDestination(notification: TeamNotificationRow): string | null {
+  if (notification.type.startsWith('friend_')) return '/friends';
   if (!notification.type.startsWith('team_')) return null;
   const teamId = notification.payload.team_id;
   return typeof teamId === 'string'
