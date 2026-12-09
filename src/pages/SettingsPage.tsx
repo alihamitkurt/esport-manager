@@ -101,7 +101,7 @@ export const SettingsPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => updateSettings({ profileImageDataUrl: '' })}
-                    className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs text-zinc-400 transition hover:bg-rose-500/10 hover:text-rose-300"
+                    className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs text-zinc-400 transition hover:bg-bozok-primary/10 hover:text-bozok-primary"
                   >
                     <X className="h-3.5 w-3.5" />
                     Logoyu kaldır
@@ -111,7 +111,7 @@ export const SettingsPage: React.FC = () => {
             </div>
             <input ref={fileInputRef} type="file" accept="image/png,image/jpeg,image/webp" onChange={handleLogoSelected} className="hidden" />
             <p className="mt-3 text-xs text-zinc-500">PNG, JPEG veya WebP · En fazla 1 MB</p>
-            {logoError && <p role="alert" className="mt-2 text-xs text-rose-300">{logoError}</p>}
+            {logoError && <p role="alert" className="mt-2 text-xs text-bozok-primary">{logoError}</p>}
           </div>
         </div>
       </section>
