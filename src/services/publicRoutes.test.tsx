@@ -55,6 +55,14 @@ describe('public platform routes', () => {
     expect(app.textContent).toContain('Topluluklarda yer alan oyuncuların oyun profilleri');
   });
 
+  it('removes the community feed and redirects old links home', async () => {
+    const app = await renderAt('/news');
+    expect(window.location.pathname).toBe('/');
+    expect(app.textContent).not.toContain('Topluluk akışı');
+    expect(app.querySelector('a[href="/news"]')).toBeNull();
+    expect(app.textContent).toContain('Yaklaşan turnuvalar');
+  });
+
   it('provides direct-addressable public pages with honest empty states', async () => {
     const app = await renderAt('/leaderboard');
     expect(app.textContent).toContain('Sıralamalar');
