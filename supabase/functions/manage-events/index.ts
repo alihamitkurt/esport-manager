@@ -89,6 +89,7 @@ Deno.serve(async (req: Request) => {
       .select("role")
       .eq("user_id", callerId)
       .in("role", ["admin", "super_admin"])
+      .limit(1)
       .maybeSingle();
     if (roleError) throw roleError;
     if (!role) return json({ error: "Etkinlik yönetimi yalnızca platform yöneticilerine açıktır." }, 403);
