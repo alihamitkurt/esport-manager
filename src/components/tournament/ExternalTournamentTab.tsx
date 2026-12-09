@@ -174,7 +174,7 @@ export const ExternalTournamentTab: React.FC<ExternalTournamentTabProps> = ({ to
                     <button
                       type="button"
                       onClick={() => buildRosterExport(team)}
-                      className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-xs font-medium text-zinc-200 hover:border-rose-700 hover:text-rose-200"
+                      className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-xs font-medium text-zinc-200 hover:border-bozok-primary/35 hover:text-bozok-primary"
                     >
                       <Download className="h-4 w-4" /> PNG Kadro Kartı Oluştur
                     </button>
