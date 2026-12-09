@@ -46,7 +46,6 @@ const PublicHomePage = lazy(() => import('./pages/PublicHomePage').then((module)
 const PublicAboutPage = lazy(() => import('./pages/PublicPages').then((module) => ({ default: module.PublicAboutPage })));
 const PublicEventsPage = lazy(() => import('./pages/PublicPages').then((module) => ({ default: module.PublicEventsPage })));
 const PublicLeaderboardPage = lazy(() => import('./pages/PublicPages').then((module) => ({ default: module.PublicLeaderboardPage })));
-const PublicNewsPage = lazy(() => import('./pages/PublicPages').then((module) => ({ default: module.PublicNewsPage })));
 const PublicPlayerDetailPage = lazy(() => import('./pages/PublicPages').then((module) => ({ default: module.PublicPlayerDetailPage })));
 const PublicPlayersPage = lazy(() => import('./pages/PublicPages').then((module) => ({ default: module.PublicPlayersPage })));
 const PublicTeamDetailPage = lazy(() => import('./pages/PublicPages').then((module) => ({ default: module.PublicTeamDetailPage })));
@@ -67,7 +66,6 @@ const publicRouteTitles: Record<string, string> = {
   '/tournaments': 'Turnuvalar',
   '/leaderboard': 'Sıralamalar',
   '/events': 'Etkinlikler',
-  '/news': 'Topluluk',
   '/about': 'Hakkımızda',
   '/login': 'Giriş',
   '/register': 'Kayıt ol',
@@ -352,7 +350,7 @@ const AppRoutes: React.FC = () => (
           <Route path="tournaments/:id" element={<PublicTournamentDetailPage />} />
           <Route path="leaderboard" element={<PublicLeaderboardPage />} />
           <Route path="events" element={<PublicEventsPage />} />
-          <Route path="news" element={<PublicNewsPage />} />
+          <Route path="news" element={<Navigate to="/" replace />} />
           <Route path="about" element={<PublicAboutPage />} />
           <Route element={<AuthenticatedAccountRoutes />}>
             <Route path="profile" element={<AccountProfilePage />} />
