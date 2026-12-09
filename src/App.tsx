@@ -32,6 +32,7 @@ const ClubTeamsPage = lazy(() => import('./pages/ClubTeamsPage').then((module) =
 const TournamentsPage = lazy(() => import('./pages/TournamentsPage').then((module) => ({ default: module.TournamentsPage })));
 const GamesPage = lazy(() => import('./pages/GamesPage').then((module) => ({ default: module.GamesPage })));
 const AdminEventsPage = lazy(() => import('./pages/AdminEventsPage').then((module) => ({ default: module.AdminEventsPage })));
+const AdminReportsPage = lazy(() => import('./pages/AdminReportsPage').then((module) => ({ default: module.AdminReportsPage })));
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then((module) => ({ default: module.SettingsPage })));
 const AdminManagementPage = lazy(() => import('./pages/AdminManagementPage').then((module) => ({ default: module.AdminManagementPage })));
 const AdminLayout = lazy(() => import('./components/AdminLayout').then((module) => ({ default: module.AdminLayout })));
@@ -84,6 +85,7 @@ const publicRouteTitles: Record<string, string> = {
   '/admin/tournaments': 'Turnuva Yönetimi',
   '/admin/games': 'Oyun Yönetimi',
   '/admin/events': 'Etkinlik Yönetimi',
+  '/admin/reports': 'Şikâyet Yönetimi',
   '/admin/settings': 'Ayarlar',
   '/admin/administrators': 'Yönetici Yönetimi',
 };
@@ -377,6 +379,7 @@ const AppRoutes: React.FC = () => (
             <Route path="tournaments/:tournamentId" element={<AdminTournamentsRoute />} />
             <Route path="games" element={<GamesPage />} />
             <Route path="events" element={<AdminEventsPage />} />
+            <Route path="reports" element={<AdminReportsPage />} />
             <Route path="organization" element={<OrganizationProfilePage />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="administrators" element={<AdminManagementPage />} />
