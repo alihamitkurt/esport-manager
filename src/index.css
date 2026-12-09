@@ -1132,3 +1132,46 @@ body {
   .arena-dashboard-tournament-row { flex-wrap:wrap; gap:10px; }
   .arena-dashboard-tournament-row > :last-child { margin-left:auto; }
 }
+
+
+/* Consistent admin collection pages */
+.arena-admin-list-page { --arena-page-accent: #d6b65f; }
+.arena-admin-list-page .arena-page-heading {
+  position: relative; padding-bottom: 17px; border-bottom: 1px solid rgb(255 255 255 / 7%);
+}
+.arena-admin-list-page .arena-page-heading h1 {
+  font-size: clamp(1.45rem,2.2vw,1.9rem); font-weight: 850; letter-spacing: -.045em;
+}
+.arena-admin-list-page .arena-page-heading p { max-width: 760px; line-height: 1.65; }
+.arena-admin-list-page .arena-filter-bar {
+  border-color: rgb(255 255 255 / 8%); border-radius: 15px;
+  background: linear-gradient(145deg,#191b21,#121419);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 12%);
+}
+.arena-admin-list-page .arena-entity-grid { align-items: stretch; }
+.arena-admin-list-page .arena-entity-card {
+  min-width: 0; border-color: rgb(255 255 255 / 8%); border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgb(214 182 95 / 5%),transparent 48%),
+    linear-gradient(145deg,#191b21,#121419);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 10%);
+  transition: transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.arena-admin-list-page .arena-entity-card:hover {
+  transform: translateY(-2px); border-color: rgb(214 182 95 / 30%);
+  box-shadow: 0 16px 34px rgb(0 0 0 / 18%);
+}
+.arena-admin-list-page .arena-entity-card h3,
+.arena-admin-list-page .arena-entity-card h2 { letter-spacing: -.025em; }
+.arena-admin-list-page :is(input,select,textarea) {
+  border-color: #353842; background-color: #0e1015;
+}
+.arena-admin-list-page :is(input,select,textarea):focus {
+  border-color: rgb(214 182 95 / 75%); box-shadow: 0 0 0 3px rgb(214 182 95 / 9%);
+}
+@media (max-width: 640px) {
+  .arena-admin-list-page .arena-page-heading { align-items: stretch; }
+  .arena-admin-list-page .arena-page-heading > div:last-child,
+  .arena-admin-list-page .arena-page-heading > button { width: 100%; }
+  .arena-admin-list-page .arena-entity-card { border-radius: 13px; }
+}
