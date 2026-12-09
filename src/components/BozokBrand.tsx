@@ -21,7 +21,7 @@ export const BrandLockup: React.FC<{
     aria-label={`${PLATFORM_BRAND.name} ana sayfa`}
     className={`inline-flex min-w-0 items-center gap-3 ${className}`}
   >
-    <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-bozok-primary/40 bg-[#0b0c0f] p-1 text-bozok-primary shadow-[0_0_22px_rgba(214,182,95,0.10)]">
+    <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-bozok-primary/40 bg-[#0b0c0f] p-1 text-bozok-primary shadow-[0_0_18px_rgba(201,164,77,0.08)]">
       <BrandMark className="h-full w-full object-contain" />
     </span>
     {!compact && (
