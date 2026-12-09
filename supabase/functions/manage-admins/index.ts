@@ -85,7 +85,7 @@ Deno.serve(async (req: Request) => {
       const email = String(body.email ?? "").trim().toLowerCase();
       const role = String(body.role ?? "");
       const reason = String(body.reason ?? "").trim().slice(0, 300);
-      if (!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email)) return json({ error: "Geçerli bir e-posta adresi girin." }, 400);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Geçerli bir e-posta adresi girin." }, 400);
       if (!["admin", "university_admin"].includes(role)) return json({ error: "Geçersiz yetki türü." }, 400);
       if (role === "university_admin" && !String(body.universityId ?? "")) return json({ error: "Üniversite seçilmelidir." }, 400);
       const { user, invited } = await findOrInviteUser(email);
