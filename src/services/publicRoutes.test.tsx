@@ -4,7 +4,6 @@ import { afterEach, describe, expect, it } from 'vitest';
 import App from '../App';
 import { LocalStorageAdapter, STORAGE_KEY } from './storage';
 
-
 describe('public platform routes', () => {
   let root: Root | undefined;
   let container: HTMLDivElement | undefined;
@@ -52,7 +51,7 @@ describe('public platform routes', () => {
     expect(playersLink).toBeTruthy();
     await act(async () => playersLink?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })));
     expect(window.location.pathname).toBe('/players');
-    expect(app.textContent).toContain('Topluluklarda yer alan oyuncuların oyun profilleri');
+    expect(app.textContent).toContain('Platformdaki oyuncuların oyun profillerini');
   });
 
   it('removes the community feed and redirects old links home', async () => {
