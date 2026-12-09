@@ -67,4 +67,14 @@ async function syncLegacyTournamentProjection(database: EsportsDatabase): Promis
       `Çalışma alanı kaydedildi ancak herkese açık turnuva verileri eşitlenemedi: ${detail}`
     );
   }
+
+  const result = data && typeof data === 'object'
+    ? data as Record<string, unknown>
+    : {};
+  const skippedConflicts = Number(result.skipped_conflicts ?? 0);
+  if (Number.isFinite(skippedConflicts) && skippedConflicts > 0) {
+    throw new Error(
+      `${skippedConflicts} turnuva başka bir kayıtla aynı kimliği kullandığı için eşitlenmedi; mevcut kayıt korunuyor.`
+    );
+  }
 }
