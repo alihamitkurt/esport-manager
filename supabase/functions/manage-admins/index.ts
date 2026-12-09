@@ -128,6 +128,12 @@ Deno.serve(async (req: Request) => {
       if (!userId || !["admin", "university_admin"].includes(role)) return json({ error: "Geçersiz yetki kaldırma isteği." }, 400);
       if (userId === callerId) return json({ error: "Kendi Süper Yönetici erişiminizi kaldıramazsınız." }, 400);
       if (role === "admin") {
+        const { data: protectedSuperAdmin, error: protectedRoleError } = await admin.from("platform_roles")
+          .select("user_id").eq("user_id", userId).eq("role", "super_admin").maybeSingle();
+        if (protectedRoleError) throw protectedRoleError;
+        if (protectedSuperAdmin) {
+          return json({ error: "Süper Yönetici yetkisi bu ekrandan kaldırılamaz." }, 403);
+        }
         const { error } = await admin.from("platform_roles").delete().eq("user_id", userId).eq("role", "admin");
         if (error) throw error;
         const { data: stillSuper, error: checkError } = await admin.from("platform_roles")
