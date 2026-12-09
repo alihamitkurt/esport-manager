@@ -80,7 +80,7 @@ export const FriendsPage: React.FC = () => {
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold text-bozok-text">{nameOf(item)}</p>
         <p className="text-xs text-bozok-muted">{item.username ? `@${item.username} · ` : ''}{item.player_code} · {dateOf(item.created_at)}</p>
-        {item.relationship === 'friend' && <p className={`mt-1 flex items-center gap-1.5 text-xs ${item.presence_key && onlineIds.has(item.presence_key) ? 'text-emerald-400' : 'text-bozok-muted'}`}><span className={`h-2 w-2 rounded-full ${item.presence_key && onlineIds.has(item.presence_key) ? 'bg-emerald-400' : 'bg-bozok-muted/60'}`} />{item.presence_key && onlineIds.has(item.presence_key) ? 'Çevrimiçi' : 'Çevrimdışı'}</p>
+        {item.relationship === 'friend' && <p className={`mt-1 flex items-center gap-1.5 text-xs ${item.presence_key && onlineIds.has(item.presence_key) ? 'text-emerald-400' : 'text-bozok-muted'}`}><span className={`h-2 w-2 rounded-full ${item.presence_key && onlineIds.has(item.presence_key) ? 'bg-emerald-400' : 'bg-bozok-muted/60'}`} />{item.presence_key && onlineIds.has(item.presence_key) ? 'Çevrimiçi' : 'Çevrimdışı'}</p>}
       </div>
       {actions}
     </Card>
