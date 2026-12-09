@@ -7,11 +7,10 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   verify:
-    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -21,30 +20,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Update npm
-        run: npm install --global npm@11
-      - name: Refresh lockfile
-        run: |
-          rm -f package-lock.json
-          npm install --package-lock-only --ignore-scripts
       - name: Install dependencies
         run: npm ci
       - name: Run tests
         run: npm test
       - name: Build production bundle
         run: npm run build
-      - name: Report dependency vulnerabilities
-        run: npm audit --json
-        continue-on-error: true
-      - name: Commit refreshed lockfile
-        if: github.event_name == 'push'
-        run: |
-          if git diff --quiet -- package-lock.json; then
-            echo 'Lockfile is already up to date.'
-          else
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add package-lock.json
-            git commit -m 'chore: refresh package lockfile'
-            git push
-          fi
+      - name: Audit dependencies
+        run: npm audit --audit-level=low
