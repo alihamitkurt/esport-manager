@@ -1,7 +1,7 @@
 # Supabase database setup
 
 This directory contains the first relational schema migrations for esport-manager.
-The ordered migrations in this directory (0001–0014) were applied to the connected Supabase project `opnxoophwpgfjvubllka` on 2026-12-09 and verified in its migration history. A separate owner-specific bootstrap operation, recorded in Supabase as `0015_bootstrap_project_owner_super_admin`, granted the sole existing Auth account both the legacy `app_metadata.role = admin` claim and the `platform_roles.super_admin` role. Its user identifier is deliberately not committed to this repository. The local Supabase test suite has not yet been run. Do not treat the repository's
+The ordered migrations in this directory (0001–0014 and 0016) were applied to the connected Supabase project `opnxoophwpgfjvubllka` on 2026-12-09 and verified in its migration history. A separate owner-specific bootstrap operation, recorded in Supabase as `0015_bootstrap_project_owner_super_admin`, granted the sole existing Auth account both the legacy `app_metadata.role = admin` claim and the `platform_roles.super_admin` role. Its user identifier is deliberately not committed to this repository. The local Supabase test suite has not yet been run. Do not treat the repository's
 `schema.sql` as a migration runner; the ordered files in `migrations/` are the
 proposed source of truth for a new application schema.
 
@@ -79,6 +79,9 @@ for the compatibility table, not a second setup script.
     reads of team-membership rows; filtered team RPCs remain the read surface.
 14. `0014_optimize_legacy_workspace_rls.sql` wraps Auth helper calls in scalar
     subqueries to avoid per-row re-evaluation in legacy workspace policies.
+15. `0016_rename_storage_buckets_to_esport_manager.sql` renames both media buckets
+    and their Storage policies to use the current project name. The migration
+    refuses to run if either bucket contains objects.
 
 `0011` does not install an Auth signup trigger. The authenticated application
 must call `public.ensure_my_profile()` after it has a session; calling it again
