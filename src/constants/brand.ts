@@ -15,11 +15,17 @@ const normalizedPlatformName = configuredPlatformName.toLocaleLowerCase('en-US')
   ? 'eSport Manager'
   : configuredPlatformName;
 
+const defaultPlatformDescription =
+  'E-spor organizasyonlarını, oyuncuları, takımları ve turnuvaları bir araya getiren platform.';
+const configuredPlatformDescription = import.meta.env.VITE_PLATFORM_DESCRIPTION?.trim() || '';
+const normalizedPlatformDescription =
+  configuredPlatformDescription === 'E-spor topluluklarını, oyuncuları ve rekabeti bir araya getiren platform.'
+    ? defaultPlatformDescription
+    : configuredPlatformDescription;
+
 export const PLATFORM_BRAND = {
   name: normalizedPlatformName || 'eSport Manager',
-  description:
-    import.meta.env.VITE_PLATFORM_DESCRIPTION?.trim() ||
-    'E-spor organizasyonlarını, oyuncuları, takımları ve turnuvaları bir araya getiren platform.',
+  description: normalizedPlatformDescription || defaultPlatformDescription,
   logoUrl: isSafeLogoUrl(configuredPlatformLogo)
     ? configuredPlatformLogo
     : '/logo/android-chrome-512x512.png',
