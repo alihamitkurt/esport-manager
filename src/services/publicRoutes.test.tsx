@@ -41,7 +41,10 @@ describe('public platform routes', () => {
     const app = await renderAt('/');
     expect(app.textContent).toContain('OYUNCU OL.');
     expect(app.textContent).toContain('Hemen katıl');
-    expect(app.textContent).toContain('Topluluk verileri henüz yayınlanmadı');
+    expect(app.textContent).toContain('Yaklaşan turnuvalar');
+    expect(app.textContent).toContain('Duyurular');
+    expect(app.textContent).not.toContain('Topluluk özeti');
+    expect(app.textContent).not.toContain('Takımlar');
     expect(app.querySelector('a[href="/login"]')?.textContent).toContain('Giriş yap');
     expect(app.querySelector('a[href="/register"]')?.textContent).toContain('Kayıt ol');
     expect(app.querySelector('a[href="/login?mode=signup"]')).toBeNull();
