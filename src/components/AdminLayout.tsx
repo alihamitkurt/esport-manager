@@ -74,12 +74,22 @@ export const AdminLayout: React.FC = () => {
   const [quickPlayerOpen, setQuickPlayerOpen] = useState(false);
   const [quickTournamentOpen, setQuickTournamentOpen] = useState(false);
   const [canManageAdmins, setCanManageAdmins] = useState(false);
+  const [canManageEvents, setCanManageEvents] = useState(false);
 
   useEffect(() => {
     if (!supabase) return;
     let active = true;
     void supabase.rpc('is_platform_super_admin').then(({ data, error }) => {
       if (active) setCanManageAdmins(!error && data === true);
+    });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    void supabase.rpc('is_super_admin').then(({ data, error }) => {
+      if (active) setCanManageEvents(!error && data === true);
     });
     return () => { active = false; };
   }, []);
@@ -159,7 +169,7 @@ export const AdminLayout: React.FC = () => {
             <div className="px-3 pb-2 pt-1 text-[10px] font-bold uppercase tracking-[0.18em] text-bozok-muted">
               Çalışma Alanı
             </div>
-            {[...navItems, ...(canManageAdmins ? [{ id: 'administrators', label: 'Yönetici Yönetimi', path: '/admin/administrators', icon: <UserCog className="h-4 w-4" /> }] : [])].map((item) => {
+            {[...navItems.filter((item) => item.id !== 'events' || canManageEvents), ...(canManageAdmins ? [{ id: 'administrators', label: 'Yönetici Yönetimi', path: '/admin/administrators', icon: <UserCog className="h-4 w-4" /> }] : [])].map((item) => {
               const active =
                 location.pathname === item.path ||
                 (item.path !== '/admin' && location.pathname.startsWith(`${item.path}/`));
