@@ -36,7 +36,7 @@ export const GamesPage: React.FC = () => {
             setEditingGame(null);
             setIsFormOpen(true);
           }}
-          className="inline-flex items-center gap-2 rounded-lg bg-bozok-primary text-[#11100b] px-4 py-2 text-sm font-medium text-white hover:bg-bozok-primary/10"
+          className="bozok-button-primary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium"
         >
           <Plus className="h-4 w-4" />
           Yeni Oyun Ekle
@@ -56,7 +56,7 @@ export const GamesPage: React.FC = () => {
               setEditingGame(null);
               setIsFormOpen(true);
             }}
-            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-bozok-primary text-[#11100b] px-4 py-2 text-sm font-medium text-white hover:bg-bozok-primary/10"
+            className="bozok-button-primary mt-4 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium"
           >
             <Plus className="h-4 w-4" />
             İlk Oyunu Ekle
