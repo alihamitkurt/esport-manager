@@ -778,7 +778,7 @@ export const MyTeamDetailPage: React.FC = () => {
                               <p className="text-xs text-bozok-muted">{friend.player_code}</p>
                             </div>
                             {alreadyMember ? <Badge>Takımda</Badge> : alreadyInvited ? <Badge tone="amber">Davet gönderildi</Badge> : (
-                              <Button type="button" size="sm" variant="primary" disabled={Boolean(action)} onClick={() => void inviteFriend(friend)}>
+                              <Button type="button" variant="primary" disabled={Boolean(action)} onClick={() => void inviteFriend(friend)}>
                                 <UserPlus className="h-4 w-4" /> Davet et
                               </Button>
                             )}
