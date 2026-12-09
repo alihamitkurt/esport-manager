@@ -180,7 +180,7 @@ export const AdminLayout: React.FC = () => {
           </main>
           <footer className="arena-admin-footer mt-12 flex flex-wrap items-center justify-between gap-3 border-t pt-5 text-xs">
             <span>{APPLICATION_NAME} <span className="mx-1 opacity-30">/</span> Yönetim alanı</span>
-            <span>Yönetim alanı</span> Yapımcı: Ayazesd</span>
+            <span>Yapımcı: Ayazesd</span>
           </footer>
         </div>
 
