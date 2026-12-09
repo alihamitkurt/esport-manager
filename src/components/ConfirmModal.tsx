@@ -36,7 +36,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
             <div
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${
                 variant === 'danger'
-                  ? 'border-rose-900/60 bg-rose-950/60 text-rose-400'
+                  ? 'border-bozok-primary/35 bg-bozok-primary/10 text-bozok-primary'
                   : 'border-amber-900/60 bg-amber-950/60 text-amber-400'
               }`}
             >
@@ -69,7 +69,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
             onClick={onConfirm}
             className={`rounded-lg px-3.5 py-2 text-sm font-medium text-white ${
               variant === 'danger'
-                ? 'bg-rose-800 hover:bg-rose-700'
+                ? 'bg-bozok-primary text-[#11100b] hover:bg-bozok-primary/10'
                 : 'bg-amber-700 hover:bg-amber-600'
             }`}
           >
