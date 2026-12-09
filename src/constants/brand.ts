@@ -11,7 +11,7 @@ function isSafeLogoUrl(value: string): boolean {
 }
 
 export const PLATFORM_BRAND = {
-  name: import.meta.env.VITE_PLATFORM_NAME?.trim() || 'esports-manager',
+  name: import.meta.env.VITE_PLATFORM_NAME?.trim() || 'esport-manager',
   description:
     import.meta.env.VITE_PLATFORM_DESCRIPTION?.trim() ||
     'E-spor topluluklarını, oyuncuları ve rekabeti bir araya getiren platform.',
