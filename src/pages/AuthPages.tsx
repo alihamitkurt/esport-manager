@@ -152,11 +152,11 @@ export const LoginPage: React.FC = () => {
           onToggle={() => setShowPassword((value) => !value)}
         />
         <div className="flex justify-end">
-          <Link to="/forgot-password" className="text-sm font-semibold text-bozok-primary hover:text-red-300">
+          <Link to="/forgot-password" className="text-sm font-semibold text-bozok-primary hover:text-bozok-primary">
             Şifremi unuttum
           </Link>
         </div>
-        {error && <p role="alert" className="rounded-lg border border-rose-900 bg-rose-950/40 px-3 py-2 text-sm text-rose-200">{error}</p>}
+        {error && <p role="alert" className="rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 px-3 py-2 text-sm text-bozok-primary">{error}</p>}
         {!supabaseEnabled && (
           <p role="status" className="text-xs leading-5 text-amber-200">
             Giriş servisi yapılandırılmamış. Supabase ayarları tamamlanana kadar yönetim alanına erişilemez.
@@ -301,7 +301,7 @@ export const RegisterPage: React.FC = () => {
           />
           <span>Kullanım koşullarını kabul ediyorum.</span>
         </label>
-        {error && <p role="alert" className="rounded-lg border border-rose-900 bg-rose-950/40 px-3 py-2 text-sm text-rose-200">{error}</p>}
+        {error && <p role="alert" className="rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 px-3 py-2 text-sm text-bozok-primary">{error}</p>}
         <Button type="submit" variant="primary" className="w-full" disabled={submitting}>
           {submitting ? 'Hesap oluşturuluyor…' : 'Kayıt ol'}
         </Button>
@@ -444,7 +444,7 @@ export const VerifyEmailPage: React.FC = () => {
           </div>
         </div>
         {notice && <p role="status" className="text-sm text-emerald-300">{notice}</p>}
-        {error && <p role="alert" className="rounded-lg border border-rose-900 bg-rose-950/40 px-3 py-2 text-sm text-rose-200">{error}</p>}
+        {error && <p role="alert" className="rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 px-3 py-2 text-sm text-bozok-primary">{error}</p>}
         <Button type="submit" variant="primary" className="w-full" disabled={submitting}>
           {submitting ? 'Kod doğrulanıyor…' : 'E-postayı doğrula'}
         </Button>
@@ -503,7 +503,7 @@ export const ForgotPasswordPage: React.FC = () => {
           E-posta
           <Input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
         </label>
-        {error && <p role="alert" className="rounded-lg border border-rose-900 bg-rose-950/40 px-3 py-2 text-sm text-rose-200">{error}</p>}
+        {error && <p role="alert" className="rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 px-3 py-2 text-sm text-bozok-primary">{error}</p>}
         {sent && (
           <p role="status" className="rounded-lg border border-emerald-900 bg-emerald-950/30 px-3 py-2 text-sm text-emerald-200">
             Bu adres için hesap varsa, şifre sıfırlama talimatı gönderildi.
@@ -605,7 +605,7 @@ export const ResetPasswordPage: React.FC = () => {
           />
         </label>
         <p className="text-xs leading-5 text-bozok-muted">En az 8 karakter; büyük/küçük harf, rakam ve özel karakter.</p>
-        {error && <p role="alert" className="rounded-lg border border-rose-900 bg-rose-950/40 px-3 py-2 text-sm text-rose-200">{error}</p>}
+        {error && <p role="alert" className="rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 px-3 py-2 text-sm text-bozok-primary">{error}</p>}
         <Button type="submit" variant="primary" className="w-full" disabled={submitting}>
           {submitting ? 'Şifre güncelleniyor…' : 'Şifreyi güncelle'}
         </Button>
