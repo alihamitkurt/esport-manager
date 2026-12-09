@@ -24,8 +24,8 @@ export const PublicLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-bozok-bg text-bozok-text">
-      <header className="sticky top-0 z-40 border-b border-bozok-border/90 bg-bozok-bg/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <header className="arena-site-header sticky top-0 z-40 border-b border-bozok-border/70 bg-bozok-bg/90 backdrop-blur-2xl">
+        <div className="mx-auto flex h-[5rem] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
           <BrandLockup />
 
           <nav aria-label="Ana navigasyon" className="hidden items-center gap-1 xl:flex">
@@ -35,9 +35,9 @@ export const PublicLayout: React.FC = () => {
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `rounded-lg px-3 py-2 text-sm font-medium transition ${
+                  `arena-nav-link rounded-lg px-4 py-2.5 text-[11px] font-extrabold uppercase tracking-[0.12em] transition ${
                     isActive
-                      ? 'bg-bozok-card text-bozok-text'
+                      ? 'is-active bg-bozok-card text-bozok-text'
                       : 'text-bozok-muted hover:bg-bozok-card/70 hover:text-bozok-text'
                   }`
                 }
@@ -135,7 +135,7 @@ export const PublicLayout: React.FC = () => {
       </main>
       <ToastContainer includeUndo={false} />
 
-      <footer className="border-t border-bozok-border bg-bozok-bg-secondary">
+      <footer className="arena-site-footer border-t border-bozok-border bg-bozok-bg-secondary">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1fr_auto] md:items-end lg:px-8">
           <div>
             <BrandLockup />
