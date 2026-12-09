@@ -40,9 +40,9 @@ npm run preview
 
 Bağlı Supabase projesi: `opnxoophwpgfjvubllka`.
 
-`supabase/migrations/` altındaki 0001–0014 and 0016–0017 sıralı migration dosyaları 9 Aralık 2026 tarihinde bağlı projeye uygulandı ve Supabase migration geçmişinde doğrulandı. Bu kurulum tabloları, RLS politikalarını, RPC fonksiyonlarını ve Storage bucket/politikalarını oluşturur. Demo oyun, üniversite veya kullanıcı verisi eklemez.
+`supabase/migrations/` altındaki 0001–0014 ve 0016–0028 sürümlü migration dosyaları 9 Aralık 2026 tarihinde bağlı projeye uygulandı ve Supabase migration geçmişinde doğrulandı. 0015, yalnızca mevcut proje sahibine ilk Süper Yönetici rolünü vermek için kullanılan, depoya eklenmeyen tek seferlik bootstrap işlemidir. Sonraki migration'lar profil eşitleme, takım/arkadaşlık altyapısı, yönetici rolleri, çalışma alanı düzeltmeleri ve bildirim Realtime yayınını kapsar. Demo oyun, üniversite veya kullanıcı verisi eklenmez.
 
-Detaylar, erişim modeli, migration sırası ve yerel veritabanı test adımları için [Supabase README](supabase/README.md) dosyasına bakın.
+Detaylar, erişim modeli, migration sırası, Edge Function ve yerel veritabanı test adımları için [Supabase README](supabase/README.md) dosyasına bakın.
 
 ## Güvenlik notları
 
