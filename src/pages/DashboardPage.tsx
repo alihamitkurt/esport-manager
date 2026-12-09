@@ -47,11 +47,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     .slice(0, 5);
 
   return (
-    <div className="space-y-6">
+    <div className="arena-dashboard space-y-8">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-100">
+          <h1 className="text-3xl font-black tracking-[-0.04em] text-white sm:text-4xl">
             {APPLICATION_NAME}
           </h1>
           <p className="mt-1 text-sm text-zinc-400">
@@ -65,7 +65,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             onClick={onNewGame}
             className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-[#151821] px-3 py-2 text-xs font-medium text-zinc-200 hover:border-zinc-600 hover:bg-zinc-800"
           >
-            <Plus className="h-3.5 w-3.5 text-rose-400" />
+            <Plus className="h-3.5 w-3.5 text-bozok-primary" />
             Oyun Ekle
           </button>
           <button
@@ -79,7 +79,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           <button
             type="button"
             onClick={onNewTournament}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-rose-800 px-3.5 py-2 text-xs font-medium text-white hover:bg-rose-700"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-bozok-primary px-3.5 py-2 text-xs font-medium text-white hover:bg-bozok-hover"
           >
             <Plus className="h-3.5 w-3.5" />
             Yeni Turnuva
@@ -92,7 +92,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('players')}
-          className="rounded-xl border border-zinc-800 bg-[#13151c] p-4 text-left transition-colors hover:border-rose-900/70"
+          className="arena-stat-card rounded-2xl border border-zinc-800 bg-[#13151c] p-5 text-left transition-all hover:-translate-y-1 hover:border-bozok-primary/50"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-zinc-400">Toplam Oyuncu</span>
@@ -105,7 +105,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('tournaments')}
-          className="rounded-xl border border-zinc-800 bg-[#13151c] p-4 text-left transition-colors hover:border-rose-900/70"
+          className="rounded-xl border border-zinc-800 bg-[#13151c] p-4 text-left transition-colors hover:border-bozok-primary/50"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-zinc-400">Turnuvalar</span>
@@ -130,7 +130,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           <div className="mt-1 text-xs text-zinc-500">Esnek oyun & rank tanımları</div>
         </button>
 
-        <div className="rounded-xl border border-zinc-800 bg-[#13151c] p-4">
+        <div className="arena-stat-card rounded-2xl border border-zinc-800 bg-[#13151c] p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-zinc-400">Kurulu Takım Sayısı</span>
             <Shield className="h-4 w-4 text-rose-400" />
@@ -159,7 +159,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               <button
                 type="button"
                 onClick={onNewGame}
-                className="mt-3 text-xs font-medium text-rose-300 hover:text-rose-200"
+                className="mt-3 text-xs font-medium text-bozok-primary hover:text-bozok-primary"
               >
                 + İlk Oyunu Ekle
               </button>
@@ -197,7 +197,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       )}
 
       {/* Recent Tournaments */}
-      <section className="rounded-xl border border-zinc-800 bg-[#13151c] p-5">
+      <section className="arena-panel rounded-2xl border border-zinc-800 bg-[#13151c] p-6">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-base font-semibold text-zinc-100">Son Turnuvalar</h2>
           <button
