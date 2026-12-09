@@ -177,9 +177,6 @@ export const PublicHomePage: React.FC = () => {
             <div className="mt-5">
               <EmptyState title="Henüz haber yayınlanmadı" description="Topluluk haberleri ve duyuruları yayımlandığında burada görünecek." />
             </div>
-            <Link to="/news" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text">
-              Tüm haberler <ArrowRight className="h-4 w-4" />
-            </Link>
           </Card>
         </section>
       </div>
