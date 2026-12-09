@@ -66,7 +66,7 @@ const publicRouteTitles: Record<string, string> = {
   '/tournaments': 'Turnuvalar',
   '/leaderboard': 'Sıralamalar',
   '/events': 'Etkinlikler',
-  '/news': 'Haberler',
+  '/news': 'Topluluk',
   '/about': 'Hakkımızda',
   '/login': 'Giriş',
   '/register': 'Kayıt ol',
