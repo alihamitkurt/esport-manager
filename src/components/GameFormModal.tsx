@@ -402,7 +402,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
             <button
               type="submit"
               disabled={isOptimizingBanner}
-              className="rounded-lg bg-bozok-primary text-[#11100b] px-4 py-2 text-sm font-medium text-white hover:bg-bozok-primary/10 disabled:cursor-not-allowed disabled:opacity-50"
+              className="bozok-button-primary rounded-lg px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50"
             >
               {editingGame ? 'Değişiklikleri Kaydet' : 'Oyunu Kaydet'}
             </button>
