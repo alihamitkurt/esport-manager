@@ -135,3 +135,26 @@ export async function deleteCommunityPost(postId: string): Promise<void> {
   const { error } = await client().from('community_posts').delete().eq('id', postId);
   if (error) throw error;
 }
+
+export async function reportCommunityPost(input: {
+  reporterId: string;
+  authorProfileId: string;
+  postId: string;
+  postBody: string;
+  reason: string;
+}): Promise<void> {
+  const reason = input.reason.trim();
+  if (!reason || reason.length > 1000) throw new Error('Şikâyet nedeni 1–1000 karakter arasında olmalıdır.');
+  const { error } = await client().from('reports').insert({
+    id: makeId('report'),
+    reporter_id: input.reporterId,
+    target_type: 'profile',
+    profile_id: input.authorProfileId,
+    category: 'community_post',
+    description: reason,
+    target_snapshot: { post_id: input.postId, post_body: input.postBody.slice(0, 1200) },
+    status: 'pending',
+    assignee_id: null,
+  });
+  if (error) throw error;
+}
