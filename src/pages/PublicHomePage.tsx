@@ -114,8 +114,8 @@ export const PublicHomePage: React.FC = () => {
               <span className="arena-kicker-line" />
               <span className="text-bozok-muted">KEŞFET</span>
             </div>
-            <h1 className="arena-display mt-8 text-[3.5rem] font-medium leading-[1.05] tracking-[-0.045em] text-white sm:text-6xl lg:text-[6.2rem]">
-              esport-manager
+            <h1 className="arena-display mt-8 text-[3.5rem] font-normal leading-[1.05] tracking-[-0.045em] text-white sm:text-6xl lg:text-[6.2rem]">
+              <span className="arena-brand-initial">E</span>sport-<span className="arena-brand-initial">M</span>anager
             </h1>
             <p className="mt-7 max-w-xl text-base leading-8 text-zinc-300 sm:text-lg">
               Oyuncuları, takımları ve turnuvaları tek yerde keşfet. Profilini oluştur, takımını kur ve üniversite e-spor topluluğunun bir parçası ol.
@@ -165,7 +165,7 @@ export const PublicHomePage: React.FC = () => {
       </section>
 
       <div className="arena-content mx-auto max-w-[1440px] space-y-24 px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-        <section aria-labelledby="community-stats">
+        <section aria-labelledby="community-stats" className="arena-section-stats">
           <div className="mb-5 flex items-end justify-between gap-4">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-bozok-primary">Topluluk</p>
@@ -202,7 +202,7 @@ export const PublicHomePage: React.FC = () => {
           )}
         </section>
 
-        <section aria-labelledby="active-tournaments">
+        <section aria-labelledby="active-tournaments" className="arena-section-featured">
           <div className="mb-5 flex items-end justify-between gap-4">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-bozok-primary">Rekabet</p>
@@ -261,7 +261,7 @@ export const PublicHomePage: React.FC = () => {
           )}
         </section>
 
-        <section className="grid gap-10 lg:grid-cols-2">
+        <section className="arena-section-community grid gap-10 lg:grid-cols-2">
           <div>
             <div className="mb-5 flex items-end justify-between gap-4">
               <div>
@@ -347,7 +347,7 @@ export const PublicHomePage: React.FC = () => {
           </div>
         </section>
 
-        <section className="grid gap-4 lg:grid-cols-2">
+        <section className="arena-section-updates grid gap-4 lg:grid-cols-2">
           <Card className="p-6 sm:p-8">
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary">
@@ -404,7 +404,7 @@ export const PublicHomePage: React.FC = () => {
           </Card>
         </section>
 
-        <section id="discord" className="scroll-mt-24 rounded-3xl border border-bozok-primary/30 bg-gradient-to-br from-bozok-primary/15 via-bozok-card to-bozok-card p-7 sm:p-10">
+        <section id="discord" className="arena-section-join scroll-mt-24 rounded-3xl border border-bozok-primary/30 bg-gradient-to-br from-bozok-primary/15 via-bozok-card to-bozok-card p-7 sm:p-10">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-red-200">Topluluğun parçası ol</p>
