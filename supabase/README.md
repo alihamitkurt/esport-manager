@@ -26,6 +26,14 @@ its access policy. Do not remove that compatibility claim until the workspace
 authorization path is deliberately migrated. University Admin membership is
 scoped to its selected university and does not grant global platform access.
 
+The `manage-admins` Edge Function is deployed with JWT verification enabled.
+It independently verifies the caller's `platform_roles.super_admin` row before
+listing, granting, or revoking administrator access. Platform Admin grants
+update both `platform_roles` and the legacy server-managed app metadata needed
+by the existing workspace. University Admin grants affect only the selected
+university membership. The function keeps the service-role key on the server
+and refuses to revoke a Super Admin role.
+
 The React application also continues to read the player account profile from
 `auth.users.user_metadata.player_profile`; these migrations do not backfill or
 redirect that flow. Normalized tables are not a drop-in replacement for the
