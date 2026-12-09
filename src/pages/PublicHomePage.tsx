@@ -106,64 +106,64 @@ export const PublicHomePage: React.FC = () => {
       <section className="arena-hero relative isolate overflow-hidden">
         <div aria-hidden="true" className="arena-hero-grid pointer-events-none absolute inset-0" />
         <div aria-hidden="true" className="arena-hero-glow pointer-events-none absolute -right-40 -top-40 h-[42rem] w-[42rem] rounded-full" />
-        <div className="relative mx-auto grid min-h-[660px] max-w-[1440px] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:px-12 lg:py-24">
+        <div className="relative mx-auto grid min-h-[590px] max-w-[1440px] items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:px-12 lg:py-20">
           <div className="relative z-10 max-w-3xl">
             <div className="arena-kicker">
               <span className="arena-kicker-dot" />
-              {organizationName || 'ÜNİVERSİTE E-SPOR EKOSİSTEMİ'}
+              {organizationName || 'ÜNİVERSİTE E-SPOR TOPLULUĞU'}
               <span className="arena-kicker-line" />
-              <span className="text-bozok-muted">01 / ARENA</span>
+              <span className="text-bozok-muted">KEŞFET</span>
             </div>
-            <h1 className="arena-display mt-8 text-[3.6rem] font-black leading-[0.92] tracking-[-0.075em] text-white sm:text-7xl lg:text-[6.5rem]">
-              OYUNUN
+            <h1 className="arena-display mt-8 text-[3.25rem] font-black leading-[0.98] tracking-[-0.065em] text-white sm:text-6xl lg:text-[5.6rem]">
+              TAKIMINI BUL.
               <br />
-              <span className="arena-display-accent">ÖTESİNDE.</span>
+              <span className="arena-display-accent">OYUNUNU</span>
+              <br />
+              SAHNEYE TAŞI.
             </h1>
             <p className="mt-7 max-w-xl text-base leading-8 text-zinc-300 sm:text-lg">
-              {PLATFORM_BRAND.description}
+              Oyuncuları, takımları ve turnuvaları tek yerde keşfet. Profilini oluştur, takımını kur ve üniversite e-spor topluluğunun bir parçası ol.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link to="/register" className="arena-cta-primary">
-                ARENAYA KATIL <ArrowRight className="h-4 w-4" />
+                Hemen katıl <ArrowRight className="h-4 w-4" />
               </Link>
               <Link to="/tournaments" className="arena-cta-secondary">
-                TURNUVALARI KEŞFET <Trophy className="h-4 w-4" />
+                Turnuvaları incele <Trophy className="h-4 w-4" />
               </Link>
             </div>
-            <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/10 pt-6">
-              <div><span className="block text-2xl font-black text-white">01</span><span className="text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">Oyuncu merkezi</span></div>
-              <div className="h-9 w-px bg-white/10" />
-              <div><span className="block text-2xl font-black text-white">02</span><span className="text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">Takım organizasyonu</span></div>
-              <div className="h-9 w-px bg-white/10" />
-              <div><span className="block text-2xl font-black text-white">03</span><span className="text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">Turnuva yönetimi</span></div>
+            <div className="mt-11 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/10 pt-6">
+              <div><span className="block text-sm font-bold text-white">Oyuncular</span><span className="mt-1 block text-xs text-zinc-500">Yeni bağlantılar kur</span></div>
+              <div><span className="block text-sm font-bold text-white">Takımlar</span><span className="mt-1 block text-xs text-zinc-500">Birlikte mücadele et</span></div>
+              <div><span className="block text-sm font-bold text-white">Turnuvalar</span><span className="mt-1 block text-xs text-zinc-500">Rekabete katıl</span></div>
             </div>
           </div>
 
-          <div className="arena-showcase relative mx-auto w-full max-w-[540px]">
+          <div className="arena-showcase relative mx-auto w-full max-w-[500px]">
             <div className="arena-showcase-top">
-              <span className="flex items-center gap-2"><span className="arena-live-dot" /> PLATFORM OVERVIEW</span>
-              <span>ESM / 2026</span>
+              <span className="flex items-center gap-2"><span className="arena-live-dot" /> E-SPOR TOPLULUK MERKEZİ</span>
+              <span>KEŞFET / 01</span>
             </div>
             <div className="arena-showcase-main">
-              <div className="arena-showcase-watermark">ARENA</div>
+              <div className="arena-showcase-watermark">PLAY</div>
               <div className="relative z-10">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[10px] font-black uppercase tracking-[0.24em] text-[#e8d28a]">COMPETE · CONNECT · GROW</span>
+                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#e8d28a]">KEŞFET · BAĞLAN · YARIŞ</span>
                   <BrandMark className="h-9 w-9 text-[#d2b45c]" />
                 </div>
                 <div className="mt-14">
-                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-zinc-500">HER ŞEY TEK MERKEZDE</p>
-                  <h2 className="mt-3 max-w-sm text-4xl font-black leading-[0.95] tracking-[-0.06em] text-white sm:text-5xl">KENDİ<br/>ARENANI<br/><span className="text-[#d2b45c]">KUR.</span></h2>
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">KENDİ TOPLULUĞUNU OLUŞTUR</p>
+                  <h2 className="mt-3 max-w-sm text-4xl font-black leading-[1.02] tracking-[-0.055em] text-white sm:text-5xl">OYUNCU OL.<br/>TAKIM KUR.<br/><span className="text-[#d2b45c]">ZİRVEYE OYNA.</span></h2>
                 </div>
                 <div className="mt-12 grid grid-cols-3 gap-2">
-                  <div className="arena-mini-tile"><Users className="h-4 w-4"/><span>OYUNCULAR</span></div>
-                  <div className="arena-mini-tile"><Shield className="h-4 w-4"/><span>TAKIMLAR</span></div>
-                  <div className="arena-mini-tile"><Trophy className="h-4 w-4"/><span>TURNUVALAR</span></div>
+                  <Link to="/players" className="arena-mini-tile"><Users className="h-4 w-4"/><span>OYUNCULAR</span></Link>
+                  <Link to="/teams" className="arena-mini-tile"><Shield className="h-4 w-4"/><span>TAKIMLAR</span></Link>
+                  <Link to="/tournaments" className="arena-mini-tile"><Trophy className="h-4 w-4"/><span>TURNUVALAR</span></Link>
                 </div>
               </div>
             </div>
-            <div className="arena-showcase-foot"><span>{PLATFORM_BRAND.name}</span><span>YOUR GAME. YOUR COMMUNITY.</span></div>
-            <div className="arena-index-mark">A / 01</div>
+            <div className="arena-showcase-foot"><span>{PLATFORM_BRAND.name}</span><span>ÜNİVERSİTE E-SPOR AĞI</span></div>
+            <div className="arena-index-mark">01 / 03</div>
           </div>
         </div>
       </section>
@@ -174,7 +174,7 @@ export const PublicHomePage: React.FC = () => {
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-bozok-primary">Topluluk</p>
               <h2 id="community-stats" className="mt-2 text-2xl font-black text-bozok-text">
-                {organizationName ? `${organizationName} görünümü` : 'Topluluk görünümü'}
+                {organizationName ? `${organizationName} görünümü` : 'Topluluk özeti'}
               </h2>
             </div>
             <Link to="/about" className="hidden items-center gap-1 text-sm font-semibold text-bozok-muted hover:text-bozok-text sm:inline-flex">
@@ -184,10 +184,10 @@ export const PublicHomePage: React.FC = () => {
           {((isSupabaseConfigured && !communityLoading) || (!isSupabaseConfigured && databaseReady)) && hasCommunityData ? (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {[
-                { label: 'Herkese Açık Oyuncu', value: isSupabaseConfigured ? publicProfiles.length : db.players.filter((player) => player.status === 'active').length, icon: <Users className="h-5 w-5" /> },
-                { label: 'Yayımlanmış Takım', value: isSupabaseConfigured ? publicTeams.length : db.clubTeams.length, icon: <Shield className="h-5 w-5" /> },
-                { label: 'Yayımlanmış Turnuva', value: publicTournamentCount, icon: <Trophy className="h-5 w-5" /> },
-                { label: 'Aktif Oyun', value: isSupabaseConfigured ? publicGameCount : db.games.length, icon: <Gamepad2 className="h-5 w-5" /> },
+                { label: 'Yayındaki oyuncu', value: isSupabaseConfigured ? publicProfiles.length : db.players.filter((player) => player.status === 'active').length, icon: <Users className="h-5 w-5" /> },
+                { label: 'Aktif takım', value: isSupabaseConfigured ? publicTeams.length : db.clubTeams.length, icon: <Shield className="h-5 w-5" /> },
+                { label: 'Yayındaki turnuva', value: publicTournamentCount, icon: <Trophy className="h-5 w-5" /> },
+                { label: 'Oyun sayısı', value: isSupabaseConfigured ? publicGameCount : db.games.length, icon: <Gamepad2 className="h-5 w-5" /> },
               ].map((stat) => (
                 <Card key={stat.label} className="p-5">
                   <div className="flex items-center justify-between text-bozok-muted">
@@ -210,10 +210,10 @@ export const PublicHomePage: React.FC = () => {
           <div className="mb-5 flex items-end justify-between gap-4">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-bozok-primary">Rekabet</p>
-              <h2 id="active-tournaments" className="mt-2 text-2xl font-black text-bozok-text">Aktif turnuvalar</h2>
+              <h2 id="active-tournaments" className="mt-2 text-2xl font-black text-bozok-text">Öne çıkan turnuvalar</h2>
             </div>
             <Link to="/tournaments" className="inline-flex items-center gap-1 text-sm font-semibold text-bozok-muted hover:text-bozok-text">
-              Tüm turnuvalar <ArrowRight className="h-4 w-4" />
+              Bütün turnuvalar <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
           {(isSupabaseConfigured ? featuredRemoteTournaments.length : tournaments.length) ? (
@@ -269,11 +269,11 @@ export const PublicHomePage: React.FC = () => {
           <div>
             <div className="mb-5 flex items-end justify-between gap-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-bozok-primary">Oyuncu kadrosu</p>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-bozok-primary">Topluluğa katıl</p>
                 <h2 className="mt-2 text-2xl font-black text-bozok-text">Oyuncular</h2>
               </div>
               <Link to="/players" className="inline-flex items-center gap-1 text-sm font-semibold text-bozok-muted hover:text-bozok-text">
-                Tümünü gör <ArrowRight className="h-4 w-4" />
+                Tüm oyuncular <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
             {(isSupabaseConfigured ? featuredRemotePlayers.length : activePlayers.length) ? (
@@ -309,11 +309,11 @@ export const PublicHomePage: React.FC = () => {
           <div>
             <div className="mb-5 flex items-end justify-between gap-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-bozok-primary">Organizasyon takımları</p>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-bozok-primary">Birlikte oyna</p>
                 <h2 className="mt-2 text-2xl font-black text-bozok-text">Takımlar</h2>
               </div>
               <Link to="/teams" className="inline-flex items-center gap-1 text-sm font-semibold text-bozok-muted hover:text-bozok-text">
-                Tümünü gör <ArrowRight className="h-4 w-4" />
+                Tüm oyuncular <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
             {(isSupabaseConfigured ? featuredRemoteTeams.length : teams.length) ? (
@@ -396,7 +396,7 @@ export const PublicHomePage: React.FC = () => {
               </span>
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.15em] text-bozok-primary">Duyurular</p>
-                <h2 className="mt-1 text-xl font-black text-bozok-text">Son haberler</h2>
+                <h2 className="mt-1 text-xl font-black text-bozok-text">Duyurular</h2>
               </div>
             </div>
             <div className="mt-5">
