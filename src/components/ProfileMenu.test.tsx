@@ -92,8 +92,10 @@ describe('ProfileMenu', () => {
     });
     expect(container.querySelector('[aria-label="Bildirimler, 2 okunmamış"]')).not.toBeNull();
 
+    const onRealtimeNotification = repositoryMock.subscribeToMyNotifications.mock.calls[0][0] as () => void;
     await act(async () => {
-      window.dispatchEvent(new Event('campus-arena:notifications-changed'));
+      onRealtimeNotification();
+      await Promise.resolve();
     });
     expect(container.querySelector('[aria-label="Bildirimler, 1 okunmamış"]')).not.toBeNull();
 
