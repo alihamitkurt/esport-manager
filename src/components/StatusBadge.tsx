@@ -31,7 +31,7 @@ export const TournamentStatusBadge: React.FC<{ status: TournamentStatus }> = ({ 
     registration_closed: 'border-amber-800/70 bg-amber-950/50 text-amber-200',
     ongoing: 'border-accent-500/80 bg-accent-950/80 text-accent-100 theme-live-badge',
     completed: 'border-emerald-800/60 bg-emerald-950/50 text-emerald-300',
-    cancelled: 'border-rose-900/70 bg-rose-950/50 text-rose-300',
+    cancelled: 'border-zinc-700 bg-zinc-900/80 text-zinc-400',
   };
   return (
     <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${styles[status]}`}>
