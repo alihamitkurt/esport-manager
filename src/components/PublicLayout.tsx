@@ -7,6 +7,7 @@ import { isAdminUser } from '../services/auth';
 import { BrandLockup } from './BozokBrand';
 import { ProfileMenu } from './ProfileMenu';
 import { ToastContainer } from './ToastContainer';
+import { NOTIFICATIONS_CHANGED_EVENT, subscribeToMyNotifications } from '../repositories/playerTeamRepository';
 
 const publicLinks = [
   { to: '/', label: 'Keşfet', end: true },
@@ -21,6 +22,26 @@ export const PublicLayout: React.FC = () => {
   const { authUser, playerProfile, handleSignOut } = useEsports();
   const discordInviteUrl = import.meta.env.VITE_DISCORD_INVITE_URL?.trim();
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    if (!authUser) return;
+    let active = true;
+    let stop: (() => void) | undefined;
+    void subscribeToMyNotifications(() => {
+      window.dispatchEvent(new Event(NOTIFICATIONS_CHANGED_EVENT));
+    })
+      .then((cleanup) => {
+        if (active) stop = cleanup;
+        else cleanup();
+      })
+      .catch(() => {
+        // The app remains usable when Realtime is temporarily unavailable.
+      });
+    return () => {
+      active = false;
+      stop?.();
+    };
+  }, [authUser?.id]);
 
   return (
     <div className="min-h-screen bg-bozok-bg text-bozok-text">
