@@ -817,7 +817,7 @@ export const PublicLeaderboardPage: React.FC = () => {
     let active = true;
     void listPublicTournaments()
       .then(async (tournaments) => {
-        const details = await Promise.all(tournaments.map((tournament) => getPublicTournament(tournament.tournament_id)));
+        const details = await Promise.all((tournaments || []).map((tournament) => getPublicTournament(tournament.tournament_id)));
         const totals = new Map<string, GlobalTeamStanding>();
         for (const detail of details) {
           if (!detail) continue;
