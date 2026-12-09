@@ -32,6 +32,50 @@ const NoPublicData: React.FC<{ title: string; description: string }> = ({ title,
   <EmptyState title={title} description={description} />
 );
 
+const publicTournamentStatusLabels: Record<string, string> = {
+  draft: 'Taslak',
+  planned: 'Planlandı',
+  registration_open: 'Kayıt açık',
+  registration_closed: 'Kayıt kapalı',
+  ongoing: 'Devam ediyor',
+  completed: 'Tamamlandı',
+  cancelled: 'İptal edildi',
+};
+
+function formatPublicDate(value: string | null): string {
+  if (!value) return 'Tarih açıklanmadı';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? 'Tarih açıklanmadı'
+    : date.toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' });
+}
+
+function publicObjectEntries(value: unknown): Array<[string, string]> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return [];
+  const labels: Record<string, string> = {
+    first_place: '1. sıra',
+    second_place: '2. sıra',
+    third_place: '3. sıra',
+    prize_pool: 'Ödül havuzu',
+    format: 'Format',
+    check_in: 'Check-in',
+    rules: 'Kurallar',
+    description: 'Açıklama',
+  };
+  return Object.entries(value as Record<string, unknown>)
+    .map(([key, raw]) => {
+      const valueText = typeof raw === 'string'
+        ? raw.trim()
+        : typeof raw === 'number' || typeof raw === 'boolean'
+          ? String(raw)
+          : raw == null
+            ? ''
+            : JSON.stringify(raw);
+      return [labels[key] || key.replaceAll('_', ' '), valueText] as [string, string];
+    })
+    .filter(([, valueText]) => valueText.length > 0);
+}
+
 export const PublicPlayersPage: React.FC = () => {
   const { db } = useEsports();
   const players = db.players.filter((player) => player.status === 'active');
@@ -388,10 +432,11 @@ export const PublicTournamentsPage: React.FC = () => {
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {isSupabaseConfigured ? remoteTournaments.map((tournament) => (
             <Link key={tournament.tournament_id} to={`/tournaments/${encodeURIComponent(tournament.tournament_id)}`} className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50">
-              <div className="flex items-start justify-between gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Trophy className="h-5 w-5" /></span><Badge>{tournament.status}</Badge></div>
+              <div className="flex items-start justify-between gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Trophy className="h-5 w-5" /></span><Badge>{publicTournamentStatusLabels[tournament.status] || 'Durum bilgisi'}</Badge></div>
               <h2 className="mt-5 text-lg font-bold text-bozok-text">{tournament.name}</h2>
               <p className="mt-1 text-sm text-bozok-muted">{tournament.game_name}{tournament.university_name ? ` · ${tournament.university_name}` : ''}</p>
-              <div className="mt-5 flex justify-between border-t border-bozok-border pt-4 text-xs text-bozok-muted"><span>{tournament.starts_at ? new Date(tournament.starts_at).toLocaleString('tr-TR') : 'Tarih açıklanmadı'}</span><span>{tournament.approved_entry_count}{tournament.max_entries ? ` / ${tournament.max_entries}` : ''} katılımcı</span></div>
+              <p className="mt-2 line-clamp-2 text-sm text-bozok-muted">{tournament.description || 'Turnuva açıklaması henüz eklenmedi.'}</p>
+              <div className="mt-5 flex justify-between border-t border-bozok-border pt-4 text-xs text-bozok-muted"><span>{formatPublicDate(tournament.starts_at)}</span><span>{tournament.approved_entry_count}{tournament.max_entries ? ` / ${tournament.max_entries}` : ''} katılımcı</span></div>
             </Link>
           )) : legacyTournaments.map((tournament) => (
             <Link key={tournament.id} to={`/tournaments/${tournament.id}`} className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50">
@@ -432,14 +477,62 @@ export const PublicTournamentDetailPage: React.FC = () => {
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <Link to="/tournaments" className="inline-flex items-center gap-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text"><ArrowLeft className="h-4 w-4" /> Turnuvalar</Link>
         <Card className="mt-6 p-6 sm:p-9">
-          <div className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-sm font-bold text-bozok-primary">{tournament.game_name}</p><h1 className="mt-2 text-3xl font-black text-bozok-text">{tournament.name}</h1><p className="mt-2 text-sm text-bozok-muted">{tournament.starts_at ? new Date(tournament.starts_at).toLocaleString('tr-TR') : 'Tarih henüz açıklanmadı'}</p>{tournament.university_name && <p className="mt-1 text-sm text-bozok-muted">{tournament.university_name}</p>}</div><Badge>{tournament.status}</Badge></div>
+          <div className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-sm font-bold text-bozok-primary">{tournament.game_name}</p><h1 className="mt-2 text-3xl font-black text-bozok-text">{tournament.name}</h1><p className="mt-2 text-sm text-bozok-muted">{formatPublicDate(tournament.starts_at)}{tournament.ends_at ? ` – ${formatPublicDate(tournament.ends_at)}` : ''}</p>{tournament.university_name && <p className="mt-1 text-sm text-bozok-muted">{tournament.university_name}</p>}</div><Badge>{publicTournamentStatusLabels[tournament.status] || 'Durum bilgisi'}</Badge></div>
           {tournament.description && <p className="mt-6 max-w-3xl text-sm leading-6 text-bozok-muted">{tournament.description}</p>}
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
             <div className="rounded-xl border border-bozok-border bg-bozok-secondary p-4"><div className="text-xs text-bozok-muted">Onaylı katılımcı</div><div className="mt-1 text-2xl font-black text-bozok-text">{tournament.approved_entry_count}</div></div>
             <div className="rounded-xl border border-bozok-border bg-bozok-secondary p-4"><div className="text-xs text-bozok-muted">Katılım türü</div><div className="mt-1 text-lg font-bold text-bozok-text">{tournament.participation_mode === 'individual' ? 'Bireysel' : 'Takım'}</div></div>
             <div className="rounded-xl border border-bozok-border bg-bozok-secondary p-4"><div className="text-xs text-bozok-muted">Son başvuru</div><div className="mt-1 text-sm font-bold text-bozok-text">{tournament.registration_deadline ? new Date(tournament.registration_deadline).toLocaleString('tr-TR') : 'Açıklanmadı'}</div></div>
           </div>
-          {tournament.max_entries && <p className="mt-4 text-sm text-bozok-muted">Katılımcı sınırı: {tournament.max_entries}</p>}
+          {tournament.max_entries && (
+            <div className="mt-4">
+              <div className="flex items-center justify-between text-xs text-bozok-muted">
+                <span>Katılımcı kapasitesi</span>
+                <span>{tournament.approved_entry_count} / {tournament.max_entries}</span>
+              </div>
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-bozok-bg">
+                <div
+                  className="h-full rounded-full bg-bozok-primary transition-all"
+                  style={{ width: `${Math.min(100, (tournament.approved_entry_count / tournament.max_entries) * 100)}%` }}
+                />
+              </div>
+            </div>
+          )}
+          {tournament.scope && (
+            <p className="mt-4 text-xs text-bozok-muted">
+              Kapsam: {tournament.scope === 'platform' ? 'Platform geneli' : 'Üniversite turnuvası'}
+            </p>
+          )}
+          {(publicObjectEntries(tournament.prize).length > 0 || publicObjectEntries(tournament.rules).length > 0) && (
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              {publicObjectEntries(tournament.prize).length > 0 && (
+                <section className="rounded-xl border border-bozok-border bg-bozok-secondary p-5">
+                  <h2 className="text-base font-bold text-bozok-text">Ödüller</h2>
+                  <dl className="mt-4 space-y-3">
+                    {publicObjectEntries(tournament.prize).map(([label, value]) => (
+                      <div key={label}>
+                        <dt className="text-xs capitalize text-bozok-muted">{label}</dt>
+                        <dd className="mt-1 whitespace-pre-wrap text-sm font-medium text-bozok-text">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              )}
+              {publicObjectEntries(tournament.rules).length > 0 && (
+                <section className="rounded-xl border border-bozok-border bg-bozok-secondary p-5">
+                  <h2 className="text-base font-bold text-bozok-text">Kurallar ve format</h2>
+                  <dl className="mt-4 space-y-3">
+                    {publicObjectEntries(tournament.rules).map(([label, value]) => (
+                      <div key={label}>
+                        <dt className="text-xs capitalize text-bozok-muted">{label}</dt>
+                        <dd className="mt-1 whitespace-pre-wrap text-sm leading-6 text-bozok-text">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              )}
+            </div>
+          )}
         </Card>
       </div>
     );
