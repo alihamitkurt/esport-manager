@@ -1359,337 +1359,157 @@ body { min-width: 320px; overflow-x: hidden; }
 }
 
 
-/* Premium red identity — shared tokens for public and admin surfaces. */
+
+/* eSport Manager — industrial editorial system */
 :root {
-  --arena-red: #dc2626;
-  --arena-red-bright: #f87171;
-  --arena-red-soft: #fecaca;
-  --arena-red-deep: #991b1b;
-  --arena-wine: #240d13;
-  --arena-surface: #171116;
-  --arena-surface-raised: #20171d;
-  --arena-line: #38252d;
-}
-::selection { color: #fff; background: rgb(220 38 38 / 78%); }
-body {
-  background:
-    radial-gradient(ellipse at 8% 8%, rgb(127 29 29 / 13%), transparent 32rem),
-    radial-gradient(ellipse at 94% 24%, rgb(220 38 38 / 7%), transparent 34rem),
-    #0b090c;
-}
-.arena-public-app {
-  background:
-    radial-gradient(ellipse at 0% 38%, rgb(127 29 29 / 7%), transparent 30rem),
-    radial-gradient(ellipse at 100% 58%, rgb(220 38 38 / 5%), transparent 34rem);
-}
-.arena-admin-app {
-  background:
-    radial-gradient(ellipse at 86% 0%, rgb(127 29 29 / 12%), transparent 34rem),
-    #0b090c;
-}
-.arena-hero {
-  background:
-    radial-gradient(ellipse at 78% 48%, rgb(220 38 38 / 17%), transparent 36%),
-    radial-gradient(ellipse at 12% 0%, rgb(255 255 255 / 4%), transparent 38%),
-    linear-gradient(115deg,#09080b 0%,#171015 54%,#0b090c 100%);
-}
-.arena-showcase-main {
-  background:
-    radial-gradient(ellipse at 100% 0%,rgb(220 38 38 / 18%),transparent 44%),
-    linear-gradient(145deg,#21151b,#0c090d 76%);
-}
-.arena-tournament-card,
-.arena-stat-card,
-.arena-panel,
-.arena-admin-list-page .arena-entity-card {
-  background:
-    radial-gradient(ellipse at 100% 0%,rgb(220 38 38 / 6%),transparent 48%),
-    linear-gradient(145deg,#20171d,#131014 76%);
-}
-.arena-site-header,
-.arena-admin-header {
-  background: rgb(12 9 13 / 94%);
-  border-color: rgb(255 255 255 / 8%);
-}
-.arena-admin-sidebar,
-.arena-admin-nav-wrap {
-  background: linear-gradient(180deg,#171016,#0d090d);
-  border-color: rgb(255 255 255 / 8%);
-}
-.arena-nav-link.is-active,
-.arena-admin-topnav.is-active,
-.arena-admin-mobile-link.is-active {
-  color: #fecaca;
-  border-color: rgb(220 38 38 / 32%);
-  background: linear-gradient(90deg,rgb(220 38 38 / 16%),rgb(220 38 38 / 5%));
-}
-.arena-cta-primary,
-.bozok-button-primary {
-  border: 1px solid rgb(248 113 113 / 28%);
-  background: linear-gradient(120deg,#ef4444,#991b1b);
-  color: #fff;
-  box-shadow: 0 10px 28px rgb(127 29 29 / 28%);
-}
-.arena-cta-primary:hover,
-.bozok-button-primary:hover {
-  background: linear-gradient(120deg,#f87171,#b91c1c);
-  color: #fff;
-  box-shadow: 0 14px 34px rgb(220 38 38 / 28%);
-}
-.arena-cta-secondary:hover,
-.arena-admin-workspace main tbody tr:hover {
-  border-color: rgb(248 113 113 / 32%);
-  background-color: rgb(220 38 38 / 6%);
-}
-.arena-kicker,.arena-display-accent,.arena-showcase-foot,
-.arena-mini-tile { color: #fca5a5; }
-.arena-kicker-dot,.arena-live-dot {
-  background: #ef4444;
-  box-shadow: 0 0 12px rgb(239 68 68 / 72%);
-}
-.arena-hero-glow { border-color: rgb(248 113 113 / 20%); }
-.arena-showcase { border-color: rgb(248 113 113 / 26%); box-shadow: 0 32px 100px rgb(0 0 0 / 55%),0 0 80px rgb(220 38 38 / 9%); }
-.arena-showcase-main:after { border-color: rgb(248 113 113 / 20%); }
-.arena-tournament-card:before { background: #dc2626; }
-.arena-admin-org { background: linear-gradient(135deg,rgb(220 38 38 / 12%),#171116 58%); }
-.arena-admin-workspace main :is(input,select,textarea):focus {
-  border-color: rgb(248 113 113 / 72%);
-  box-shadow: 0 0 0 3px rgb(220 38 38 / 12%);
-}
-.arena-admin-list-page .arena-entity-card:hover,
-.arena-public-main :is(a[class*="rounded-2xl"],article[class*="rounded-2xl"]):hover {
-  border-color: rgb(248 113 113 / 38%);
-}
-.arena-admin-list-page .arena-filter-bar,
-.arena-tournament-detail > div:first-child,
-.arena-bracket-workspace > header,
-.arena-fixtures-workspace > header {
-  background: linear-gradient(145deg,#20171d,#131014);
-}
-.arena-tournament-detail > div:nth-child(2),
-.arena-tournament-list [role="tablist"] {
-  background: #120d12;
-  border-color: rgb(255 255 255 / 8%);
-}
-.arena-tournament-detail > div:nth-child(2) button[aria-current="page"],
-.arena-tournament-list [role="tab"][aria-selected="true"] {
-  border-color: rgb(248 113 113 / 36%);
-  background: rgb(220 38 38 / 12%);
-  color: #fecaca;
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
-
-
-/* eSport Manager — restrained gold industrial/editorial identity */
-:root[data-theme="altin"] {
+  --bozok-primary: #c9a44d;
+  --bozok-primary-hover: #e3c36d;
+  --theme-accent-500: #d9bd70;
+  --theme-primary: #a9893d;
+  --theme-hover: #c4a454;
+  --theme-rgb: 201 164 77;
   --arena-gold: #c9a44d;
   --arena-gold-bright: #e7c66f;
   --arena-gold-soft: #f0d995;
-  --arena-gold-deep: #98752e;
   --arena-ink: #0b0c0e;
   --arena-surface: #141619;
   --arena-surface-raised: #1b1e22;
   --arena-line: #303238;
 }
-:root[data-theme="altin"] ::selection { color: #101113; background: #e7c66f; }
-:root[data-theme="altin"] body {
-  background: #0b0c0e;
-  color: #e8e8e6;
-}
-:root[data-theme="altin"] .arena-public-app,
-:root[data-theme="altin"] .arena-admin-app {
-  background: #0b0c0e;
-}
-:root[data-theme="altin"] .arena-hero {
-  position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid #292b2f;
-  background: #0d0f11;
-}
-:root[data-theme="altin"] .arena-hero::before {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 3px;
-  background: #c9a44d;
-  content: "";
-  opacity: .8;
-}
-:root[data-theme="altin"] .arena-showcase-main {
-  background: #151719;
-}
-:root[data-theme="altin"] .arena-showcase {
-  border-color: #3b3425;
-  box-shadow: 0 26px 70px rgb(0 0 0 / 34%);
-}
-:root[data-theme="altin"] .arena-showcase-main::after {
-  border-color: rgb(201 164 77 / 17%);
-}
-:root[data-theme="altin"] .arena-site-header,
-:root[data-theme="altin"] .arena-admin-header {
+::selection { color: #111214; background: #e7c66f; }
+body { background: #0b0c0e; color: #e8e8e6; }
+.arena-public-app,.arena-admin-app { background: #0b0c0e; }
+.arena-site-header,.arena-admin-header {
   background: rgb(11 12 14 / 96%);
   border-color: #292b2f;
   box-shadow: none;
 }
-:root[data-theme="altin"] .arena-site-footer {
+.arena-site-footer { background: #0d0f11; }
+.arena-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid #292b2f;
   background: #0d0f11;
 }
-:root[data-theme="altin"] .arena-tournament-card,
-:root[data-theme="altin"] .arena-stat-card,
-:root[data-theme="altin"] .arena-panel,
-:root[data-theme="altin"] .arena-admin-list-page .arena-entity-card,
-:root[data-theme="altin"] .arena-dashboard-stat,
-:root[data-theme="altin"] .arena-dashboard-panel,
-:root[data-theme="altin"] .arena-dashboard-onboarding,
-:root[data-theme="altin"] .arena-admin-list-page .arena-filter-bar,
-:root[data-theme="altin"] .arena-tournament-detail > div:first-child,
-:root[data-theme="altin"] .arena-bracket-workspace > header,
-:root[data-theme="altin"] .arena-fixtures-workspace > header {
-  border-color: #2c2f33;
-  background: #151719;
-  box-shadow: none;
+.arena-hero::before {
+  position: absolute; inset: 0 auto 0 0; width: 3px;
+  background: #c9a44d; content: ""; opacity: .85;
 }
-:root[data-theme="altin"] .arena-tournament-card::before {
-  width: 3px;
-  height: 100%;
-  background: #c9a44d;
-  opacity: .75;
+.arena-hero-grid {
+  opacity: .14;
+  background-image: linear-gradient(rgb(255 255 255 / 4%) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255 / 4%) 1px,transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(90deg,black,transparent 78%);
 }
-:root[data-theme="altin"] .arena-dashboard-hero {
-  border-color: #303238;
-  background: #141619;
-  box-shadow: none;
+.arena-hero-glow {
+  width: 34rem; height: 34rem;
+  border: 1px solid rgb(201 164 77 / 12%);
+  box-shadow: 0 0 0 52px rgb(201 164 77 / 2%),0 0 0 104px rgb(201 164 77 / 1%);
+  opacity: .65;
 }
-:root[data-theme="altin"] .arena-admin-nav-wrap {
-  border-color: #292b2f;
-  background: #101214;
-  box-shadow: none;
+.arena-hero .relative.mx-auto {
+  min-height: 570px;
+  gap: clamp(2.5rem,6vw,6rem);
 }
-:root[data-theme="altin"] .arena-admin-topnav {
-  border-radius: 7px;
+.arena-kicker,.arena-display-accent,.arena-showcase-foot,.arena-mini-tile,
+.arena-dashboard-eyebrow,.arena-dashboard-section-kicker { color: #d8b75e; }
+.arena-kicker { display:flex; align-items:center; gap:12px; font-size:10px; letter-spacing:.22em; font-weight:800; }
+.arena-kicker-dot,.arena-live-dot { width:7px; height:7px; border-radius:50%; background:#c9a44d; box-shadow:none; }
+.arena-kicker-line { width:42px; height:1px; background:rgb(201 164 77 / 45%); }
+.arena-display { font-family:'Barlow Condensed',sans-serif; font-size:clamp(4.4rem,8vw,7.8rem); font-weight:700; letter-spacing:-.055em; line-height:.88; text-transform:uppercase; }
+.arena-brand-initial { color:#e1c16b; }
+.arena-hero p { max-width:36rem; color:#a8a9aa; line-height:1.85; }
+.arena-cta-primary,.bozok-button-primary {
+  display:inline-flex; min-height:46px; align-items:center; justify-content:center; gap:10px;
+  padding:0 19px; border:1px solid #d8b75e; border-radius:6px;
+  background:#c9a44d; color:#111214; font-weight:800; font-size:13px;
+  box-shadow:none; transition:background .18s ease,border-color .18s ease,transform .18s ease;
 }
-:root[data-theme="altin"] .arena-nav-link.is-active,
-:root[data-theme="altin"] .arena-admin-topnav.is-active,
-:root[data-theme="altin"] .arena-admin-mobile-link.is-active {
-  border-color: rgb(201 164 77 / 25%);
-  border-left-color: #c9a44d;
-  background: rgb(201 164 77 / 8%);
-  color: #e7c66f;
-  box-shadow: none;
+.arena-cta-primary:hover,.bozok-button-primary:hover { background:#e0bd63; color:#101113; transform:translateY(-1px); box-shadow:none; }
+.arena-cta-secondary {
+  display:inline-flex; min-height:46px; align-items:center; justify-content:center; gap:10px;
+  padding:0 18px; border:1px solid #383a3d; border-radius:6px; color:#e5e5e3;
+  font-size:13px; font-weight:700; transition:border-color .18s ease,background .18s ease;
 }
-:root[data-theme="altin"] .arena-nav-link.is-active {
-  box-shadow: inset 0 -2px #c9a44d;
+.arena-cta-secondary:hover { border-color:#8e7540; background:rgb(201 164 77 / 5%); }
+.arena-showcase {
+  position:relative; padding:0; border:1px solid #34312a; border-radius:4px;
+  background:#121416; box-shadow:0 28px 70px rgb(0 0 0 / 38%); transform:none;
 }
-:root[data-theme="altin"] .arena-cta-primary,
-:root[data-theme="altin"] .bozok-button-primary,
-:root[data-theme="altin"] .arena-dashboard-primary {
-  border: 1px solid #d8b75e;
-  border-radius: 7px;
-  background: #c9a44d;
-  color: #111214;
-  box-shadow: none;
+.arena-showcase-top,.arena-showcase-foot {
+  display:flex; justify-content:space-between; gap:12px; padding:14px 17px;
+  color:#85878a; font-size:9px; font-weight:800; letter-spacing:.16em;
 }
-:root[data-theme="altin"] .arena-cta-primary:hover,
-:root[data-theme="altin"] .bozok-button-primary:hover,
-:root[data-theme="altin"] .arena-dashboard-primary:hover {
-  background: #e0bd63;
-  color: #101113;
-  box-shadow: none;
-  filter: none;
+.arena-showcase-top { border-bottom:1px solid #2a2c2f; }
+.arena-showcase-main {
+  position:relative; min-height:390px; overflow:hidden; padding:28px;
+  background:linear-gradient(145deg,#191c1f,#101214 78%);
 }
-:root[data-theme="altin"] .arena-cta-secondary:hover,
-:root[data-theme="altin"] .arena-admin-workspace main tbody tr:hover,
-:root[data-theme="altin"] .arena-bracket-workspace article button:hover {
-  border-color: rgb(201 164 77 / 28%);
-  background-color: rgb(201 164 77 / 5%);
+.arena-showcase-main::after {
+  position:absolute; right:-90px; bottom:-145px; width:330px; height:330px;
+  border:1px solid rgb(201 164 77 / 17%); border-radius:50%;
+  box-shadow:0 0 0 38px rgb(201 164 77 / 2%),0 0 0 76px rgb(201 164 77 / 1%);
+  content:"";
 }
-:root[data-theme="altin"] .arena-kicker,
-:root[data-theme="altin"] .arena-display-accent,
-:root[data-theme="altin"] .arena-showcase-foot,
-:root[data-theme="altin"] .arena-mini-tile,
-:root[data-theme="altin"] .arena-dashboard-eyebrow,
-:root[data-theme="altin"] .arena-dashboard-section-kicker,
-:root[data-theme="altin"] .arena-dashboard-view-all {
-  color: #d8b75e;
+.arena-showcase-watermark {
+  position:absolute; right:-10px; top:37%; color:rgb(255 255 255 / 3%);
+  font-family:'Barlow Condensed',sans-serif; font-size:150px; font-weight:900;
+  letter-spacing:-.08em; transform:rotate(-90deg);
 }
-:root[data-theme="altin"] .arena-kicker-dot,
-:root[data-theme="altin"] .arena-live-dot,
-:root[data-theme="altin"] .arena-dashboard-eyebrow > span:first-child {
-  background: #c9a44d;
-  box-shadow: none;
+.arena-showcase-foot { border-top:1px solid #2a2c2f; color:#c9a44d; }
+.arena-index-mark {
+  position:absolute; right:0; bottom:-30px; color:#777a7d;
+  font-size:9px; font-weight:800; letter-spacing:.18em;
 }
-:root[data-theme="altin"] .arena-dashboard-eyebrow-line {
-  background: rgb(201 164 77 / 40%);
+.arena-mini-tile {
+  display:flex; min-height:72px; flex-direction:column; align-items:flex-start; justify-content:center; gap:9px;
+  border:1px solid #34373a; border-radius:3px; padding:12px; color:#d0b46b;
+  font-size:9px; font-weight:800; letter-spacing:.1em; transition:border-color .18s ease,background .18s ease;
 }
-:root[data-theme="altin"] .arena-dashboard-stat-icon,
-:root[data-theme="altin"] .arena-dashboard-onboarding-icon,
-:root[data-theme="altin"] .arena-dashboard-empty > span {
-  border-color: rgb(201 164 77 / 24%);
-  background: rgb(201 164 77 / 8%);
-  color: #d8b75e;
+.arena-mini-tile:hover { border-color:#8e7540; background:rgb(201 164 77 / 5%); }
+.arena-content { padding-top:clamp(3.5rem,7vw,6.5rem); }
+.arena-section-featured { border-top:1px solid #303238; padding-top:25px; }
+.arena-section-featured > div:first-child { margin-bottom:25px; }
+.arena-section-featured h2 { font-family:'Barlow Condensed',sans-serif; font-size:2.2rem; font-weight:700; letter-spacing:-.02em; text-transform:uppercase; }
+.arena-tournament-card,.arena-stat-card,.arena-panel,.arena-admin-list-page .arena-entity-card,
+.arena-dashboard-stat,.arena-dashboard-panel,.arena-dashboard-onboarding {
+  border-color:#303238; border-radius:5px; background:#151719; box-shadow:none;
 }
-:root[data-theme="altin"] .arena-dashboard-step:hover,
-:root[data-theme="altin"] .arena-admin-list-page .arena-entity-card:hover {
-  border-color: rgb(201 164 77 / 35%);
-  background: #181a1c;
-  box-shadow: none;
+.arena-tournament-card { position:relative; overflow:hidden; padding:22px; transition:border-color .18s ease,background .18s ease; }
+.arena-tournament-card::before { position:absolute; inset:0 auto 0 0; width:2px; height:100%; background:#c9a44d; content:""; opacity:.8; }
+.arena-tournament-card:hover,.arena-admin-list-page .arena-entity-card:hover { border-color:#76633a; background:#191b1d; box-shadow:none; transform:translateY(-2px); }
+.arena-site-header .arena-nav-link.is-active,.arena-admin-topnav.is-active,.arena-admin-mobile-link.is-active {
+  border-color:rgb(201 164 77 / 25%); border-left-color:#c9a44d;
+  background:rgb(201 164 77 / 8%); color:#e7c66f; box-shadow:none;
 }
-:root[data-theme="altin"] .arena-dashboard-step > span,
-:root[data-theme="altin"] .arena-dashboard-aside-note svg,
-:root[data-theme="altin"] .arena-dashboard-view-all:hover {
-  color: #e7c66f;
+.arena-site-header .arena-nav-link.is-active { box-shadow:inset 0 -2px #c9a44d; }
+.arena-admin-nav-wrap { border-color:#292b2f; background:#101214; box-shadow:none; }
+.arena-admin-workspace main :is(input,select,textarea):focus,
+.arena-admin-list-page :is(input,select,textarea):focus,
+.arena-tournament-detail :is(input,select,textarea):focus {
+  border-color:#b99543; box-shadow:0 0 0 2px rgb(201 164 77 / 12%); outline:none;
 }
-:root[data-theme="altin"] .arena-admin-workspace main :is(input,select,textarea),
-:root[data-theme="altin"] .arena-admin-list-page :is(input,select,textarea),
-:root[data-theme="altin"] .arena-tournament-detail :is(input,select,textarea),
-:root[data-theme="altin"] .arena-tournament-list :is(input,select,textarea) {
-  border-color: #36393e;
-  background: #0e1012;
+.arena-tournament-detail > div:first-child,.arena-bracket-workspace > header,.arena-fixtures-workspace > header,
+.arena-admin-list-page .arena-filter-bar { border-color:#303238; background:#151719; }
+.arena-tournament-detail > div:nth-child(2),.arena-tournament-list [role="tablist"] { border-color:#303238; background:#111315; }
+.arena-tournament-detail > div:nth-child(2) button[aria-current="page"],
+.arena-tournament-list [role="tab"][aria-selected="true"] {
+  border-color:rgb(201 164 77 / 35%); background:rgb(201 164 77 / 9%); color:#e7c66f;
 }
-:root[data-theme="altin"] .arena-admin-workspace main :is(input,select,textarea):focus,
-:root[data-theme="altin"] .arena-admin-list-page :is(input,select,textarea):focus,
-:root[data-theme="altin"] .arena-tournament-detail :is(input,select,textarea):focus,
-:root[data-theme="altin"] .arena-tournament-list :is(input,select,textarea):focus {
-  border-color: #b99543;
-  box-shadow: 0 0 0 2px rgb(201 164 77 / 12%);
-  outline: none;
+.arena-bracket-workspace article,.arena-fixtures-workspace article { border-color:#303238; background:#151719; box-shadow:none; }
+.arena-admin-workspace main thead th { color:#b4b1a8; }
+@media(max-width:900px) {
+  .arena-hero .relative.mx-auto { min-height:auto; gap:46px; padding-top:58px; padding-bottom:68px; }
+  .arena-showcase { max-width:560px; }
 }
-:root[data-theme="altin"] .arena-tournament-detail > div:nth-child(2),
-:root[data-theme="altin"] .arena-tournament-list [role="tablist"] {
-  border-color: #2c2f33;
-  background: #111315;
+@media(max-width:640px) {
+  .arena-display { font-size:clamp(3.5rem,17vw,5rem); }
+  .arena-showcase-main { min-height:340px; padding:20px; }
+  .arena-showcase-watermark { font-size:112px; }
+  .arena-mini-tile { min-height:64px; padding:9px; font-size:8px; }
+  .arena-content { padding-top:3.5rem; }
 }
-:root[data-theme="altin"] .arena-tournament-detail > div:nth-child(2) button[aria-current="page"],
-:root[data-theme="altin"] .arena-tournament-list [role="tab"][aria-selected="true"] {
-  border-color: rgb(201 164 77 / 35%);
-  background: rgb(201 164 77 / 9%);
-  color: #e7c66f;
-}
-:root[data-theme="altin"] .arena-bracket-workspace article,
-:root[data-theme="altin"] .arena-fixtures-workspace article {
-  border-color: #303238;
-  background: #151719;
-  box-shadow: none;
-}
-:root[data-theme="altin"] .arena-fixtures-workspace table thead {
-  background: #1b1e22;
-}
-:root[data-theme="altin"] .arena-admin-workspace main thead th {
-  color: #b4b1a8;
-}
-:root[data-theme="altin"] .arena-admin-workspace main button:focus-visible,
-:root[data-theme="altin"] .arena-admin-nav:focus-visible {
-  outline: 2px solid #d8b75e;
-  outline-offset: 3px;
-}
-:root[data-theme="altin"] .arena-dashboard-hero h1,
-:root[data-theme="altin"] .arena-hero h1,
-:root[data-theme="altin"] .arena-admin-workspace main h1 {
-  letter-spacing: -.045em;
-}
-@media (max-width: 640px) {
-  :root[data-theme="altin"] .arena-hero h1 {
-    letter-spacing: -.04em;
-  }
+@media(prefers-reduced-motion:reduce) {
+  .arena-cta-primary,.arena-cta-secondary,.arena-mini-tile,.arena-tournament-card { transition:none; }
 }
