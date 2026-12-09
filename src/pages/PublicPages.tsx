@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Gamepad2, Shield, Trophy, Users } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { useEsports } from '../context/EsportsContext';
+import { isSupabaseConfigured } from '../lib/supabase';
+import { getPublicTeam, getPublicTournament, listPublicTeams, listPublicTournaments, type PublicTeam, type PublicTeamDetail, type PublicTournament, type PublicTournamentDetail } from '../repositories/publicCommunityRepository';
 import { calculateStandings } from '../services/domain';
 import { formatDisplayDate } from '../utils/date';
 import { TournamentStatusBadge } from '../components/StatusBadge';
@@ -241,12 +243,43 @@ export const PublicPlayerDetailPage: React.FC = () => {
 
 export const PublicTeamsPage: React.FC = () => {
   const { db } = useEsports();
+  const [remoteTeams, setRemoteTeams] = useState<PublicTeam[]>([]);
+  const [loading, setLoading] = useState(isSupabaseConfigured);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let active = true;
+    void listPublicTeams()
+      .then((items) => { if (active) setRemoteTeams(items || []); })
+      .catch((cause: unknown) => {
+        if (active) setError(cause instanceof Error ? cause.message : 'Takımlar yüklenemedi.');
+      })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
+
+  const legacyTeams = isSupabaseConfigured ? [] : db.clubTeams;
+  const hasTeams = isSupabaseConfigured ? remoteTeams.length > 0 : legacyTeams.length > 0;
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-      <PageHeading eyebrow="Takım kadroları" title="Takımlar" description="Katılımcı organizasyonların rekabetçi kadroları." />
-      {db.clubTeams.length ? (
+      <PageHeading eyebrow="Takım kadroları" title="Takımlar" description="Toplulukta yayımlanan rekabetçi kadroları keşfet." />
+      {loading ? <LoadingState label="Takımlar yükleniyor..." /> : error ? (
+        <Card className="p-5"><p role="alert" className="text-sm text-red-300">{error}</p></Card>
+      ) : hasTeams ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {db.clubTeams.map((team) => {
+          {isSupabaseConfigured ? remoteTeams.map((team) => (
+            <Link key={team.team_id} to={`/teams/${encodeURIComponent(team.team_id)}`} className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50">
+              <div className="flex items-start justify-between gap-3">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Shield className="h-5 w-5" /></span>
+                {team.tag && <Badge tone="red">{team.tag}</Badge>}
+              </div>
+              <h2 className="mt-5 text-xl font-black text-bozok-text">{team.name}</h2>
+              <p className="mt-1 text-sm text-bozok-muted">{team.game_name}{team.university_name ? ` · ${team.university_name}` : ''}</p>
+              <p className="mt-4 line-clamp-2 text-sm text-bozok-muted">{team.description || 'Takım açıklaması eklenmedi.'}</p>
+            </Link>
+          )) : legacyTeams.map((team) => {
             const game = db.games.find((item) => item.id === team.gameId);
             return (
               <Link key={team.id} to={`/teams/${team.id}`} className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50">
@@ -257,15 +290,14 @@ export const PublicTeamsPage: React.FC = () => {
                 <h2 className="mt-5 text-xl font-black text-bozok-text">{team.name}</h2>
                 <p className="mt-1 text-sm text-bozok-muted">{game?.name || 'Oyun bilgisi yok'}</p>
                 <div className="mt-5 flex items-center gap-4 border-t border-bozok-border pt-4 text-xs text-bozok-muted">
-                  <span>{team.playerIds.length} as oyuncu</span>
-                  <span>{team.substituteIds.length} yedek</span>
+                  <span>{team.playerIds.length} as oyuncu</span><span>{team.substituteIds.length} yedek</span>
                 </div>
               </Link>
             );
           })}
         </div>
       ) : (
-        <NoPublicData title="Yayınlanmış takım bulunmuyor" description="Kulüp takımları herkese açık olarak yayımlandığında burada listelenecek." />
+        <NoPublicData title="Yayınlanmış takım bulunmuyor" description="Takımlar, görünürlükleri herkese açık ve durumları yayımlanmış olduğunda burada listelenir." />
       )}
     </div>
   );
@@ -274,51 +306,58 @@ export const PublicTeamsPage: React.FC = () => {
 export const PublicTeamDetailPage: React.FC = () => {
   const { id = '' } = useParams();
   const { db } = useEsports();
-  const team = db.clubTeams.find((item) => item.id === id);
-  if (!team) {
-    return (
+  const [team, setTeam] = useState<PublicTeamDetail | null>(null);
+  const [loading, setLoading] = useState(isSupabaseConfigured);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let active = true;
+    void getPublicTeam(id)
+      .then((item) => { if (active) setTeam(item); })
+      .catch((cause: unknown) => { if (active) setError(cause instanceof Error ? cause.message : 'Takım yüklenemedi.'); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [id]);
+
+  const legacyTeam = isSupabaseConfigured ? null : db.clubTeams.find((item) => item.id === id);
+  if (loading) return <div className="mx-auto max-w-4xl px-4 py-16"><LoadingState label="Takım profili yükleniyor..." /></div>;
+  if (isSupabaseConfigured && error) return <div className="mx-auto max-w-4xl px-4 py-16"><NoPublicData title="Takım yüklenemedi" description={error} /></div>;
+
+  if (isSupabaseConfigured) {
+    if (!team) return (
       <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
         <NoPublicData title="Takım bulunamadı" description="Bu takım mevcut değil veya herkese açık olarak yayımlanmamış." />
-        <Link to="/teams" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text">
-          <ArrowLeft className="h-4 w-4" /> Takımlara dön
-        </Link>
+        <Link to="/teams" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text"><ArrowLeft className="h-4 w-4" /> Takımlara dön</Link>
+      </div>
+    );
+    return (
+      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <Link to="/teams" className="inline-flex items-center gap-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text"><ArrowLeft className="h-4 w-4" /> Takımlar</Link>
+        <Card className="mt-6 p-6 sm:p-9">
+          <div className="flex items-center gap-4">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-bozok-primary/10 text-bozok-primary"><Shield className="h-7 w-7" /></span>
+            <div>{team.tag && <Badge tone="red">{team.tag}</Badge>}<h1 className="mt-1 text-3xl font-black text-bozok-text">{team.name}</h1><p className="mt-1 text-sm text-bozok-muted">{team.game_name}{team.university_name ? ` · ${team.university_name}` : ''}</p></div>
+          </div>
+          {team.description && <p className="mt-6 border-t border-bozok-border pt-5 text-sm leading-7 text-bozok-muted">{team.description}</p>}
+          <div className="mt-7 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-bozok-border bg-bozok-secondary p-4"><p className="text-xs text-bozok-muted">Aktif takım üyesi</p><p className="mt-1 text-2xl font-black text-bozok-text">{team.active_member_count}</p></div>
+            <div className="rounded-xl border border-bozok-border bg-bozok-secondary p-4"><p className="text-xs text-bozok-muted">Oyun</p><p className="mt-1 text-lg font-bold text-bozok-text">{team.game_name}</p></div>
+          </div>
+        </Card>
       </div>
     );
   }
-  const game = db.games.find((item) => item.id === team.gameId);
-  const players = [...team.playerIds, ...team.substituteIds]
-    .map((playerId) => db.players.find((player) => player.id === playerId))
-    .filter((player): player is NonNullable<typeof player> => Boolean(player));
 
+  const game = db.games.find((item) => item.id === legacyTeam?.gameId);
+  const players = legacyTeam ? [...legacyTeam.playerIds, ...legacyTeam.substituteIds].map((playerId) => db.players.find((player) => player.id === playerId)).filter((player): player is NonNullable<typeof player> => Boolean(player)) : [];
+  if (!legacyTeam) return <div className="mx-auto max-w-4xl px-4 py-16"><NoPublicData title="Takım bulunamadı" description="Bu takım mevcut değil veya yayımlanmamış." /><Link to="/teams" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text"><ArrowLeft className="h-4 w-4" /> Takımlara dön</Link></div>;
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-      <Link to="/teams" className="inline-flex items-center gap-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text">
-        <ArrowLeft className="h-4 w-4" /> Takımlar
-      </Link>
+      <Link to="/teams" className="inline-flex items-center gap-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text"><ArrowLeft className="h-4 w-4" /> Takımlar</Link>
       <Card className="mt-6 p-6 sm:p-9">
-        <div className="flex items-center gap-4">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-bozok-primary/10 text-bozok-primary"><Shield className="h-7 w-7" /></span>
-          <div>
-            {team.tag && <Badge tone="red">{team.tag}</Badge>}
-            <h1 className="mt-1 text-3xl font-black text-bozok-text">{team.name}</h1>
-            <p className="mt-1 text-sm text-bozok-muted">{game?.name || 'Oyun bilgisi yok'}</p>
-          </div>
-        </div>
-        {players.length ? (
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            {players.map((player) => (
-              <Link key={player.id} to={`/players/${player.id}`} className="flex items-center gap-3 rounded-xl border border-bozok-border bg-bozok-secondary p-3 hover:border-bozok-primary/40">
-                <Avatar name={player.nickname} className="h-10 w-10" />
-                <span className="font-semibold text-bozok-text">{player.nickname}</span>
-                <span className="ml-auto text-xs text-bozok-muted">
-                  {player.id === team.captainId ? 'Kaptan' : team.substituteIds.includes(player.id) ? 'Yedek' : 'As kadro'}
-                </span>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <p className="mt-8 text-sm text-bozok-muted">Bu takım için yayınlanabilir kadro bilgisi bulunmuyor.</p>
-        )}
+        <div className="flex items-center gap-4"><span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-bozok-primary/10 text-bozok-primary"><Shield className="h-7 w-7" /></span><div>{legacyTeam.tag && <Badge tone="red">{legacyTeam.tag}</Badge>}<h1 className="mt-1 text-3xl font-black text-bozok-text">{legacyTeam.name}</h1><p className="mt-1 text-sm text-bozok-muted">{game?.name || 'Oyun bilgisi yok'}</p></div></div>
+        {players.length ? <div className="mt-8 grid gap-3 sm:grid-cols-2">{players.map((player) => <Link key={player.id} to={`/players/${player.id}`} className="flex items-center gap-3 rounded-xl border border-bozok-border bg-bozok-secondary p-3 hover:border-bozok-primary/40"><Avatar name={player.nickname} className="h-10 w-10" /><span className="font-semibold text-bozok-text">{player.nickname}</span><span className="ml-auto text-xs text-bozok-muted">{player.id === legacyTeam.captainId ? 'Kaptan' : legacyTeam.substituteIds.includes(player.id) ? 'Yedek' : 'As kadro'}</span></Link>)}</div> : <p className="mt-8 text-sm text-bozok-muted">Bu takım için yayınlanabilir kadro bilgisi bulunmuyor.</p>}
       </Card>
     </div>
   );
@@ -326,32 +365,43 @@ export const PublicTeamDetailPage: React.FC = () => {
 
 export const PublicTournamentsPage: React.FC = () => {
   const { db } = useEsports();
-  const tournaments = db.tournaments
-    .filter(isPublicTournamentListItem)
-    .sort((a, b) => b.date.localeCompare(a.date));
+  const [remoteTournaments, setRemoteTournaments] = useState<PublicTournament[]>([]);
+  const [loading, setLoading] = useState(isSupabaseConfigured);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let active = true;
+    void listPublicTournaments()
+      .then((items) => { if (active) setRemoteTournaments(items || []); })
+      .catch((cause: unknown) => { if (active) setError(cause instanceof Error ? cause.message : 'Turnuvalar yüklenemedi.'); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
+
+  const legacyTournaments = isSupabaseConfigured ? [] : db.tournaments.filter(isPublicTournamentListItem).sort((a, b) => b.date.localeCompare(a.date));
+  const hasTournaments = isSupabaseConfigured ? remoteTournaments.length > 0 : legacyTournaments.length > 0;
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-      <PageHeading eyebrow="Rekabet takvimi" title="Turnuvalar" description="Kampüs içi turnuvalar, dış organizasyonlar ve geçmiş sonuçlar." />
-      {tournaments.length ? (
+      <PageHeading eyebrow="Rekabet takvimi" title="Turnuvalar" description="Kampüs içi turnuvaları, katılım durumlarını ve yaklaşan rekabet takvimini keşfet." />
+      {loading ? <LoadingState label="Turnuvalar yükleniyor..." /> : error ? <Card className="p-5"><p role="alert" className="text-sm text-red-300">{error}</p></Card> : hasTournaments ? (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {tournaments.map((tournament) => (
-            <Link key={tournament.id} to={`/tournaments/${tournament.id}`} className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50">
-              <div className="flex items-start justify-between gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Trophy className="h-5 w-5" /></span>
-                <TournamentStatusBadge status={tournament.status} />
-              </div>
+          {isSupabaseConfigured ? remoteTournaments.map((tournament) => (
+            <Link key={tournament.tournament_id} to={`/tournaments/${encodeURIComponent(tournament.tournament_id)}`} className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50">
+              <div className="flex items-start justify-between gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Trophy className="h-5 w-5" /></span><Badge>{tournament.status}</Badge></div>
               <h2 className="mt-5 text-lg font-bold text-bozok-text">{tournament.name}</h2>
-              <p className="mt-1 text-sm text-bozok-muted">{tournament.gameSnapshot.name}</p>
-              <div className="mt-5 flex justify-between border-t border-bozok-border pt-4 text-xs text-bozok-muted">
-                <span>{formatDisplayDate(tournament.date)}</span>
-                <span>{tournament.teams.length} takım</span>
-              </div>
+              <p className="mt-1 text-sm text-bozok-muted">{tournament.game_name}{tournament.university_name ? ` · ${tournament.university_name}` : ''}</p>
+              <div className="mt-5 flex justify-between border-t border-bozok-border pt-4 text-xs text-bozok-muted"><span>{tournament.starts_at ? new Date(tournament.starts_at).toLocaleString('tr-TR') : 'Tarih açıklanmadı'}</span><span>{tournament.approved_entry_count}{tournament.max_entries ? ` / ${tournament.max_entries}` : ''} katılımcı</span></div>
+            </Link>
+          )) : legacyTournaments.map((tournament) => (
+            <Link key={tournament.id} to={`/tournaments/${tournament.id}`} className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50">
+              <div className="flex items-start justify-between gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Trophy className="h-5 w-5" /></span><TournamentStatusBadge status={tournament.status} /></div>
+              <h2 className="mt-5 text-lg font-bold text-bozok-text">{tournament.name}</h2><p className="mt-1 text-sm text-bozok-muted">{tournament.gameSnapshot.name}</p>
+              <div className="mt-5 flex justify-between border-t border-bozok-border pt-4 text-xs text-bozok-muted"><span>{formatDisplayDate(tournament.date)}</span><span>{tournament.teams.length} takım</span></div>
             </Link>
           ))}
         </div>
-      ) : (
-        <NoPublicData title="Yayınlanmış turnuva bulunmuyor" description="Turnuva duyuruları yayımlandığında tarih, oyun ve katılım bilgileri burada görünecek." />
-      )}
+      ) : <NoPublicData title="Yayınlanmış turnuva bulunmuyor" description="Turnuvalar, herkese açık olarak yayımlandığında burada görünür." />}
     </div>
   );
 };
@@ -359,143 +409,53 @@ export const PublicTournamentsPage: React.FC = () => {
 export const PublicTournamentDetailPage: React.FC = () => {
   const { id = '' } = useParams();
   const { db } = useEsports();
-  const tournament = db.tournaments.find((item) => item.id === id);
-  if (!tournament || !isPublicTournamentDetail(tournament)) {
+  const [tournament, setTournament] = useState<PublicTournamentDetail | null>(null);
+  const [loading, setLoading] = useState(isSupabaseConfigured);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let active = true;
+    void getPublicTournament(id)
+      .then((item) => { if (active) setTournament(item); })
+      .catch((cause: unknown) => { if (active) setError(cause instanceof Error ? cause.message : 'Turnuva yüklenemedi.'); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [id]);
+
+  if (loading) return <div className="mx-auto max-w-4xl px-4 py-16"><LoadingState label="Turnuva yükleniyor..." /></div>;
+  if (isSupabaseConfigured && error) return <div className="mx-auto max-w-4xl px-4 py-16"><NoPublicData title="Turnuva yüklenemedi" description={error} /></div>;
+
+  if (isSupabaseConfigured) {
+    if (!tournament) return <div className="mx-auto max-w-4xl px-4 py-16"><NoPublicData title="Turnuva bulunamadı" description="Bu turnuva mevcut değil veya herkese açık olarak yayımlanmamış." /><Link to="/tournaments" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text"><ArrowLeft className="h-4 w-4" /> Turnuvalara dön</Link></div>;
     return (
-      <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-        <NoPublicData title="Turnuva bulunamadı" description="Bu turnuva mevcut değil veya herkese açık olarak yayımlanmamış." />
-        <Link to="/tournaments" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text">
-          <ArrowLeft className="h-4 w-4" /> Turnuvalara dön
-        </Link>
+      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <Link to="/tournaments" className="inline-flex items-center gap-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text"><ArrowLeft className="h-4 w-4" /> Turnuvalar</Link>
+        <Card className="mt-6 p-6 sm:p-9">
+          <div className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-sm font-bold text-bozok-primary">{tournament.game_name}</p><h1 className="mt-2 text-3xl font-black text-bozok-text">{tournament.name}</h1><p className="mt-2 text-sm text-bozok-muted">{tournament.starts_at ? new Date(tournament.starts_at).toLocaleString('tr-TR') : 'Tarih henüz açıklanmadı'}</p>{tournament.university_name && <p className="mt-1 text-sm text-bozok-muted">{tournament.university_name}</p>}</div><Badge>{tournament.status}</Badge></div>
+          {tournament.description && <p className="mt-6 max-w-3xl text-sm leading-6 text-bozok-muted">{tournament.description}</p>}
+          <div className="mt-7 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-xl border border-bozok-border bg-bozok-secondary p-4"><div className="text-xs text-bozok-muted">Onaylı katılımcı</div><div className="mt-1 text-2xl font-black text-bozok-text">{tournament.approved_entry_count}</div></div>
+            <div className="rounded-xl border border-bozok-border bg-bozok-secondary p-4"><div className="text-xs text-bozok-muted">Katılım türü</div><div className="mt-1 text-lg font-bold text-bozok-text">{tournament.participation_mode === 'individual' ? 'Bireysel' : 'Takım'}</div></div>
+            <div className="rounded-xl border border-bozok-border bg-bozok-secondary p-4"><div className="text-xs text-bozok-muted">Son başvuru</div><div className="mt-1 text-sm font-bold text-bozok-text">{tournament.registration_deadline ? new Date(tournament.registration_deadline).toLocaleString('tr-TR') : 'Açıklanmadı'}</div></div>
+          </div>
+          {tournament.max_entries && <p className="mt-4 text-sm text-bozok-muted">Katılımcı sınırı: {tournament.max_entries}</p>}
+        </Card>
       </div>
     );
   }
+
+  const legacyTournament = db.tournaments.find((item) => item.id === id);
+  if (!legacyTournament || !isPublicTournamentDetail(legacyTournament)) return <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6"><NoPublicData title="Turnuva bulunamadı" description="Bu turnuva mevcut değil veya herkese açık olarak yayımlanmamış." /><Link to="/tournaments" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text"><ArrowLeft className="h-4 w-4" /> Turnuvalara dön</Link></div>;
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-      <Link to="/tournaments" className="inline-flex items-center gap-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text">
-        <ArrowLeft className="h-4 w-4" /> Turnuvalar
-      </Link>
+      <Link to="/tournaments" className="inline-flex items-center gap-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text"><ArrowLeft className="h-4 w-4" /> Turnuvalar</Link>
       <Card className="mt-6 p-6 sm:p-9">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <p className="text-sm font-bold text-bozok-primary">{tournament.gameSnapshot.name}</p>
-            <h1 className="mt-2 text-3xl font-black text-bozok-text">{tournament.name}</h1>
-            <p className="mt-2 text-sm text-bozok-muted">{formatDisplayDate(tournament.date)}{tournament.startTime ? ` · ${tournament.startTime}` : ''}</p>
-          </div>
-          <TournamentStatusBadge status={tournament.status} />
-        </div>
-        {tournament.description && <p className="mt-6 max-w-3xl text-sm leading-6 text-bozok-muted">{tournament.description}</p>}
-        <div className="mt-7 grid gap-3 sm:grid-cols-3">
-          {[
-            ['Katılımcı', tournament.participants.length],
-            ['Takım', tournament.teams.length],
-            ['Maç', tournament.matches.length],
-          ].map(([label, count]) => (
-            <div key={label} className="rounded-xl border border-bozok-border bg-bozok-secondary p-4">
-              <div className="text-xs text-bozok-muted">{label}</div>
-              <div className="mt-1 text-2xl font-black text-bozok-text">{count}</div>
-            </div>
-          ))}
-        </div>
-        {tournament.matches.length > 0 && (
-          <div className="mt-8">
-            <h2 className="mb-3 text-lg font-bold text-bozok-text">Fikstür ve sonuçlar</h2>
-            <div className="space-y-2">
-              {tournament.matches.map((match) => (
-                <div key={match.id} className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-lg border border-bozok-border bg-bozok-secondary p-3 text-sm">
-                  <span className="truncate text-right font-semibold text-bozok-text">{match.teamASnapshotName}</span>
-                  <Badge>{match.scoreA ?? '—'} : {match.scoreB ?? '—'}</Badge>
-                  <span className="truncate font-semibold text-bozok-text">{match.teamBSnapshotName}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        <div className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-sm font-bold text-bozok-primary">{legacyTournament.gameSnapshot.name}</p><h1 className="mt-2 text-3xl font-black text-bozok-text">{legacyTournament.name}</h1><p className="mt-2 text-sm text-bozok-muted">{formatDisplayDate(legacyTournament.date)}{legacyTournament.startTime ? ` · ${legacyTournament.startTime}` : ''}</p></div><TournamentStatusBadge status={legacyTournament.status} /></div>
+        {legacyTournament.description && <p className="mt-6 max-w-3xl text-sm leading-6 text-bozok-muted">{legacyTournament.description}</p>}
+        <div className="mt-7 grid gap-3 sm:grid-cols-3">{[['Katılımcı', legacyTournament.participants.length], ['Takım', legacyTournament.teams.length], ['Maç', legacyTournament.matches.length]].map(([label, count]) => <div key={label} className="rounded-xl border border-bozok-border bg-bozok-secondary p-4"><div className="text-xs text-bozok-muted">{label}</div><div className="mt-1 text-2xl font-black text-bozok-text">{count}</div></div>)}</div>
+        {legacyTournament.matches.length > 0 && <div className="mt-8"><h2 className="mb-3 text-lg font-bold text-bozok-text">Fikstür ve sonuçlar</h2><div className="space-y-2">{legacyTournament.matches.map((match) => <div key={match.id} className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-lg border border-bozok-border bg-bozok-secondary p-3 text-sm"><span className="truncate text-right font-semibold text-bozok-text">{match.teamASnapshotName}</span><Badge>{match.scoreA ?? '—'} : {match.scoreB ?? '—'}</Badge><span className="truncate font-semibold text-bozok-text">{match.teamBSnapshotName}</span></div>)}</div></div>}
       </Card>
     </div>
   );
 };
-
-export const PublicLeaderboardPage: React.FC = () => {
-  const { db } = useEsports();
-  const standings = db.tournaments
-    .filter(
-      (tournament) =>
-        tournament.category === 'internal' && isPublicTournamentListItem(tournament)
-    )
-    .map((tournament) => ({
-      tournament,
-      rows: calculateStandings(tournament, db.settings).filter((row) => row.played > 0),
-    }))
-    .filter((entry) => entry.rows.length > 0);
-
-  return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-      <PageHeading eyebrow="Rekabet tablosu" title="Sıralamalar" description="Tamamlanan turnuva maçlarına göre hesaplanan takım puan tabloları." />
-      {standings.length ? (
-        <div className="space-y-8">
-          {standings.map(({ tournament, rows }) => (
-            <Card key={tournament.id} className="overflow-hidden">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-bozok-border p-5">
-                <div>
-                  <h2 className="font-bold text-bozok-text">{tournament.name}</h2>
-                  <p className="mt-1 text-xs text-bozok-muted">{tournament.gameSnapshot.name} · {formatDisplayDate(tournament.date)}</p>
-                </div>
-                <Link to={`/tournaments/${tournament.id}`} className="inline-flex items-center gap-1 text-sm font-semibold text-bozok-muted hover:text-bozok-text">
-                  Turnuva <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-              <DataTable
-                caption={`${tournament.name} takım sıralaması`}
-                rows={rows}
-                rowKey={(row) => row.teamId}
-                columns={[
-                  { id: 'rank', header: '#', render: (row) => <span className="font-mono text-bozok-muted">{rows.indexOf(row) + 1}</span> },
-                  { id: 'team', header: 'Takım', render: (row) => <span className="font-bold">{row.teamName}</span> },
-                  { id: 'played', header: 'O', render: (row) => row.played },
-                  { id: 'record', header: 'G / B / M', render: (row) => `${row.wins} / ${row.draws} / ${row.losses}` },
-                  { id: 'difference', header: 'Av', render: (row) => row.scoreDiff },
-                  { id: 'points', header: 'Puan', render: (row) => <Badge tone="red">{row.points}</Badge> },
-                ]}
-              />
-            </Card>
-          ))}
-        </div>
-      ) : (
-        <NoPublicData title="Henüz sıralama oluşturulmadı" description="Tamamlanmış maç sonuçları girildiğinde gerçek turnuva puan tabloları burada gösterilecek." />
-      )}
-    </div>
-  );
-};
-
-export const PublicEventsPage: React.FC = () => (
-  <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-    <PageHeading eyebrow="Topluluk takvimi" title="Etkinlikler" description="Katılımcı organizasyonların kampüs buluşmaları ve e-spor etkinlikleri." />
-    <NoPublicData title="Henüz etkinlik duyurusu yok" description="Etkinlik sistemi henüz yayında değil. Yeni etkinlikler duyurulduğunda bu sayfada listelenecek." />
-  </div>
-);
-
-export const PublicNewsPage: React.FC = () => (
-  <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-    <PageHeading eyebrow="Topluluk haberleri" title="Haberler ve duyurular" description="Katılımcı topluluklardan güncel haberler." />
-    <NoPublicData title="Henüz haber yayınlanmadı" description="Haber ve duyuru yönetimi henüz mevcut değil. İçerikler yayımlanmaya başladığında burada görünecek." />
-  </div>
-);
-
-export const PublicAboutPage: React.FC = () => (
-  <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-    <PageHeading eyebrow="Hakkımızda" title={PLATFORM_BRAND.name} description={PLATFORM_BRAND.description} />
-    <Card className="max-w-3xl p-6 sm:p-9">
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Users className="h-6 w-6" /></div>
-      <h2 className="mt-5 text-xl font-black text-bozok-text">Birlikte oynuyor, birlikte gelişiyoruz.</h2>
-      <p className="mt-3 text-sm leading-7 text-bozok-muted">
-        {PLATFORM_BRAND.name}, üniversitelerin ve e-spor topluluklarının oyuncu
-        profillerini, takımlarını, turnuvalarını ve etkinliklerini bir araya
-        getirmeyi amaçlayan bağımsız bir platformdur.
-      </p>
-      <Link to="/tournaments" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-bozok-text hover:text-bozok-primary">
-        Turnuvaları keşfet <ArrowRight className="h-4 w-4" />
-      </Link>
-    </Card>
-  </div>
-);
