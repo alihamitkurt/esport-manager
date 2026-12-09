@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowDownRight, ArrowRight, CalendarDays, Gamepad2, Shield, Trophy, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useEsports } from '../context/EsportsContext';
@@ -8,6 +8,8 @@ import { BrandMark } from '../components/BozokBrand';
 import { Button, Card, EmptyState } from '../components/ui';
 import { PLATFORM_BRAND } from '../constants/brand';
 import { DEFAULT_SETTINGS } from '../services/storage';
+import { isSupabaseConfigured } from '../lib/supabase';
+import { listPublicEvents, type PublicEvent } from '../repositories/publicEventRepository';
 import {
   isPublicTournamentInDiscovery,
   isPublicTournamentListItem,
@@ -15,6 +17,27 @@ import {
 
 export const PublicHomePage: React.FC = () => {
   const { db, databaseReady } = useEsports();
+  const [upcomingEvents, setUpcomingEvents] = useState<PublicEvent[]>([]);
+  const [eventsLoading, setEventsLoading] = useState(isSupabaseConfigured);
+  const [eventsError, setEventsError] = useState('');
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let active = true;
+    void listPublicEvents()
+      .then((items) => {
+        if (active) {
+          const now = Date.now();
+          setUpcomingEvents(items.filter((event) => new Date(event.starts_at).getTime() >= now).slice(0, 2));
+        }
+      })
+      .catch((error: unknown) => {
+        if (active) setEventsError(error instanceof Error ? error.message : 'Etkinlikler yüklenemedi.');
+      })
+      .finally(() => { if (active) setEventsLoading(false); });
+    return () => { active = false; };
+  }, []);
+
   const publicTournamentCount = db.tournaments.filter(isPublicTournamentListItem).length;
   const tournaments = [...db.tournaments]
     .filter(isPublicTournamentInDiscovery)
@@ -248,7 +271,27 @@ export const PublicHomePage: React.FC = () => {
               </div>
             </div>
             <div className="mt-5">
-              <EmptyState title="Henüz etkinlik duyurusu yok" description="Topluluk etkinlikleri takvime eklendiğinde burada listelenecek." />
+              {eventsLoading ? (
+                <p className="text-sm text-bozok-muted">Yaklaşan etkinlikler yükleniyor...</p>
+              ) : eventsError ? (
+                <EmptyState title="Etkinlikler şu anda yüklenemedi" description="Etkinlik takvimini daha sonra yeniden deneyebilirsin." />
+              ) : upcomingEvents.length ? (
+                <div className="space-y-3">
+                  {upcomingEvents.map((event) => (
+                    <article key={event.event_id} className="rounded-xl border border-bozok-border bg-bozok-secondary p-4">
+                      <p className="text-xs font-semibold text-bozok-primary">
+                        {new Date(event.starts_at).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' })}
+                      </p>
+                      <h3 className="mt-2 font-bold text-bozok-text">{event.title}</h3>
+                      <p className="mt-1 text-xs text-bozok-muted">
+                        {[event.location, event.university_name].filter(Boolean).join(' · ') || 'Konum açıklanmadı'}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <EmptyState title="Henüz etkinlik duyurusu yok" description="Topluluk etkinlikleri yayımlandığında burada listelenecek." />
+              )}
             </div>
             <Link to="/events" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-bozok-muted hover:text-bozok-text">
               Etkinlik sayfası <ArrowRight className="h-4 w-4" />
