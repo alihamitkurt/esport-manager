@@ -423,3 +423,15 @@ The existing admin tournament workspace remains the authoritative editor for its
 - The RPC requires an authenticated `admin` or `super_admin` platform role and is executable only by `authenticated`.
 
 Migrations `0029` and `0030` add the projection columns and the guarded synchronization RPC.
+
+## Normalized legacy tournament child records
+
+Migration `0031` onward expands the legacy tournament bridge into relational child records. On every admin workspace save, `sync_my_legacy_tournaments(jsonb)` now synchronizes:
+
+- Individual participant snapshots into `tournament_participants`.
+- Tournament-specific team snapshots into `tournament_teams`, with roster members and captain flags in `tournament_team_members`. These snapshots do not overwrite global club teams.
+- Fixtures into `matches` and scores into `match_results`.
+- Elimination bracket rounds into `tournament_bracket_matches`, with their match and result records.
+- External event placements into `external_tournament_results`.
+
+Bridge-owned child records carry a legacy owner marker and are soft-archived when removed from the saved workspace or when their parent tournament is archived. Native normalized records are not overwritten. Snapshot-only legacy entries are explicitly distinguished by `legacy_managed`; public clients cannot directly read these private tables or the legacy payload. The synchronization RPC remains restricted to authenticated platform administrators.
