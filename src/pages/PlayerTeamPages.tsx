@@ -68,8 +68,8 @@ function TeamStatusBadge({ status }: { status: PlayerTeamMembershipRow['membersh
 
 function ErrorPanel({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
-    <Card className="mt-6 border-red-900/70 p-5" role="alert">
-      <p className="text-sm leading-6 text-red-200">{message}</p>
+    <Card className="mt-6 border-bozok-primary/35 p-5" role="alert">
+      <p className="text-sm leading-6 text-bozok-primary">{message}</p>
       <Button className="mt-4" onClick={onRetry}>Tekrar dene</Button>
     </Card>
   );
@@ -258,7 +258,7 @@ function PlayerTeamCreateForm({
             placeholder="Takım hakkında kısa bilgi"
           />
         </label>
-        {error && <p role="alert" className="text-sm text-red-300 md:col-span-2">{error}</p>}
+        {error && <p role="alert" className="text-sm text-bozok-primary md:col-span-2">{error}</p>}
         <div className="flex flex-wrap justify-end gap-3 md:col-span-2">
           <Button type="button" onClick={onClose} disabled={saving}>İptal</Button>
           <Button type="submit" variant="primary" disabled={saving || games.length === 0}>
@@ -607,7 +607,7 @@ export const MyTeamDetailPage: React.FC = () => {
       </header>
 
       {notice && <p role="status" className="mb-4 rounded-xl border border-emerald-800/70 bg-emerald-950/30 p-4 text-sm text-emerald-200">{notice}</p>}
-      {actionError && <p role="alert" className="mb-4 rounded-xl border border-red-900/70 bg-red-950/30 p-4 text-sm text-red-200">{actionError}</p>}
+      {actionError && <p role="alert" className="mb-4 rounded-xl border border-bozok-primary/35 bg-bozok-primary/10 p-4 text-sm text-bozok-primary">{actionError}</p>}
 
       <Card className="p-5 sm:p-7">
         <div className="flex flex-col gap-5 sm:flex-row">
@@ -761,7 +761,7 @@ export const MyTeamDetailPage: React.FC = () => {
                     <Search className="h-4 w-4" /> {searching ? 'Aranıyor...' : 'Oyuncu ara'}
                   </Button>
                 </form>
-                {searchError && <p role="alert" className="mt-3 text-sm text-red-300">{searchError}</p>}
+                {searchError && <p role="alert" className="mt-3 text-sm text-bozok-primary">{searchError}</p>}
                 {teamFriends.length > 0 && (
                   <div className="mt-6 border-t border-bozok-border pt-5">
                     <div className="mb-3 flex items-center justify-between gap-3">
