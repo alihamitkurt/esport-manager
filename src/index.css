@@ -1513,3 +1513,57 @@ body { background: #0b0c0e; color: #e8e8e6; }
 @media(prefers-reduced-motion:reduce) {
   .arena-cta-primary,.arena-cta-secondary,.arena-mini-tile,.arena-tournament-card { transition:none; }
 }
+
+
+/* Final visual consistency pass: one champagne-gold accent, charcoal surfaces. */
+:root {
+  --bozok-primary: #d9bd70;
+  --bozok-primary-hover: #ead49a;
+  --theme-accent-500: #d9bd70;
+  --theme-primary: #a9893d;
+  --theme-hover: #c4a454;
+  --theme-rgb: 217 189 112;
+  --arena-gold: #d9bd70;
+  --arena-cyan: #d9bd70;
+  --arena-violet: #d9bd70;
+  --accent-tint-15: rgb(217 189 112 / 15%);
+  --accent-tint-20: rgb(217 189 112 / 20%);
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% -20%, rgb(217 189 112 / 5%), transparent 42rem),
+    #0b0c0f;
+}
+.arena-hero {
+  background:
+    radial-gradient(ellipse at 78% 48%, rgb(217 189 112 / 9%), transparent 34%),
+    radial-gradient(ellipse at 12% 0%, rgb(255 255 255 / 4%), transparent 38%),
+    linear-gradient(115deg, #08090b 0%, #101115 52%, #090a0c 100%);
+}
+.arena-hero-glow { border-color: rgb(217 189 112 / 20%); box-shadow: 0 0 0 54px rgb(217 189 112 / 2%), 0 0 0 108px rgb(217 189 112 / 1%); }
+.arena-kicker,.arena-dashboard-eyebrow,.arena-dashboard-section-kicker,.arena-admin-eyebrow { color: #d9bd70; }
+.arena-kicker-dot,.arena-live-dot,.arena-dashboard-eyebrow > span:first-child { background: #d9bd70; box-shadow: 0 0 12px rgb(217 189 112 / 45%); }
+.arena-kicker-line,.arena-dashboard-eyebrow-line { background: rgb(217 189 112 / 40%); }
+.arena-display-accent { color: #d9bd70; text-shadow: 0 0 36px rgb(217 189 112 / 12%); }
+.arena-dashboard-hero {
+  border-color: rgb(217 189 112 / 18%);
+  background: radial-gradient(ellipse at 82% 8%, rgb(217 189 112 / 9%), transparent 35%), linear-gradient(120deg, #1a1b20 0%, #111318 58%, #171610 100%);
+}
+.arena-dashboard-hero:after { border-color: rgb(217 189 112 / 10%); box-shadow: 0 0 0 35px rgb(217 189 112 / 2%), 0 0 0 70px rgb(217 189 112 / 1%); }
+.arena-dashboard-primary { background: linear-gradient(115deg,#e8d28a,#a9893d); color: #11100b; box-shadow: 0 8px 24px rgb(217 189 112 / 12%); }
+.arena-dashboard-primary:hover { background: linear-gradient(115deg,#f1dfaa,#c4a454); }
+.arena-dashboard-stat-icon,.arena-dashboard-tournament-index { color: #d9bd70; }
+.arena-admin-header { border-bottom-color: rgb(217 189 112 / 16%); }
+.arena-admin-brand-divider { background: linear-gradient(180deg,transparent,rgb(217 189 112 / 48%),transparent); }
+.arena-admin-eyebrow { color: #d9bd70; }
+.arena-admin-logout:hover,.arena-admin-mobile-toggle:hover { color: #ead49a; border-color: rgb(217 189 112 / 38%); background: rgb(217 189 112 / 7%); }
+.arena-admin-topnav.is-active { color: #f1dfaa; background: linear-gradient(180deg,rgb(217 189 112 / 13%),rgb(217 189 112 / 3%)); }
+.arena-admin-topnav.is-active:after { background: linear-gradient(90deg,#a9893d,#d9bd70,#ead49a); }
+.arena-admin-mobile-link.is-active { color: #f1dfaa; border-color: rgb(217 189 112 / 28%); background: rgb(217 189 112 / 8%); }
+.arena-admin-workspace main input:not([type="checkbox"]):not([type="radio"]):focus,
+.arena-admin-workspace main select:focus,.arena-admin-workspace main textarea:focus {
+  border-color: rgb(217 189 112 / 65%);
+  box-shadow: 0 0 0 3px rgb(217 189 112 / 10%);
+}
+.arena-admin-main table tbody tr:hover,.arena-public-main table tbody tr:hover { background-color: rgb(217 189 112 / 4%); }
+.arena-dashboard-view-all,.arena-dashboard-section-kicker svg { color: #d9bd70; }
