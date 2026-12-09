@@ -1547,3 +1547,21 @@ body {
   background-color: var(--bozok-primary-hover);
   color: #11100b;
 }
+
+/* Admin sidebar: keep its own scroll container independent from the sticky header. */
+.arena-admin-header {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.arena-admin-nav-wrap {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #5a4a25 #111318;
+  touch-action: pan-y;
+}
+.arena-admin-nav-inner {
+  min-height: min-content;
+}
