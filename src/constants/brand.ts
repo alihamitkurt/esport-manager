@@ -15,7 +15,9 @@ export const PLATFORM_BRAND = {
   description:
     import.meta.env.VITE_PLATFORM_DESCRIPTION?.trim() ||
     'E-spor topluluklarını, oyuncuları ve rekabeti bir araya getiren platform.',
-  logoUrl: isSafeLogoUrl(configuredPlatformLogo) ? configuredPlatformLogo : '',
+  logoUrl: isSafeLogoUrl(configuredPlatformLogo)
+    ? configuredPlatformLogo
+    : '/logo/android-chrome-512x512.png',
 } as const;
 
 export const APPLICATION_NAME = PLATFORM_BRAND.name;
