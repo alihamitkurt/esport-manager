@@ -57,7 +57,6 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
     let active = true;
     let stop: (() => void) | undefined;
     void subscribeToMyNotifications(() => {
-      void refreshUnreadCount();
       window.dispatchEvent(new Event(NOTIFICATIONS_CHANGED_EVENT));
     })
       .then((cleanup) => {
