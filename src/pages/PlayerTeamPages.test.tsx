@@ -19,6 +19,8 @@ const { repositoryMock } = vi.hoisted(() => ({
     listPendingTeamInvitations: vi.fn(),
     listPlayerTeamMembers: vi.fn(),
     markNotificationRead: vi.fn(),
+    markAllNotificationsRead: vi.fn(),
+    subscribeToMyNotifications: vi.fn(),
     removePlayerFromTeam: vi.fn(),
     respondToTeamInvitation: vi.fn(),
     searchPlayerByCode: vi.fn(),
@@ -58,6 +60,7 @@ describe('MyTeamsPage', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    repositoryMock.subscribeToMyNotifications.mockResolvedValue(() => {});
     repositoryMock.ensureMyPlayerIdentity.mockResolvedValue({
       profile_id: 'player_1',
       player_code: 'CA-A1B2C3',
