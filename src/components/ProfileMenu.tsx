@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { PlayerAccountProfile } from '../types/accountProfile';
-import { countUnreadNotifications, NOTIFICATIONS_CHANGED_EVENT, subscribeToMyNotifications } from '../repositories/playerTeamRepository';
+import { countUnreadNotifications, NOTIFICATIONS_CHANGED_EVENT } from '../repositories/playerTeamRepository';
 import { Avatar } from './ui';
 
 interface ProfileMenuProps {
@@ -52,26 +52,6 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
     window.addEventListener(NOTIFICATIONS_CHANGED_EVENT, refreshUnreadCount);
     return () => window.removeEventListener(NOTIFICATIONS_CHANGED_EVENT, refreshUnreadCount);
   }, [location.key, open, refreshUnreadCount]);
-
-  useEffect(() => {
-    let active = true;
-    let stop: (() => void) | undefined;
-    const subscription = subscribeToMyNotifications(() => { void refreshUnreadCount(); });
-    if (subscription && typeof subscription.then === 'function') {
-      void subscription
-        .then((cleanup) => {
-          if (active) stop = cleanup;
-          else cleanup();
-        })
-        .catch(() => {
-          // The unread count still refreshes on navigation when Realtime is unavailable.
-        });
-    }
-    return () => {
-      active = false;
-      stop?.();
-    };
-  }, [refreshUnreadCount]);
 
   useEffect(() => {
     if (!open) return;
