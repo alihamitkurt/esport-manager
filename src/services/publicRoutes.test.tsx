@@ -39,6 +39,8 @@ describe('public platform routes', () => {
   it('renders the platform home and links to a real public route', async () => {
     const app = await renderAt('/');
     expect(app.textContent).toContain('OYUNCU OL.');
+    expect(app.textContent).toContain('eSport Manager');
+    expect(app.textContent).not.toContain('esport-manager');
     expect(app.textContent).toContain('Hemen katıl');
     expect(app.textContent).toContain('Yaklaşan turnuvalar');
     expect(app.textContent).not.toContain('Duyurular');
