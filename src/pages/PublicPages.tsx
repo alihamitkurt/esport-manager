@@ -130,7 +130,7 @@ export const PublicPlayersPage: React.FC = () => {
       <PageHeading
         eyebrow="Oyuncu kadrosu"
         title="Oyuncular"
-        description="Topluluklarda yer alan oyuncuların oyun profilleri ve rekabet bilgileri. Topluluğa katılan oyuncuları keşfet, oyun profillerini incele ve rekabet edeceğin kişileri bul."
+        description="Platformdaki oyuncuların oyun profillerini ve rekabet bilgilerini keşfet. Oyuncuları bul, oyun profillerini incele ve rekabet edeceğin kişileri tanı."
       />
       {(profiles.length > 0 || players.length > 0) && (
         <PublicSearchInput value={search} onChange={setSearch} placeholder="Oyuncu, kullanıcı adı veya oyun ara..." />
