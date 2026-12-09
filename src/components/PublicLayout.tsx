@@ -142,15 +142,12 @@ export const PublicLayout: React.FC = () => {
             <p className="mt-4 max-w-md text-sm leading-6 text-bozok-muted">
               {PLATFORM_BRAND.description}
             </p>
-            <p className="mt-2 text-xs text-bozok-muted">
-              Üniversite ve e-spor toplulukları için ortak rekabet alanı.
-            </p>
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm text-bozok-muted">
             <Link to="/about" className="hover:text-bozok-text">Hakkımızda</Link>
             {discordInviteUrl && (
               <a href={discordInviteUrl} target="_blank" rel="noreferrer" className="hover:text-bozok-text">
-                Discord topluluğu
+                Discord sunucusu
               </a>
             )}
           </div>
