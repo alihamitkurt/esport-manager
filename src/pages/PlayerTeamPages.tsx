@@ -38,6 +38,7 @@ import {
   listPlayerTeamMembers,
   markNotificationRead,
   markAllNotificationsRead,
+  NOTIFICATIONS_CHANGED_EVENT,
   subscribeToMyNotifications,
   removePlayerFromTeam,
   respondToTeamInvitation,
