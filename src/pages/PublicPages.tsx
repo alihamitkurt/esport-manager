@@ -470,12 +470,16 @@ export const PublicTournamentsPage: React.FC = () => {
     let active = true;
     void listPublicTournaments()
       .then((items) => { if (active) setRemoteTournaments(items || []); })
-      .catch((cause: unknown) => { if (active) setError(cause instanceof Error ? cause.message : 'Turnuvalar yüklenemedi.'); })
+      .catch((cause: unknown) => {
+        if (active) setError(cause instanceof Error ? cause.message : 'Turnuvalar yüklenemedi.');
+      })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
 
-  const legacyTournaments = isSupabaseConfigured ? [] : db.tournaments.filter(isPublicTournamentListItem).sort((a, b) => b.date.localeCompare(a.date));
+  const legacyTournaments = isSupabaseConfigured
+    ? []
+    : db.tournaments.filter(isPublicTournamentListItem).sort((a, b) => b.date.localeCompare(a.date));
   const normalizedSearch = search.trim().toLocaleLowerCase('tr-TR');
   const filteredRemoteTournaments = remoteTournaments.filter((tournament) =>
     [tournament.name, tournament.game_name, tournament.university_name || '', tournament.description]
@@ -485,31 +489,91 @@ export const PublicTournamentsPage: React.FC = () => {
     [tournament.name, tournament.gameSnapshot.name, tournament.description || '']
       .some((value) => value.toLocaleLowerCase('tr-TR').includes(normalizedSearch))
   );
-  const hasTournaments = isSupabaseConfigured ? remoteTournaments.length > 0 : legacyTournaments.length > 0;
+  const hasTournaments = isSupabaseConfigured
+    ? remoteTournaments.length > 0
+    : legacyTournaments.length > 0;
+  const hasFilteredTournaments = isSupabaseConfigured
+    ? filteredRemoteTournaments.length > 0
+    : filteredLegacyTournaments.length > 0;
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-      <PageHeading eyebrow="Rekabet takvimi" title="Turnuvalar" description="Kampüs içi turnuvaları, katılım durumlarını ve yaklaşan rekabet takvimini keşfet." />
-      {loading ? <LoadingState label="Turnuvalar yükleniyor..." /> : error ? <Card className="p-5"><p role="alert" className="text-sm text-red-300">{error}</p></Card> : hasTournaments ? (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {isSupabaseConfigured ? remoteTournaments.map((tournament) => (
-            <Link key={tournament.tournament_id} to={`/tournaments/${encodeURIComponent(tournament.tournament_id)}`} className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50">
-              <div className="flex items-start justify-between gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Trophy className="h-5 w-5" /></span><Badge>{publicTournamentStatusLabels[tournament.status] || 'Durum bilgisi'}</Badge></div>
-              <h2 className="mt-5 text-lg font-bold text-bozok-text">{tournament.name}</h2>
-              <p className="mt-1 text-sm text-bozok-muted">{tournament.game_name}{tournament.university_name ? ` · ${tournament.university_name}` : ''}</p>
-              <p className="mt-2 line-clamp-2 text-sm text-bozok-muted">{tournament.description || 'Turnuva açıklaması henüz eklenmedi.'}</p>
-              <div className="mt-5 flex justify-between border-t border-bozok-border pt-4 text-xs text-bozok-muted"><span>{formatPublicDate(tournament.starts_at)}</span><span>{tournament.approved_entry_count}{tournament.max_entries ? ` / ${tournament.max_entries}` : ''} katılımcı</span></div>
-            </Link>
-          )) : filteredLegacyTournaments.map((tournament) => (
-            <Link key={tournament.id} to={`/tournaments/${tournament.id}`} className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50">
-              <div className="flex items-start justify-between gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Trophy className="h-5 w-5" /></span><TournamentStatusBadge status={tournament.status} /></div>
-              <h2 className="mt-5 text-lg font-bold text-bozok-text">{tournament.name}</h2><p className="mt-1 text-sm text-bozok-muted">{tournament.gameSnapshot.name}</p>
-              <div className="mt-5 flex justify-between border-t border-bozok-border pt-4 text-xs text-bozok-muted"><span>{formatDisplayDate(tournament.date)}</span><span>{tournament.teams.length} takım</span></div>
-            </Link>
-          ))}
-        </div>
-        )}
+      <PageHeading
+        eyebrow="Rekabet takvimi"
+        title="Turnuvalar"
+        description="Kampüs içi turnuvaları, katılım durumlarını ve yaklaşan rekabet takvimini keşfet."
+      />
+      {loading ? (
+        <LoadingState label="Turnuvalar yükleniyor..." />
+      ) : error ? (
+        <Card className="p-5"><p role="alert" className="text-sm text-red-300">{error}</p></Card>
+      ) : hasTournaments ? (
+        <>
+          <PublicSearchInput
+            value={search}
+            onChange={setSearch}
+            placeholder="Turnuva, oyun veya üniversite ara..."
+          />
+          {!hasFilteredTournaments ? (
+            <NoPublicData
+              title="Aramana uygun turnuva bulunamadı"
+              description="Turnuva adını, oyun adını veya üniversite bilgisini değiştirerek tekrar dene."
+            />
+          ) : (
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {isSupabaseConfigured ? filteredRemoteTournaments.map((tournament) => (
+                <Link
+                  key={tournament.tournament_id}
+                  to={`/tournaments/${encodeURIComponent(tournament.tournament_id)}`}
+                  className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary">
+                      <Trophy className="h-5 w-5" />
+                    </span>
+                    <Badge>{publicTournamentStatusLabels[tournament.status] || 'Durum bilgisi'}</Badge>
+                  </div>
+                  <h2 className="mt-5 text-lg font-bold text-bozok-text">{tournament.name}</h2>
+                  <p className="mt-1 text-sm text-bozok-muted">
+                    {tournament.game_name}{tournament.university_name ? ` · ${tournament.university_name}` : ''}
+                  </p>
+                  <p className="mt-2 line-clamp-2 text-sm text-bozok-muted">
+                    {tournament.description || 'Turnuva açıklaması henüz eklenmedi.'}
+                  </p>
+                  <div className="mt-5 flex justify-between border-t border-bozok-border pt-4 text-xs text-bozok-muted">
+                    <span>{formatPublicDate(tournament.starts_at)}</span>
+                    <span>{tournament.approved_entry_count}{tournament.max_entries ? ` / ${tournament.max_entries}` : ''} katılımcı</span>
+                  </div>
+                </Link>
+              )) : filteredLegacyTournaments.map((tournament) => (
+                <Link
+                  key={tournament.id}
+                  to={`/tournaments/${tournament.id}`}
+                  className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary">
+                      <Trophy className="h-5 w-5" />
+                    </span>
+                    <TournamentStatusBadge status={tournament.status} />
+                  </div>
+                  <h2 className="mt-5 text-lg font-bold text-bozok-text">{tournament.name}</h2>
+                  <p className="mt-1 text-sm text-bozok-muted">{tournament.gameSnapshot.name}</p>
+                  <div className="mt-5 flex justify-between border-t border-bozok-border pt-4 text-xs text-bozok-muted">
+                    <span>{formatDisplayDate(tournament.date)}</span>
+                    <span>{tournament.teams.length} takım</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
         </>
-      ) : <NoPublicData title="Yayınlanmış turnuva bulunmuyor" description="Turnuvalar, herkese açık olarak yayımlandığında burada görünür." />}
+      ) : (
+        <NoPublicData
+          title="Yayınlanmış turnuva bulunmuyor"
+          description="Turnuvalar, herkese açık olarak yayımlandığında burada görünür."
+        />
+      )}
     </div>
   );
 };
