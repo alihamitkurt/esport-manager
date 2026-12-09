@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import {
-  Gamepad2, Home, Building2, CalendarDays, Menu, Settings, Shield,
+  Gamepad2, Home, Building2, CalendarDays, Flag, Menu, Settings, Shield,
   Trophy, Users, UserCog, X, LogOut, ChevronRight,
 } from 'lucide-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
@@ -35,6 +35,7 @@ const navItems: Array<{ id: string; label: string; path: string; icon: React.Rea
   { id: 'teams', label: 'Takımlar', path: '/admin/teams', icon: <Shield className="h-4 w-4" /> },
   { id: 'tournaments', label: 'Turnuvalar', path: '/admin/tournaments', icon: <Trophy className="h-4 w-4" /> },
   { id: 'events', label: 'Etkinlikler', path: '/admin/events', icon: <CalendarDays className="h-4 w-4" /> },
+  { id: 'reports', label: 'Şikâyetler', path: '/admin/reports', icon: <Flag className="h-4 w-4" /> },
   { id: 'games', label: 'Oyunlar', path: '/admin/games', icon: <Gamepad2 className="h-4 w-4" /> },
   { id: 'organization', label: 'Organizasyon', path: '/admin/organization', icon: <Building2 className="h-4 w-4" /> },
   { id: 'settings', label: 'Sistem ayarları', path: '/admin/settings', icon: <Settings className="h-4 w-4" /> },
