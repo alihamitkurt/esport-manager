@@ -119,7 +119,7 @@ describe('legacyWorkspaceRepository normalized storage', () => {
     await expect(loadLegacyWorkspace('owner-1')).rejects.toBe(error);
   });
 
-  it('creates a workspace via the atomic normalized save RPC and reads it back', async () => {
+  it('creates a workspace and initializes its normalized tournament projection', async () => {
     const database = createEmptyDatabase();
     const workspace = { user_id: 'owner-2', club_name: 'Arena', data: database };
     supabaseMock.rpc
@@ -144,12 +144,31 @@ describe('legacyWorkspaceRepository normalized storage', () => {
     await expect(saveLegacyWorkspace('owner-3', createEmptyDatabase())).rejects.toBe(error);
   });
 
-  it('saves normalized records and the compatibility backup atomically through one RPC', async () => {
+  it('saves the legacy workspace and synchronizes its normalized tournament projection', async () => {
     const database = createEmptyDatabase();
     supabaseMock.rpc.mockResolvedValue({ data: null, error: null });
 
     await saveLegacyWorkspace('owner-4', database);
 
+    expect(supabaseMock.rpc).toHaveBeenNthCalledWith(1, 'save_my_club_workspace', {
+      p_club_name: database.settings.clubName,
+      p_data: database,
+    });
+    expect(supabaseMock.rpc).toHaveBeenNthCalledWith(2, 'sync_my_legacy_tournaments', {
+      p_tournaments: database.tournaments,
+    });
+  });
+
+
+  it('reports tournament projection failures without hiding the saved workspace state', async () => {
+    const database = createEmptyDatabase();
+    supabaseMock.rpc
+      .mockResolvedValueOnce({ data: null, error: null })
+      .mockResolvedValueOnce({ data: null, error: { message: 'permission denied' } });
+
+    await expect(saveLegacyWorkspace('owner-5', database)).rejects.toThrow(
+      'Çalışma alanı kaydedildi ancak herkese açık turnuva verileri eşitlenemedi: permission denied'
+    );
     expect(supabaseMock.rpc).toHaveBeenNthCalledWith(1, 'save_my_club_workspace', {
       p_club_name: database.settings.clubName,
       p_data: database,
