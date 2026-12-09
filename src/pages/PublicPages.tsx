@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Gamepad2, Shield, Trophy, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Gamepad2, Search, Shield, Trophy, Users } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { useEsports } from '../context/EsportsContext';
 import { isSupabaseConfigured } from '../lib/supabase';
@@ -30,6 +30,24 @@ const PageHeading: React.FC<{ eyebrow: string; title: string; description: strin
 
 const NoPublicData: React.FC<{ title: string; description: string }> = ({ title, description }) => (
   <EmptyState title={title} description={description} />
+);
+
+const PublicSearchInput: React.FC<{
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+}> = ({ value, onChange, placeholder }) => (
+  <label className="mb-5 flex min-h-11 max-w-xl items-center gap-3 rounded-xl border border-bozok-border bg-bozok-card px-4 text-bozok-muted focus-within:border-bozok-primary">
+    <Search className="h-4 w-4 shrink-0" />
+    <input
+      type="search"
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+      placeholder={placeholder}
+      aria-label={placeholder}
+      className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-bozok-text outline-none placeholder:text-bozok-muted"
+    />
+  </label>
 );
 
 const publicTournamentStatusLabels: Record<string, string> = {
@@ -82,6 +100,7 @@ export const PublicPlayersPage: React.FC = () => {
   const [profiles, setProfiles] = useState<PublicProfileListItem[]>([]);
   const [loadingProfiles, setLoadingProfiles] = useState(true);
   const [profileError, setProfileError] = useState('');
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -94,6 +113,17 @@ export const PublicPlayersPage: React.FC = () => {
     return () => { active = false; };
   }, []);
 
+  const normalizedSearch = search.trim().toLocaleLowerCase('tr-TR');
+  const filteredProfiles = profiles.filter((profile) =>
+    [profile.nickname, profile.username, profile.bio].some((value) =>
+      value.toLocaleLowerCase('tr-TR').includes(normalizedSearch)
+    )
+  );
+  const filteredPlayers = players.filter((player) =>
+    [player.nickname, ...player.gameProfiles.map((game) => game.gameNameSnapshot)]
+      .some((value) => value.toLocaleLowerCase('tr-TR').includes(normalizedSearch))
+  );
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <PageHeading
@@ -101,10 +131,13 @@ export const PublicPlayersPage: React.FC = () => {
         title="Oyuncular"
         description="Topluluklarda yer alan oyuncuların oyun profilleri ve rekabet bilgileri. Topluluğa katılan oyuncuları keşfet, oyun profillerini incele ve rekabet edeceğin kişileri bul."
       />
+      {(profiles.length > 0 || players.length > 0) && (
+        <PublicSearchInput value={search} onChange={setSearch} placeholder="Oyuncu, kullanıcı adı veya oyun ara..." />
+      )}
       <section aria-labelledby="community-player-profiles">
         <div className="mb-4 flex items-center justify-between gap-3">
           <h2 id="community-player-profiles" className="text-xl font-black text-bozok-text">Topluluk oyuncuları</h2>
-          <Badge>{profiles.length} profil</Badge>
+          <Badge>{filteredProfiles.length} / {profiles.length} profil</Badge>
         </div>
         {loadingProfiles ? (
           <LoadingState label="Oyuncu profilleri yükleniyor..." />
@@ -129,15 +162,15 @@ export const PublicPlayersPage: React.FC = () => {
             ))}
           </div>
         ) : (
-          <NoPublicData title="Henüz herkese açık oyuncu yok" description="Hesap ayarlarından profil görünürlüğünü açan oyuncular burada listelenir." />
+          <NoPublicData title={profiles.length ? 'Aramana uygun oyuncu bulunamadı' : 'Henüz herkese açık oyuncu yok'} description={profiles.length ? 'Farklı bir oyuncu adı veya kullanıcı adı deneyebilirsin.' : 'Hesap ayarlarından profil görünürlüğünü açan oyuncular burada listelenir.'} />
         )}
       </section>
 
       <section className="mt-12" aria-labelledby="organization-player-roster">
         <h2 id="organization-player-roster" className="mb-4 text-xl font-black text-bozok-text">Organizasyon kadrosu</h2>
-        {players.length ? (
+        {filteredPlayers.length ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {players.map((player) => (
+            {filteredPlayers.map((player) => (
               <Link key={player.id} to={`/players/${player.id}`} className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50">
                 <div className="flex items-center gap-4">
                   <Avatar name={player.nickname} />
@@ -157,7 +190,7 @@ export const PublicPlayersPage: React.FC = () => {
             ))}
           </div>
         ) : (
-          <NoPublicData title="Organizasyon oyuncusu bulunmuyor" description="Yönetim panelinden yayımlanan oyuncular burada listelenir." />
+          <NoPublicData title={players.length ? 'Aramana uygun organizasyon oyuncusu yok' : 'Organizasyon oyuncusu bulunmuyor'} description="Farklı bir isim veya oyun adı deneyebilirsin." />
         )}
       </section>
     </div>
@@ -290,6 +323,7 @@ export const PublicTeamsPage: React.FC = () => {
   const [remoteTeams, setRemoteTeams] = useState<PublicTeam[]>([]);
   const [loading, setLoading] = useState(isSupabaseConfigured);
   const [error, setError] = useState('');
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
@@ -304,6 +338,16 @@ export const PublicTeamsPage: React.FC = () => {
   }, []);
 
   const legacyTeams = isSupabaseConfigured ? [] : db.clubTeams;
+  const normalizedSearch = search.trim().toLocaleLowerCase('tr-TR');
+  const filteredRemoteTeams = remoteTeams.filter((team) =>
+    [team.name, team.tag || '', team.game_name, team.university_name || '', team.description]
+      .some((value) => value.toLocaleLowerCase('tr-TR').includes(normalizedSearch))
+  );
+  const filteredLegacyTeams = legacyTeams.filter((team) => {
+    const game = db.games.find((item) => item.id === team.gameId);
+    return [team.name, team.tag || '', game?.name || '']
+      .some((value) => value.toLocaleLowerCase('tr-TR').includes(normalizedSearch));
+  });
   const hasTeams = isSupabaseConfigured ? remoteTeams.length > 0 : legacyTeams.length > 0;
 
   return (
@@ -312,8 +356,13 @@ export const PublicTeamsPage: React.FC = () => {
       {loading ? <LoadingState label="Takımlar yükleniyor..." /> : error ? (
         <Card className="p-5"><p role="alert" className="text-sm text-red-300">{error}</p></Card>
       ) : hasTeams ? (
+        <>
+        <PublicSearchInput value={search} onChange={setSearch} placeholder="Takım, etiket, oyun veya üniversite ara..." />
+        {(isSupabaseConfigured ? filteredRemoteTeams.length : filteredLegacyTeams.length) === 0 ? (
+          <NoPublicData title="Aramana uygun takım bulunamadı" description="Takım adını, oyun adını veya üniversite bilgisini değiştirerek tekrar dene." />
+        ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {isSupabaseConfigured ? remoteTeams.map((team) => (
+          {isSupabaseConfigured ? filteredRemoteTeams.map((team) => (
             <Link key={team.team_id} to={`/teams/${encodeURIComponent(team.team_id)}`} className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50">
               <div className="flex items-start justify-between gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Shield className="h-5 w-5" /></span>
@@ -323,7 +372,7 @@ export const PublicTeamsPage: React.FC = () => {
               <p className="mt-1 text-sm text-bozok-muted">{team.game_name}{team.university_name ? ` · ${team.university_name}` : ''}</p>
               <p className="mt-4 line-clamp-2 text-sm text-bozok-muted">{team.description || 'Takım açıklaması eklenmedi.'}</p>
             </Link>
-          )) : legacyTeams.map((team) => {
+          )) : filteredLegacyTeams.map((team) => {
             const game = db.games.find((item) => item.id === team.gameId);
             return (
               <Link key={team.id} to={`/teams/${team.id}`} className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50">
@@ -340,6 +389,8 @@ export const PublicTeamsPage: React.FC = () => {
             );
           })}
         </div>
+        )}
+        </>
       ) : (
         <NoPublicData title="Yayınlanmış takım bulunmuyor" description="Takımlar, görünürlükleri herkese açık ve durumları yayımlanmış olduğunda burada listelenir." />
       )}
@@ -412,6 +463,7 @@ export const PublicTournamentsPage: React.FC = () => {
   const [remoteTournaments, setRemoteTournaments] = useState<PublicTournament[]>([]);
   const [loading, setLoading] = useState(isSupabaseConfigured);
   const [error, setError] = useState('');
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
@@ -424,6 +476,15 @@ export const PublicTournamentsPage: React.FC = () => {
   }, []);
 
   const legacyTournaments = isSupabaseConfigured ? [] : db.tournaments.filter(isPublicTournamentListItem).sort((a, b) => b.date.localeCompare(a.date));
+  const normalizedSearch = search.trim().toLocaleLowerCase('tr-TR');
+  const filteredRemoteTournaments = remoteTournaments.filter((tournament) =>
+    [tournament.name, tournament.game_name, tournament.university_name || '', tournament.description]
+      .some((value) => value.toLocaleLowerCase('tr-TR').includes(normalizedSearch))
+  );
+  const filteredLegacyTournaments = legacyTournaments.filter((tournament) =>
+    [tournament.name, tournament.gameSnapshot.name, tournament.description || '']
+      .some((value) => value.toLocaleLowerCase('tr-TR').includes(normalizedSearch))
+  );
   const hasTournaments = isSupabaseConfigured ? remoteTournaments.length > 0 : legacyTournaments.length > 0;
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
@@ -438,7 +499,7 @@ export const PublicTournamentsPage: React.FC = () => {
               <p className="mt-2 line-clamp-2 text-sm text-bozok-muted">{tournament.description || 'Turnuva açıklaması henüz eklenmedi.'}</p>
               <div className="mt-5 flex justify-between border-t border-bozok-border pt-4 text-xs text-bozok-muted"><span>{formatPublicDate(tournament.starts_at)}</span><span>{tournament.approved_entry_count}{tournament.max_entries ? ` / ${tournament.max_entries}` : ''} katılımcı</span></div>
             </Link>
-          )) : legacyTournaments.map((tournament) => (
+          )) : filteredLegacyTournaments.map((tournament) => (
             <Link key={tournament.id} to={`/tournaments/${tournament.id}`} className="rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:border-bozok-primary/50">
               <div className="flex items-start justify-between gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Trophy className="h-5 w-5" /></span><TournamentStatusBadge status={tournament.status} /></div>
               <h2 className="mt-5 text-lg font-bold text-bozok-text">{tournament.name}</h2><p className="mt-1 text-sm text-bozok-muted">{tournament.gameSnapshot.name}</p>
@@ -446,6 +507,8 @@ export const PublicTournamentsPage: React.FC = () => {
             </Link>
           ))}
         </div>
+        )}
+        </>
       ) : <NoPublicData title="Yayınlanmış turnuva bulunmuyor" description="Turnuvalar, herkese açık olarak yayımlandığında burada görünür." />}
     </div>
   );
