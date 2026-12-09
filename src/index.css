@@ -699,18 +699,6 @@ body {
   background: rgb(214 182 95 / 6%);
   transform: translateY(-2px);
 }
-.arena-section-updates > * {
-  border-radius: 22px !important;
-  border-color: rgb(255 255 255 / 8%) !important;
-  background:
-    radial-gradient(ellipse at 100% 0%, rgb(214 182 95 / 7%), transparent 45%),
-    linear-gradient(145deg, #191b20, #101115) !important;
-  padding: 30px !important;
-}
-.arena-section-updates article {
-  border-radius: 12px;
-  background: rgb(255 255 255 / 3%);
-}
 .arena-section-join {
   border-radius: 8px 28px 8px 28px !important;
   border-color: rgb(214 182 95 / 25%) !important;
@@ -722,7 +710,6 @@ body {
   .arena-section-stats,.arena-section-community { padding: 20px; }
   .arena-section-stats > div:last-child > * { border-left: 0 !important; border-top: 1px solid rgb(214 182 95 / 18%) !important; padding: 14px 4px !important; }
   .arena-section-stats > div:last-child > *:nth-child(-n+2) { border-top: 0 !important; }
-  .arena-section-updates > * { padding: 22px !important; }
 }
 
 
