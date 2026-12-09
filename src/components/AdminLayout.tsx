@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import {
   Gamepad2,
   Home,
@@ -8,6 +8,7 @@ import {
   Shield,
   Trophy,
   Users,
+  UserCog,
   X,
 } from 'lucide-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
@@ -15,6 +16,7 @@ import { AppSection, Tournament } from '../types/esports';
 import { useEsports } from '../context/EsportsContext';
 import { APPLICATION_NAME } from '../constants/brand';
 import { DEFAULT_SETTINGS } from '../services/storage';
+import { supabase } from '../lib/supabase';
 import { BrandLockup, BrandMark } from './BozokBrand';
 import { GameFormModal } from './GameFormModal';
 import { PlayerFormModal } from './PlayerFormModal';
@@ -35,7 +37,7 @@ export function useAdminActions(): AdminActions {
   return value;
 }
 
-const navItems: Array<{ id: AppSection; label: string; path: string; icon: React.ReactNode }> = [
+const navItems: Array<{ id: string; label: string; path: string; icon: React.ReactNode }> = [
   { id: 'dashboard', label: 'Genel Bakış', path: '/admin', icon: <Home className="h-4 w-4" /> },
   { id: 'players', label: 'Oyuncu Havuzu', path: '/admin/players', icon: <Users className="h-4 w-4" /> },
   { id: 'teams', label: 'Takımlar', path: '/admin/teams', icon: <Shield className="h-4 w-4" /> },
@@ -69,6 +71,16 @@ export const AdminLayout: React.FC = () => {
   const [quickGameOpen, setQuickGameOpen] = useState(false);
   const [quickPlayerOpen, setQuickPlayerOpen] = useState(false);
   const [quickTournamentOpen, setQuickTournamentOpen] = useState(false);
+  const [canManageAdmins, setCanManageAdmins] = useState(false);
+
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    void supabase.rpc('is_platform_super_admin').then(({ data, error }) => {
+      if (active) setCanManageAdmins(!error && data === true);
+    });
+    return () => { active = false; };
+  }, []);
 
   const navigateTo = (path: string) => {
     navigate(path);
@@ -145,7 +157,7 @@ export const AdminLayout: React.FC = () => {
             <div className="px-3 pb-2 pt-1 text-[10px] font-bold uppercase tracking-[0.18em] text-bozok-muted">
               Çalışma Alanı
             </div>
-            {navItems.map((item) => {
+            {[...navItems, ...(canManageAdmins ? [{ id: 'administrators', label: 'Yönetici Yönetimi', path: '/admin/administrators', icon: <UserCog className="h-4 w-4" /> }] : [])].map((item) => {
               const active =
                 location.pathname === item.path ||
                 (item.path !== '/admin' && location.pathname.startsWith(`${item.path}/`));
