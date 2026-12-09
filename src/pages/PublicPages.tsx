@@ -855,3 +855,21 @@ export const PublicEventsPage: React.FC = () => {
     </div>
   );
 };
+
+export const PublicAboutPage: React.FC = () => (
+  <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <PageHeading eyebrow="Hakkımızda" title={PLATFORM_BRAND.name} description={PLATFORM_BRAND.description} />
+    <Card className="max-w-3xl p-6 sm:p-9">
+      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Users className="h-6 w-6" /></div>
+      <h2 className="mt-5 text-xl font-black text-bozok-text">Birlikte oynuyor, birlikte gelişiyoruz.</h2>
+      <p className="mt-3 text-sm leading-7 text-bozok-muted">
+        {PLATFORM_BRAND.name}, üniversitelerin ve e-spor topluluklarının oyuncu
+        profillerini, takımlarını, turnuvalarını ve etkinliklerini bir araya
+        getirmeyi amaçlayan bağımsız bir platformdur.
+      </p>
+      <Link to="/tournaments" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-bozok-text hover:text-bozok-primary">
+        Turnuvaları keşfet <ArrowRight className="h-4 w-4" />
+      </Link>
+    </Card>
+  </div>
+);
