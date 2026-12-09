@@ -51,6 +51,7 @@ import {
   type TeamNotificationRow,
 } from '../repositories/playerTeamRepository';
 import { isPlayerCode } from '../types/social';
+import { listMyFriendships, type FriendshipRow } from '../repositories/friendshipRepository';
 
 const pageClass = 'mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8';
 const fieldClass = 'block space-y-1.5 text-sm font-medium text-bozok-text';
@@ -415,6 +416,7 @@ export const MyTeamDetailPage: React.FC = () => {
   const [team, setTeam] = useState<PlayerTeamMembershipRow | null>(null);
   const [members, setMembers] = useState<TeamMemberRow[]>([]);
   const [pendingInvitations, setPendingInvitations] = useState<PendingInvitationRow[]>([]);
+  const [teamFriends, setTeamFriends] = useState<FriendshipRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [actionError, setActionError] = useState('');
@@ -451,14 +453,15 @@ export const MyTeamDetailPage: React.FC = () => {
         return;
       }
 
-      const [teamMembers, pending] = await Promise.all([
+      const canInvite = currentTeam.membership_role === 'captain' || currentTeam.membership_role === 'manager';
+      const [teamMembers, pending, friendships] = await Promise.all([
         listPlayerTeamMembers(teamId),
-        currentTeam.membership_role === 'captain' || currentTeam.membership_role === 'manager'
-          ? listPendingTeamInvitations(teamId)
-          : Promise.resolve([]),
+        canInvite ? listPendingTeamInvitations(teamId) : Promise.resolve([]),
+        canInvite ? listMyFriendships() : Promise.resolve([]),
       ]);
       setMembers(teamMembers);
       setPendingInvitations(pending);
+      setTeamFriends(friendships.filter((friend) => friend.relationship === 'friend'));
       if (
         currentTeam.logo_path &&
         (currentTeam.membership_role === 'captain' || currentTeam.membership_role === 'manager')
@@ -521,6 +524,18 @@ export const MyTeamDetailPage: React.FC = () => {
     } finally {
       setSearching(false);
     }
+  };
+
+  const inviteFriend = async (friend: FriendshipRow) => {
+    if (!team || friend.relationship !== 'friend') return;
+    const alreadyMember = members.some((member) => member.player_code === friend.player_code);
+    const alreadyInvited = pendingInvitations.some((invitation) => invitation.player_code === friend.player_code);
+    if (alreadyMember || alreadyInvited) return;
+    await performAction(
+      `friend-invite-${friend.friendship_id}`,
+      () => invitePlayerToTeam(team.team_id, friend.player_code),
+      `${friend.nickname || friend.username || friend.player_code} oyuncusuna takım daveti gönderildi.`
+    );
   };
 
   const invitePlayer = async () => {
@@ -745,6 +760,34 @@ export const MyTeamDetailPage: React.FC = () => {
                   </Button>
                 </form>
                 {searchError && <p role="alert" className="mt-3 text-sm text-red-300">{searchError}</p>}
+                {teamFriends.length > 0 && (
+                  <div className="mt-6 border-t border-bozok-border pt-5">
+                    <div className="mb-3 flex items-center justify-between gap-3">
+                      <h3 className="text-sm font-bold text-bozok-text">Arkadaşlarından davet et</h3>
+                      <Badge>{teamFriends.filter((friend) => !members.some((member) => member.player_code === friend.player_code) && !pendingInvitations.some((invitation) => invitation.player_code === friend.player_code)).length} uygun</Badge>
+                    </div>
+                    <ul className="space-y-2">
+                      {teamFriends.map((friend) => {
+                        const alreadyMember = members.some((member) => member.player_code === friend.player_code);
+                        const alreadyInvited = pendingInvitations.some((invitation) => invitation.player_code === friend.player_code);
+                        return (
+                          <li key={friend.friendship_id} className="flex items-center gap-3 rounded-lg border border-bozok-border bg-bozok-secondary p-3">
+                            <Avatar name={friend.nickname || friend.username || friend.player_code} src={getSafeAvatarUrl(friend.avatar_url)} />
+                            <div className="min-w-0 flex-1">
+                              <p className="truncate text-sm font-semibold text-bozok-text">{friend.nickname || friend.username || friend.player_code}</p>
+                              <p className="text-xs text-bozok-muted">{friend.player_code}</p>
+                            </div>
+                            {alreadyMember ? <Badge>Takımda</Badge> : alreadyInvited ? <Badge tone="amber">Davet gönderildi</Badge> : (
+                              <Button type="button" size="sm" variant="primary" disabled={Boolean(action)} onClick={() => void inviteFriend(friend)}>
+                                <UserPlus className="h-4 w-4" /> Davet et
+                              </Button>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
                 {searchResult && (
                   <div className="mt-4 rounded-xl border border-bozok-border bg-bozok-secondary p-4">
                     <p className="font-semibold text-bozok-text">
