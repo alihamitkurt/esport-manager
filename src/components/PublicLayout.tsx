@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { PLATFORM_BRAND } from '../constants/brand';
 import { useEsports } from '../context/EsportsContext';
+import { isSupabaseConfigured } from '../lib/supabase';
 import { isAdminUser } from '../services/auth';
 import { BrandLockup } from './BozokBrand';
 import { ProfileMenu } from './ProfileMenu';
@@ -24,7 +25,7 @@ export const PublicLayout: React.FC = () => {
   const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
-    if (!authUser) return;
+    if (!authUser || !isSupabaseConfigured) return;
     let active = true;
     let stop: (() => void) | undefined;
     void subscribeToMyNotifications(() => {
