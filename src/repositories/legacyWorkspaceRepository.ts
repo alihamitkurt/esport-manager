@@ -58,7 +58,7 @@ export async function saveLegacyWorkspace(
 }
 
 async function syncLegacyTournamentProjection(database: EsportsDatabase): Promise<void> {
-  const { error } = await getSupabaseClient().rpc('sync_my_legacy_tournaments', {
+  const { data, error } = await getSupabaseClient().rpc('sync_my_legacy_tournaments', {
     p_tournaments: database.tournaments,
   });
   if (error) {
