@@ -8,6 +8,7 @@ import {
   Swords,
   Trophy,
   UserRound,
+  Users,
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { PlayerAccountProfile } from '../types/accountProfile';
@@ -129,6 +130,9 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
             </Link>
             <Link role="menuitem" to="/profile?tab=tournaments" onClick={() => setOpen(false)} className={itemClass}>
               <Trophy className="h-4 w-4" /> Turnuvalarım
+            </Link>
+            <Link role="menuitem" to="/friends" onClick={() => setOpen(false)} className={itemClass}>
+              <Users className="h-4 w-4" /> Arkadaşlarım
             </Link>
             <Link role="menuitem" to="/notifications" onClick={() => setOpen(false)} className={itemClass}>
               <Bell className="h-4 w-4" /> Bildirimler
