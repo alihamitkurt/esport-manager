@@ -58,6 +58,6 @@ describe('public platform routes', () => {
   it('provides direct-addressable public pages with honest empty states', async () => {
     const app = await renderAt('/leaderboard');
     expect(app.textContent).toContain('Sıralamalar');
-    expect(app.textContent).toContain('Henüz sıralama oluşturulmadı');
+    expect(app.textContent).toContain('Henüz turnuva sıralaması oluşturulmadı');
   });
 });
