@@ -922,14 +922,17 @@ export const NotificationsPage: React.FC = () => {
   useEffect(() => {
     let active = true;
     let stop: (() => void) | undefined;
-    void subscribeToMyNotifications(() => { void load(); })
-      .then((cleanup) => {
-        if (active) stop = cleanup;
-        else cleanup();
-      })
-      .catch(() => {
-        // The page remains usable with manual refresh if Realtime is unavailable.
-      });
+    const subscription = subscribeToMyNotifications(() => { void load(); });
+    if (subscription && typeof subscription.then === 'function') {
+      void subscription
+        .then((cleanup) => {
+          if (active) stop = cleanup;
+          else cleanup();
+        })
+        .catch(() => {
+          // The page remains usable with manual refresh if Realtime is unavailable.
+        });
+    }
     return () => {
       active = false;
       stop?.();
