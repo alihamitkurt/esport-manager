@@ -170,8 +170,8 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
             </div>
           )}
 
-          {signOutError && <p role="alert" className="px-3 py-2 text-xs text-red-300">{signOutError}</p>}
-          {unreadCountError && <p role="alert" className="px-3 py-2 text-xs text-red-300">{unreadCountError}</p>}
+          {signOutError && <p role="alert" className="px-3 py-2 text-xs text-bozok-primary">{signOutError}</p>}
+          {unreadCountError && <p role="alert" className="px-3 py-2 text-xs text-bozok-primary">{unreadCountError}</p>}
           <div className="border-t border-bozok-border pt-2">
             <button
               role="menuitem"
