@@ -10,11 +10,16 @@ function isSafeLogoUrl(value: string): boolean {
   }
 }
 
+const configuredPlatformName = import.meta.env.VITE_PLATFORM_NAME?.trim() || '';
+const normalizedPlatformName = configuredPlatformName.toLocaleLowerCase('en-US') === 'esport-manager'
+  ? 'eSport Manager'
+  : configuredPlatformName;
+
 export const PLATFORM_BRAND = {
-  name: import.meta.env.VITE_PLATFORM_NAME?.trim() || 'esport-manager',
+  name: normalizedPlatformName || 'eSport Manager',
   description:
     import.meta.env.VITE_PLATFORM_DESCRIPTION?.trim() ||
-    'E-spor topluluklarını, oyuncuları ve rekabeti bir araya getiren platform.',
+    'E-spor organizasyonlarını, oyuncuları, takımları ve turnuvaları bir araya getiren platform.',
   logoUrl: isSafeLogoUrl(configuredPlatformLogo)
     ? configuredPlatformLogo
     : '/logo/android-chrome-512x512.png',
