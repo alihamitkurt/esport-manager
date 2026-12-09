@@ -55,7 +55,7 @@ describe('publicEventRepository', () => {
 
   it('rejects malformed event records and database errors', async () => {
     supabaseMock.rpc.mockResolvedValue({ data: [{ event_id: 'missing-fields' }], error: null });
-    await expect(listPublicEvents()).rejects.toThrow('event_id');
+    await expect(listPublicEvents()).rejects.toThrow('starts_at');
 
     const error = new Error('RPC unavailable');
     supabaseMock.rpc.mockResolvedValue({ data: null, error });
