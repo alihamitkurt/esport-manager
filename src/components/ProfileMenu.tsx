@@ -56,14 +56,17 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
   useEffect(() => {
     let active = true;
     let stop: (() => void) | undefined;
-    void subscribeToMyNotifications(() => { void refreshUnreadCount(); })
-      .then((cleanup) => {
-        if (active) stop = cleanup;
-        else cleanup();
-      })
-      .catch(() => {
-        // The unread count still refreshes on navigation when Realtime is unavailable.
-      });
+    const subscription = subscribeToMyNotifications(() => { void refreshUnreadCount(); });
+    if (subscription && typeof subscription.then === 'function') {
+      void subscription
+        .then((cleanup) => {
+          if (active) stop = cleanup;
+          else cleanup();
+        })
+        .catch(() => {
+          // The unread count still refreshes on navigation when Realtime is unavailable.
+        });
+    }
     return () => {
       active = false;
       stop?.();
