@@ -54,12 +54,16 @@ export const TournamentBracketTab: React.FC<TournamentBracketTabProps> = ({ tour
 
   const startManualPairing = () => {
     const capacity = 2 ** Math.ceil(Math.log2(sortedTeams.length));
-    setPairings(
-      Array.from({ length: capacity / 2 }, (_, index) => [
-        sortedTeams[index * 2]?.id || '',
-        sortedTeams[index * 2 + 1]?.id || '',
-      ])
-    );
+    const byeCount = capacity - sortedTeams.length;
+    const initialPairings: Array<[string, string]> = [];
+    let cursor = 0;
+    for (let index = 0; index < byeCount; index += 1) {
+      initialPairings.push([sortedTeams[cursor++].id, '']);
+    }
+    while (cursor < sortedTeams.length) {
+      initialPairings.push([sortedTeams[cursor++].id, sortedTeams[cursor++].id]);
+    }
+    setPairings(initialPairings);
     setManualOpen(true);
   };
 
