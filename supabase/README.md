@@ -410,3 +410,16 @@ and bucket configuration only; they do not backfill or seed application data.
 If the new model has accepted writes, preserve those rows and reconcile them
 before any destructive rollback. Migration rollback is not equivalent to
 restoring normalized writes into the legacy JSONB workspace.
+
+## Legacy tournament publishing bridge
+
+The existing admin tournament workspace remains the authoritative editor for its detailed legacy tournament model (participants, roster snapshots, bracket, fixtures, external results, and notes). Every successful admin workspace save now calls `sync_my_legacy_tournaments(jsonb)` to project tournament overview fields into `public.tournaments`, so the public tournament directory and detail RPCs read the same normalized records.
+
+- `legacy_owner_id` scopes the projection to the platform administrator that owns the legacy workspace.
+- `legacy_payload` retains the complete legacy tournament JSON for lossless compatibility; it is not included in public RPC responses and is not granted to browser roles.
+- Public visibility is preserved only when the legacy record explicitly sets `visibility: "public"`; otherwise the normalized record remains private.
+- Records removed from the legacy workspace are soft-archived, never hard-deleted. A later save can restore an archived record with the same ID.
+- Existing normalized tournaments not created by this bridge are not overwritten. ID collisions are reported as skipped conflicts.
+- The RPC requires an authenticated `admin` or `super_admin` platform role and is executable only by `authenticated`.
+
+Migrations `0029` and `0030` add the projection columns and the guarded synchronization RPC.
