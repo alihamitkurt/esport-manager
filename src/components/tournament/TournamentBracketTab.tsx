@@ -181,7 +181,7 @@ export const TournamentBracketTab: React.FC<TournamentBracketTabProps> = ({ tour
             type="button"
             onClick={() => requestRebuild('random')}
             disabled={sortedTeams.length < 2 || sortedTeams.length > 16}
-            className="inline-flex items-center gap-2 rounded-lg bg-rose-800 px-3 py-2 text-sm font-medium text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-lg bg-bozok-primary text-[#11100b] px-3 py-2 text-sm font-medium text-white hover:bg-bozok-primary/10 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Dices className="h-4 w-4" /> Rastgele Kura Çek
           </button>
@@ -197,7 +197,7 @@ export const TournamentBracketTab: React.FC<TournamentBracketTabProps> = ({ tour
             <button
               type="button"
               onClick={() => setConfirmReset(true)}
-              className="rounded-lg border border-rose-900/70 px-3 py-2 text-sm text-rose-300 hover:bg-rose-950/40"
+              className="rounded-lg border border-bozok-primary/35 px-3 py-2 text-sm text-bozok-primary hover:bg-bozok-primary/10"
             >
               Sıfırla / Yeniden Kur
             </button>
@@ -223,7 +223,7 @@ export const TournamentBracketTab: React.FC<TournamentBracketTabProps> = ({ tour
               onClick={() =>
                 savePairings(pairings.map(([first, second]) => [first || null, second || null]))
               }
-              className="rounded-lg bg-rose-800 px-3 py-2 text-sm font-medium text-white hover:bg-rose-700"
+              className="rounded-lg bg-bozok-primary text-[#11100b] px-3 py-2 text-sm font-medium text-white hover:bg-bozok-primary/10"
             >
               Eşleşmeleri Kaydet
             </button>
@@ -315,7 +315,7 @@ export const TournamentBracketTab: React.FC<TournamentBracketTabProps> = ({ tour
                           <button
                             type="button"
                             onClick={() => setExportCard({ kind: 'match', tournament, match: exportMatch })}
-                            className="inline-flex items-center gap-1 text-rose-300 hover:text-rose-200"
+                            className="inline-flex items-center gap-1 text-bozok-primary hover:text-bozok-primary"
                             aria-label={`${firstName} - ${secondName} PNG Maç Sonuç Kartı oluştur`}
                             title="PNG Maç Sonuç Kartı"
                           >
@@ -355,11 +355,11 @@ export const TournamentBracketTab: React.FC<TournamentBracketTabProps> = ({ tour
                 <input type="number" min="0" step="1" value={score2} onChange={(event) => setScore2(event.target.value)} className="mt-1 w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-base text-white" required />
               </label>
             </div>
-            {scoreError && <p role="alert" className="text-sm text-rose-300">{scoreError}</p>}
+            {scoreError && <p role="alert" className="text-sm text-bozok-primary">{scoreError}</p>}
             <p className="text-xs text-zinc-500">{selectedMatch.bestOf} serisi · eşit skor kabul edilmez.</p>
             <div className="flex justify-end gap-2">
               <button type="button" onClick={() => setSelectedMatch(null)} className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300">İptal</button>
-              <button type="submit" className="rounded-lg bg-rose-800 px-3 py-2 text-sm font-medium text-white hover:bg-rose-700">Kazananı Onayla</button>
+              <button type="submit" className="rounded-lg bg-bozok-primary text-[#11100b] px-3 py-2 text-sm font-medium text-white hover:bg-bozok-primary/10">Kazananı Onayla</button>
             </div>
           </form>
         </div>
