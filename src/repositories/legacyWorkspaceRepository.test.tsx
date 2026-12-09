@@ -178,6 +178,18 @@ describe('legacyWorkspaceRepository normalized storage', () => {
     });
   });
 
+
+  it('does not silently accept tournament ID conflicts', async () => {
+    const database = createEmptyDatabase();
+    supabaseMock.rpc
+      .mockResolvedValueOnce({ data: null, error: null })
+      .mockResolvedValueOnce({ data: { upserted: 0, skipped_conflicts: 1, archived: 0 }, error: null });
+
+    await expect(saveLegacyWorkspace('owner-6', database)).rejects.toThrow(
+      '1 turnuva başka bir kayıtla aynı kimliği kullandığı için eşitlenmedi; mevcut kayıt korunuyor.'
+    );
+  });
+
   it('loads an admin workspace through normalized records', async () => {
     const database = createEmptyDatabase();
     database.settings.clubName = 'Loaded Arena';
