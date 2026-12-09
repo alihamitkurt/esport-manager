@@ -48,6 +48,30 @@ const OPTIONAL_GAME_PRESETS: Array<{ label: string; preset: GameInput }> = [
       notes: '5v5 MOBA',
     },
   },
+  {
+    label: 'PUBG',
+    preset: {
+      name: 'PUBG: Battlegrounds',
+      shortName: 'PUBG',
+      ranks: ['Bronz', 'Gümüş', 'Altın', 'Platin', 'Elmas', 'Usta'],
+      roles: ['IGL', 'Fragger', 'Support', 'Scout'],
+      scoreLabel: 'Placement',
+      ratingLabel: 'Kill',
+      notes: 'Battle Royale',
+    },
+  },
+  {
+    label: 'Rocket League',
+    preset: {
+      name: 'Rocket League',
+      shortName: 'RL',
+      ranks: ['Bronz', 'Gümüş', 'Altın', 'Platin', 'Elmas', 'Şampiyon', 'Büyük Şampiyon', 'Supersonic Legend'],
+      roles: ['Striker', 'Midfielder', 'Defender', 'Flex'],
+      scoreLabel: 'MMR',
+      ratingLabel: 'Goals',
+      notes: '3v3 Rekabetçi',
+    },
+  },
 ];
 
 export const GameFormModal: React.FC<GameFormModalProps> = ({
