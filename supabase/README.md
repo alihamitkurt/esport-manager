@@ -5,7 +5,7 @@ The ordered migrations in this directory (0001–0014 and 0016) were applied to 
 `schema.sql` as a migration runner; the ordered files in `migrations/` are the
 proposed source of truth for a new application schema.
 
-The connected Supabase project was inspected before deployment. The migrations created the schema and policies only; no game, university, team, tournament, or demo seed records were inserted. Existing Auth users were not modified.
+The connected Supabase project was inspected before deployment. The migrations created the schema and policies only; no game, university, team, tournament, or demo seed records were inserted. The separate owner bootstrap updated only the sole existing Auth account's server-managed `app_metadata.role` and added its `platform_roles.super_admin` row; no password, email, or profile data was changed.
 
 ## Important application compatibility note
 
@@ -236,11 +236,11 @@ appropriate visibility checks.
 
 Buckets:
 
-- `campus-arena-public`: public reads are inherently unrestricted after upload.
+- `esport-manager-public`: public reads are inherently unrestricted after upload.
   Use only for artwork that is intentionally public (for example published
   university/team/competition artwork). Never upload profile avatars, draft
   media, or confidential files here.
-- `campus-arena-private`: private avatars and draft media. Object reads require
+- `esport-manager-private`: private avatars and draft media. Object reads require
   the owner or the relevant manager. Public profile image display requires the
   signed-media backend described above.
 
@@ -295,8 +295,10 @@ supabase test db
 supabase stop
 ```
 
-`supabase db reset` applies migrations in `supabase/migrations/` in filename
-order (0001–0013) to the local database. `supabase test db` runs the pgTAP
+`supabase db reset` applies the version-controlled migrations in
+`supabase/migrations/` in filename order (0001–0014 and 0016) to the local
+database. The owner-specific 0015 bootstrap has no reusable SQL file and is
+not applied to a fresh local database. `supabase test db` runs the pgTAP
 files in `supabase/tests/`. These commands are documented for the next testing
 stage and were not run as part of this environment preparation. Do not use
 `supabase link` or `supabase db push` for this local test flow.
@@ -336,9 +338,9 @@ Add pgTAP or equivalent SQL tests for:
 - Audit append-only behavior and notification owner isolation.
 - Storage path scoping, private object access, role scopes, size, and MIME.
 
-The migration files have only been statically reviewed in this task. No local
-database, `supabase start`, `db push`, migration command, SQL Editor, signup, or
-login test was run.
+The 15 version-controlled migration files were reviewed and applied to the
+connected hosted project. No disposable local database, `supabase start`, or
+pgTAP run has been completed. Signup and login were not tested end-to-end.
 
 ## Production rollout and rollback
 
@@ -354,8 +356,9 @@ Before production:
 5. Keep existing workspace admins' server-managed
    `app_metadata.role = 'admin'` claim while the old React workspace flow
    remains in use.
-6. After an operator verifies an Auth UUID, bootstrap the first
-   `platform_roles` Super Admin manually in the SQL Editor under change control.
+6. For a fresh environment, after an operator verifies an Auth UUID, bootstrap
+   the first `platform_roles` Super Admin manually in the SQL Editor under
+   change control. The connected project already has its owner bootstrap.
    Never insert a guessed UUID or create an Auth user for this purpose.
 7. Deploy application repository/service changes and Edge Functions separately.
    Do not route normal users to the new tables until RLS and negative tests pass.
