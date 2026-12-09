@@ -8,6 +8,7 @@ import { ProfileMenu } from './ProfileMenu';
 const { repositoryMock } = vi.hoisted(() => ({
   repositoryMock: {
     countUnreadNotifications: vi.fn(),
+    subscribeToMyNotifications: vi.fn(),
     NOTIFICATIONS_CHANGED_EVENT: 'campus-arena:notifications-changed',
   },
 }));
@@ -23,6 +24,7 @@ describe('ProfileMenu', () => {
   it('groups account actions and closes on Escape or an outside click', async () => {
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
     repositoryMock.countUnreadNotifications.mockResolvedValue(3);
+    repositoryMock.subscribeToMyNotifications.mockResolvedValue(() => {});
     const container = document.createElement('div');
     document.body.appendChild(container);
     const root = createRoot(container);
@@ -67,6 +69,7 @@ describe('ProfileMenu', () => {
 
   it('refreshes the unread count after a notification is marked read', async () => {
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    repositoryMock.subscribeToMyNotifications.mockResolvedValue(() => {});
     repositoryMock.countUnreadNotifications
       .mockResolvedValueOnce(2)
       .mockResolvedValueOnce(1);
