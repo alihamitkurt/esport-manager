@@ -1305,6 +1305,55 @@ export interface MatchInput {
   notes?: string;
 }
 
+export function createRoundRobinFixtures(
+  teamIds: string[],
+  format: 'single' | 'double' = 'single'
+): MatchInput[] {
+  if (teamIds.length < 2) {
+    throw new Error('Lig fikstürü oluşturmak için en az 2 takım gereklidir.');
+  }
+  if (new Set(teamIds).size !== teamIds.length) {
+    throw new Error('Lig fikstüründe takım kimlikleri benzersiz olmalıdır.');
+  }
+
+  const rotation: Array<string | null> = [...teamIds];
+  if (rotation.length % 2 !== 0) rotation.push(null);
+
+  const roundCount = rotation.length - 1;
+  const matchesPerRound = rotation.length / 2;
+  const firstLeg: MatchInput[] = [];
+
+  for (let roundIndex = 0; roundIndex < roundCount; roundIndex += 1) {
+    for (let pairIndex = 0; pairIndex < matchesPerRound; pairIndex += 1) {
+      const first = rotation[pairIndex];
+      const second = rotation[rotation.length - 1 - pairIndex];
+      if (!first || !second) continue;
+
+      const swapHomeAway = (roundIndex + pairIndex) % 2 === 1;
+      firstLeg.push({
+        roundLabel: `${roundIndex + 1}. Hafta`,
+        teamAId: swapHomeAway ? second : first,
+        teamBId: swapHomeAway ? first : second,
+        status: 'scheduled',
+      });
+    }
+
+    const last = rotation.pop();
+    if (last !== undefined) rotation.splice(1, 0, last);
+  }
+
+  if (format === 'single') return firstLeg;
+  return [
+    ...firstLeg,
+    ...firstLeg.map((match) => ({
+      ...match,
+      roundLabel: `${Number.parseInt(match.roundLabel || '0', 10) + roundCount}. Hafta`,
+      teamAId: match.teamBId,
+      teamBId: match.teamAId,
+    })),
+  ];
+}
+
 export function upsertMatchInTournament(
   db: EsportsDatabase,
   tournamentId: string,
