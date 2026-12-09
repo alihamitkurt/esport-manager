@@ -616,7 +616,7 @@ describe('App UI Integration', () => {
     expect(container.textContent).toContain('Yapımcı: Ayazesd');
     expect(container.querySelector('main')?.textContent).not.toContain('Sabit Uygulama Adı');
     expect(container.querySelector('main')?.textContent).not.toContain('BOZOK E-SPORT');
-    expect(document.title).toBe('Ayarlar · esports-manager');
+    expect(document.title).toBe('Ayarlar · esport-manager');
     const themes = [
       ['Bordo', 'bordo'],
       ['Kırmızı', 'kirmizi'],
@@ -657,13 +657,13 @@ describe('App UI Integration', () => {
       });
       let saved = new LocalStorageAdapter(STORAGE_KEY).load();
       expect(saved.settings.profileImageDataUrl).toContain('data:image/png;base64,');
-      expect(saved.settings.applicationName).toBe('esports-manager');
+      expect(saved.settings.applicationName).toBe('esport-manager');
       expect(saved.settings.clubName).toBe('ARENA KULÜBÜ');
       expect(saved.settings.clubSlogan).toBe('Birlikte daha güçlüyüz');
       expect(saved.settings.themeId).toBe('gri');
       expect(container.querySelector('aside img')?.getAttribute('alt')).toBe('ARENA KULÜBÜ');
       const sidebar = container.querySelector('aside')?.textContent || '';
-      expect(sidebar).toContain('esports-manager');
+      expect(sidebar).toContain('esport-manager');
       expect(sidebar).toContain('ARENA KULÜBÜ');
       expect(sidebar).toContain('Birlikte daha güçlüyüz');
 
