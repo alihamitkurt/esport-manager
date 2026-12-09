@@ -62,7 +62,7 @@ export interface TeamNotificationRow {
   created_at: string;
 }
 
-export const NOTIFICATIONS_CHANGED_EVENT = 'campus-arena:notifications-changed';
+export const NOTIFICATIONS_CHANGED_EVENT = 'esport-manager:notifications-changed';
 
 function getClient() {
   if (!supabase) {
@@ -358,7 +358,7 @@ export async function uploadPrivateTeamLogo(teamId: string, file: File): Promise
   const path = `team/${teamId}/${globalThis.crypto.randomUUID()}.${extension}`;
   const { error } = await getClient()
     .storage
-    .from('campus-arena-private')
+    .from('esport-manager-private')
     .upload(path, file, { contentType: file.type, upsert: false });
   if (error) throw error;
   return path;
@@ -367,7 +367,7 @@ export async function uploadPrivateTeamLogo(teamId: string, file: File): Promise
 export async function getPrivateTeamLogoUrl(path: string): Promise<string> {
   const { data, error } = await getClient()
     .storage
-    .from('campus-arena-private')
+    .from('esport-manager-private')
     .createSignedUrl(path, 60 * 60);
   if (error) throw error;
   return data.signedUrl;
