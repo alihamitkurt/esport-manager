@@ -43,6 +43,7 @@ describe('ProfileMenu', () => {
     });
 
     expect(container.querySelector('[aria-label="Bildirimler, 3 okunmamış"]')).not.toBeNull();
+    expect(repositoryMock.subscribeToMyNotifications).toHaveBeenCalledTimes(1);
     const trigger = container.querySelector('button[aria-label="Profil menüsü"]') as HTMLButtonElement;
     await act(async () => trigger.click());
     expect(container.textContent).toContain('player@example.com');
