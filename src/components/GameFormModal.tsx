@@ -188,7 +188,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
       <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-zinc-800 bg-[#14161d] p-6 shadow-2xl">
         <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-rose-900/60 bg-rose-950/60 text-rose-400">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 text-bozok-primary">
               <Gamepad2 className="h-5 w-5" />
             </div>
             <div>
@@ -212,7 +212,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
         {!editingGame && (
           <div className="mt-4 rounded-lg border border-zinc-800 bg-[#101218] p-3">
             <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-zinc-400">
-              <Sparkles className="h-3.5 w-3.5 text-rose-400" />
+              <Sparkles className="h-3.5 w-3.5 text-bozok-primary" />
               Hızlı Şablon Doldur (isteğe bağlı, sonradan düzenlenebilir):
             </div>
             <div className="flex flex-wrap gap-2">
@@ -221,7 +221,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                   key={item.label}
                   type="button"
                   onClick={() => applyPreset(item.preset)}
-                  className="rounded-md border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-xs font-medium text-zinc-200 hover:border-rose-800 hover:bg-rose-950/40"
+                  className="rounded-md border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-xs font-medium text-zinc-200 hover:border-bozok-primary/35 hover:bg-bozok-primary/10"
                 >
                   {item.label} Şablonu
                 </button>
@@ -232,7 +232,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           {error && (
-            <div className="rounded-lg border border-rose-800 bg-rose-950/50 px-3 py-2 text-sm text-rose-200">
+            <div className="rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 px-3 py-2 text-sm text-bozok-primary">
               {error}
             </div>
           )}
@@ -240,14 +240,14 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="sm:col-span-2">
               <label className="mb-1 block text-xs font-medium text-zinc-300">
-                Oyun Adı <span className="text-rose-400">*</span>
+                Oyun Adı <span className="text-bozok-primary">*</span>
               </label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Örn: Valorant, CS2, Rocket League"
-                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
                 required
               />
             </div>
@@ -261,7 +261,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                 value={shortName}
                 onChange={(e) => setShortName(e.target.value)}
                 placeholder="Örn: VAL, CS2"
-                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
               />
             </div>
           </div>
@@ -276,7 +276,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                 value={scoreLabel}
                 onChange={(e) => setScoreLabel(e.target.value)}
                 placeholder="Örn: RR, LP, ELO, MMR"
-                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
               />
             </div>
 
@@ -303,7 +303,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                     type="button"
                     onClick={() => bannerInputRef.current?.click()}
                     disabled={isOptimizingBanner}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:border-rose-800 disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:border-bozok-primary/35 disabled:opacity-50"
                   >
                     <ImagePlus className="h-3.5 w-3.5" />
                     {isOptimizingBanner ? 'Görsel hazırlanıyor...' : 'Görsel Yükle'}
@@ -315,7 +315,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                         setBannerImage('');
                         setBannerError(null);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-2 text-xs text-zinc-300 hover:border-rose-800 hover:text-rose-300"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-2 text-xs text-zinc-300 hover:border-bozok-primary/35 hover:text-bozok-primary"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       Görseli Kaldır
@@ -324,7 +324,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                 </div>
               </div>
               {bannerError && (
-                <p role="alert" className="mt-2 text-xs text-rose-300">{bannerError}</p>
+                <p role="alert" className="mt-2 text-xs text-bozok-primary">{bannerError}</p>
               )}
               {bannerImage && (
                 <img
@@ -344,7 +344,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
                 value={ratingLabel}
                 onChange={(e) => setRatingLabel(e.target.value)}
                 placeholder="Örn: Kulüp Puanı, Performans Skoru"
-                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
               />
             </div>
           </div>
@@ -358,7 +358,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
               value={ranksText}
               onChange={(e) => setRanksText(e.target.value)}
               placeholder="Örn: Demir, Bronz, Gümüş, Altın, Platin, Elmas, Yücelik, Ölümsüzlük, Radyant"
-              className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
             />
             <p className="mt-1 text-[11px] text-zinc-500">
               Oyuncu profilinde öneri olarak gösterilir; yine de her rank manuel yazılabilir.
@@ -374,7 +374,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
               value={rolesText}
               onChange={(e) => setRolesText(e.target.value)}
               placeholder="Örn: Duelist, Initiator, Controller, Sentinel"
-              className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
             />
           </div>
 
@@ -387,7 +387,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Oyun hakkında kulüp içi notlar..."
-              className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
             />
           </div>
 
@@ -402,7 +402,7 @@ export const GameFormModal: React.FC<GameFormModalProps> = ({
             <button
               type="submit"
               disabled={isOptimizingBanner}
-              className="rounded-lg bg-rose-800 px-4 py-2 text-sm font-medium text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-lg bg-bozok-primary text-[#11100b] px-4 py-2 text-sm font-medium text-white hover:bg-bozok-primary/10 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {editingGame ? 'Değişiklikleri Kaydet' : 'Oyunu Kaydet'}
             </button>
