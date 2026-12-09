@@ -15,6 +15,21 @@ export interface PublicProfileSocialLink {
   url: string;
 }
 
+export interface PublicPlayerAchievement {
+  id: string;
+  title: string;
+  description: string;
+}
+
+export interface PublicPlayerCareer {
+  matches_played: number;
+  wins: number;
+  losses: number;
+  tournaments_played: number;
+  win_rate: number;
+  achievements: PublicPlayerAchievement[];
+}
+
 export interface PublicProfile {
   profile_id: string;
   username: string;
@@ -140,5 +155,37 @@ export async function getPublicPlayerProfile(username: string): Promise<PublicPr
     university_name: text(row.university_name, 120) || null,
     game_accounts: games,
     social_links: socials,
+  };
+}
+
+export async function getPublicPlayerCareer(username: string): Promise<PublicPlayerCareer | null> {
+  if (!supabase) return null;
+  const normalizedUsername = username.trim().replace(/^@/, '');
+  if (!normalizedUsername || normalizedUsername.length > 30) return null;
+  const { data, error } = await supabase.rpc('get_public_player_career', {
+    p_username: normalizedUsername,
+  });
+  if (error) throw error;
+  if (!Array.isArray(data) || data.length === 0) return null;
+  const row = record(data[0]);
+  if (!row) return null;
+  const number = (value: unknown) => typeof value === 'number' && Number.isFinite(value) ? value : Number(value) || 0;
+  const achievements = Array.isArray(row.achievements)
+    ? row.achievements.flatMap((item) => {
+      const achievement = record(item);
+      if (!achievement) return [];
+      const id = text(achievement.id, 60);
+      const title = text(achievement.title, 80);
+      if (!id || !title) return [];
+      return [{ id, title, description: text(achievement.description, 200) }];
+    })
+    : [];
+  return {
+    matches_played: number(row.matches_played),
+    wins: number(row.wins),
+    losses: number(row.losses),
+    tournaments_played: number(row.tournaments_played),
+    win_rate: number(row.win_rate),
+    achievements,
   };
 }
