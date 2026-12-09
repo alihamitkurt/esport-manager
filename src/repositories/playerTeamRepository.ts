@@ -419,6 +419,19 @@ export async function markNotificationRead(notificationId: string): Promise<stri
   return readAt;
 }
 
+export async function markAllNotificationsRead(): Promise<string> {
+  const readAt = new Date().toISOString();
+  const { error } = await getClient()
+    .from('notifications')
+    .update({ read_at: readAt })
+    .is('read_at', null);
+  if (error) throw error;
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(NOTIFICATIONS_CHANGED_EVENT));
+  }
+  return readAt;
+}
+
 export function getPlayerTeamErrorMessage(error: unknown): string {
   if (isRecord(error)) {
     const code = typeof error.code === 'string' ? error.code : '';
