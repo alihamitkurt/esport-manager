@@ -67,6 +67,7 @@ import {
   updateTournamentGeneralNotes,
   updateTournamentMeta,
   createSingleEliminationBracket,
+  createRoundRobinFixtures,
   updateTournamentBracketScore,
   updateExternalTournamentTeam,
   updateExternalTournamentResult,
@@ -217,6 +218,7 @@ interface EsportsContextValue {
 
   // Matches
   handleUpsertMatch: (tournamentId: string, input: MatchInput, existingMatchId?: string) => void;
+  handleGenerateRoundRobinFixtures: (tournamentId: string, format: 'single' | 'double') => void;
   handleDeleteMatch: (tournamentId: string, matchId: string) => void;
 
   // Settings & Backup
@@ -1382,6 +1384,34 @@ export const EsportsProvider: React.FC<{
     [commitDb, notify]
   );
 
+  const handleGenerateRoundRobinFixtures = useCallback(
+    (tournamentId: string, format: 'single' | 'double') => {
+      commitDb((prev) => {
+        const tournament = prev.tournaments.find((item) => item.id === tournamentId);
+        if (!tournament || tournament.category !== 'internal') {
+          throw new Error('İç saha turnuvası bulunamadı.');
+        }
+        if (tournament.matches.length > 0) {
+          throw new Error('Mevcut maçlar korunuyor. Otomatik fikstür için önce boş bir turnuva kullanın.');
+        }
+        const fixtures = createRoundRobinFixtures(
+          tournament.teams.map((team) => team.id),
+          format
+        );
+        return fixtures.reduce(
+          (next, fixture) => upsertMatchInTournament(next, tournamentId, fixture),
+          prev
+        );
+      });
+      notify(
+        format === 'double'
+          ? 'Çift devreli lig fikstürü oluşturuldu.'
+          : 'Tek devreli lig fikstürü oluşturuldu.'
+      );
+    },
+    [commitDb, notify]
+  );
+
   const handleDeleteMatch = useCallback(
     (tournamentId: string, matchId: string) => {
       const tournament = db.tournaments.find((item) => item.id === tournamentId);
@@ -1495,6 +1525,7 @@ export const EsportsProvider: React.FC<{
       handleUpdateTournamentGeneralNotes,
       handleUpdateTeamNotes,
       handleUpsertMatch,
+      handleGenerateRoundRobinFixtures,
       handleDeleteMatch,
       handleUpdateSettings,
       handleRestoreDatabase,
@@ -1562,6 +1593,7 @@ export const EsportsProvider: React.FC<{
       handleUpdateTournamentGeneralNotes,
       handleUpdateTeamNotes,
       handleUpsertMatch,
+      handleGenerateRoundRobinFixtures,
       handleDeleteMatch,
       handleUpdateSettings,
       handleRestoreDatabase,
