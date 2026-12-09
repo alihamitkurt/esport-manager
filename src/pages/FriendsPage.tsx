@@ -116,7 +116,7 @@ export const FriendsPage: React.FC = () => {
         </div>
       </form>
     </Card>
-    {error && <Card role="alert" className="mb-4 border-red-900/70 p-4 text-sm text-red-200">{error}</Card>}
+    {error && <Card role="alert" className="mb-4 border-bozok-primary/35 p-4 text-sm text-bozok-primary">{error}</Card>}
     {notice && <Card role="status" className="mb-4 border-emerald-900/60 p-4 text-sm text-emerald-200">{notice}</Card>}
     {loading ? <LoadingState label="Arkadaş listesi yükleniyor..." /> : <div className="space-y-7">
       <section>
