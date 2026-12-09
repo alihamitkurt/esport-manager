@@ -52,6 +52,7 @@ const PublicTournamentDetailPage = lazy(() => import('./pages/PublicPages').then
 const AccountProfilePage = lazy(() => import('./pages/AccountPages').then((module) => ({ default: module.AccountProfilePage })));
 const AccountSettingsPage = lazy(() => import('./pages/AccountPages').then((module) => ({ default: module.AccountSettingsPage })));
 const NotificationsPage = lazy(() => import('./pages/PlayerTeamPages').then((module) => ({ default: module.NotificationsPage })));
+const FriendsPage = lazy(() => import('./pages/FriendsPage').then((module) => ({ default: module.FriendsPage })));
 const MyTeamDetailPage = lazy(() => import('./pages/PlayerTeamPages').then((module) => ({ default: module.MyTeamDetailPage })));
 const OrganizationProfilePage = lazy(() => import('./pages/AccountPages').then((module) => ({ default: module.OrganizationProfilePage })));
 const PublicTournamentsPage = lazy(() => import('./pages/PublicPages').then((module) => ({ default: module.PublicTournamentsPage })));
@@ -73,6 +74,7 @@ const publicRouteTitles: Record<string, string> = {
   '/profile': 'Profilim',
   '/account/settings': 'Hesap ayarları',
   '/notifications': 'Bildirimler',
+  '/friends': 'Arkadaşlarım',
   '/admin': 'Yönetim',
   '/admin/organization': 'Organizasyon profili',
   '/admin/players': 'Oyuncu Yönetimi',
@@ -351,6 +353,7 @@ const AppRoutes: React.FC = () => (
             <Route path="profile/teams/:teamId" element={<MyTeamDetailPage />} />
             <Route path="account/settings" element={<AccountSettingsPage />} />
             <Route path="notifications" element={<NotificationsPage />} />
+            <Route path="friends" element={<FriendsPage />} />
           </Route>
           <Route path="*" element={<PublicNotFound />} />
         </Route>
