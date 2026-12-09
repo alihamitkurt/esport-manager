@@ -89,6 +89,7 @@ import {
   loadLegacyWorkspace,
   saveLegacyWorkspace,
 } from '../repositories/legacyWorkspaceRepository';
+import { saveMyPlayerProfile } from '../repositories/playerTeamRepository';
 import { generateId } from '../utils/id';
 import {
   applyBulkPlayerImport,
@@ -859,6 +860,7 @@ export const EsportsProvider: React.FC<{
       const validationError = validatePlayerAccountProfile(profile);
       if (validationError) throw new Error(validationError);
 
+      await saveMyPlayerProfile(profile);
       const { data, error } = await supabase.auth.updateUser({
         data: {
           ...authUser.user_metadata,
