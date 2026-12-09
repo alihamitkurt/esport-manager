@@ -1,4 +1,4 @@
-project_id = "campus-arena-local"
+project_id = "esport-manager-local"
 
 [api]
 enabled = true
