@@ -67,7 +67,7 @@ function MyTournamentsPage() {
         <LoadingState label="Turnuva geçmişin yükleniyor..." />
       ) : error ? (
         <Card className="p-5">
-          <p role="alert" className="text-sm text-red-300">{error}</p>
+          <p role="alert" className="text-sm text-bozok-primary">{error}</p>
           <Button className="mt-4" variant="secondary" onClick={() => void load()}>Yeniden dene</Button>
         </Card>
       ) : tournaments.length === 0 ? (
@@ -144,7 +144,7 @@ export const AccountProfilePage: React.FC = () => {
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-bozok-primary">Benzersiz oyuncu kodun</p>
             <p className="mt-1 text-xl font-black tracking-wider text-bozok-text">{playerCode || 'Kod hazırlanıyor...'}</p>
             <p className="mt-1 text-xs text-bozok-muted">Takım kaptanları bu kodla seni bulup takım daveti gönderebilir.</p>
-            {playerCodeError && <p role="alert" className="mt-2 text-xs text-red-300">{playerCodeError}</p>}
+            {playerCodeError && <p role="alert" className="mt-2 text-xs text-bozok-primary">{playerCodeError}</p>}
             {copyNotice && <p role="status" className="mt-2 text-xs text-emerald-300">{copyNotice}</p>}
           </div>
           <Button
@@ -345,7 +345,7 @@ export const AccountSettingsPage: React.FC = () => {
               Yeni şifre
               <Input type="password" autoComplete="new-password" minLength={8} value={newPassword} onChange={(event) => setNewPassword(event.target.value)} required />
             </label>
-            {passwordError && <p role="alert" className="text-sm text-red-300">{passwordError}</p>}
+            {passwordError && <p role="alert" className="text-sm text-bozok-primary">{passwordError}</p>}
             {passwordSuccess && <p role="status" className="text-sm text-emerald-300">{passwordSuccess}</p>}
             <Button variant="primary" type="submit">Şifreyi güncelle</Button>
           </form>
@@ -462,7 +462,7 @@ export const AccountSettingsPage: React.FC = () => {
               </div>
             )}
 
-            {error && <p role="alert" className="mt-5 text-sm text-red-300">{error}</p>}
+            {error && <p role="alert" className="mt-5 text-sm text-bozok-primary">{error}</p>}
             {success && <p role="status" className="mt-5 text-sm text-emerald-300">{success}</p>}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-bozok-border pt-5">
               <p className={hintClass}>Hesap: {authUser?.email || 'Doğrulanmış oturum gerekli'}</p>
