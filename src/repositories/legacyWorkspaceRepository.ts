@@ -14,14 +14,15 @@ function getSupabaseClient() {
 }
 
 export async function loadLegacyWorkspace(userId: string): Promise<LegacyWorkspace | null> {
-  const { data, error } = await getSupabaseClient()
-    .from('club_workspaces')
-    .select('*')
-    .eq('user_id', userId)
-    .single();
+  const { data, error } = await getSupabaseClient().rpc('load_my_club_workspace');
+  if (error) throw error;
 
-  if (error && error.code !== 'PGRST116') throw error;
-  return data;
+  const row = Array.isArray(data) ? data[0] : data;
+  if (!row) return null;
+  if (row.user_id !== userId) {
+    throw new Error('Yüklenen kulüp çalışma alanı oturum sahibiyle eşleşmiyor.');
+  }
+  return row as LegacyWorkspace;
 }
 
 export async function createLegacyWorkspace(
@@ -29,30 +30,25 @@ export async function createLegacyWorkspace(
   clubName: string,
   database: EsportsDatabase
 ): Promise<LegacyWorkspace> {
-  const { data, error } = await getSupabaseClient()
-    .from('club_workspaces')
-    .upsert(
-      { user_id: userId, club_name: clubName, data: database },
-      { onConflict: 'user_id' }
-    )
-    .select('*')
-    .single();
-
+  if (!supabase) throw new Error('Supabase yapılandırılmamış.');
+  const { error } = await supabase.rpc('save_my_club_workspace', {
+    p_club_name: clubName,
+    p_data: database,
+  });
   if (error) throw error;
-  return data;
+
+  const created = await loadLegacyWorkspace(userId);
+  if (!created) throw new Error('Kulüp çalışma alanı kaydedildi ancak geri okunamadı.');
+  return created;
 }
 
 export async function saveLegacyWorkspace(
-  userId: string,
+  _userId: string,
   database: EsportsDatabase
 ): Promise<void> {
-  const { error } = await getSupabaseClient().from('club_workspaces').upsert(
-    {
-      user_id: userId,
-      club_name: database.settings.clubName,
-      data: database,
-    },
-    { onConflict: 'user_id' }
-  );
+  const { error } = await getSupabaseClient().rpc('save_my_club_workspace', {
+    p_club_name: database.settings.clubName,
+    p_data: database,
+  });
   if (error) throw error;
 }
