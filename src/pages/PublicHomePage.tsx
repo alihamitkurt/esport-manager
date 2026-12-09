@@ -9,6 +9,16 @@ import { Avatar, Badge, Button, Card, EmptyState } from '../components/ui';
 import { PLATFORM_BRAND } from '../constants/brand';
 import { DEFAULT_SETTINGS } from '../services/storage';
 import { isSupabaseConfigured } from '../lib/supabase';
+
+const publicStatusLabels: Record<string, string> = {
+  draft: 'Taslak',
+  planned: 'Planlandı',
+  registration_open: 'Kayıt açık',
+  registration_closed: 'Kayıt kapalı',
+  ongoing: 'Devam ediyor',
+  completed: 'Tamamlandı',
+  cancelled: 'İptal edildi',
+};
 import { listPublicEvents, type PublicEvent } from '../repositories/publicEventRepository';
 import { listPublicTeams, listPublicTournaments, type PublicTeam, type PublicTournament } from '../repositories/publicCommunityRepository';
 import { listPublicPlayerProfiles, type PublicProfileListItem } from '../repositories/publicProfileRepository';
@@ -207,7 +217,7 @@ export const PublicHomePage: React.FC = () => {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Trophy className="h-5 w-5" /></span>
-                    <Badge>{tournament.status.replaceAll('_', ' ')}</Badge>
+                    <Badge>{publicStatusLabels[tournament.status] || 'Yayımlandı'}</Badge>
                   </div>
                   <h3 className="mt-5 text-lg font-bold text-bozok-text group-hover:text-red-200">{tournament.name}</h3>
                   <p className="mt-1 text-sm text-bozok-muted">{tournament.game_name}</p>
