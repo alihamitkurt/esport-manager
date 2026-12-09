@@ -217,8 +217,9 @@ export const AdminManagementPage: React.FC = () => {
       </section>
 
       <p className="text-xs leading-relaxed text-bozok-muted">
-        Süper Yönetici hesabı bu ekrandan kaldırılamaz. Platform yöneticileri platform yönetim alanlarına,
-        üniversite yöneticileri ise yalnızca atandıkları üniversitenin kapsamına yetkilendirilir.
+        Süper Yönetici hesabı bu ekrandan kaldırılamaz. Platform yöneticileri platform yönetim alanlarına erişir.
+        Üniversite yöneticisi ataması yalnızca seçilen üniversitenin üyelik yetkisini verir; bu hesaba genel /admin
+        paneli açılmaz. Üniversiteye özel yönetim arayüzü ayrı olarak devreye alınacaktır.
       </p>
     </div>
   );
