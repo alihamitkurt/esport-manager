@@ -104,7 +104,7 @@ export const PlayersPage: React.FC = () => {
               setEditingPlayer(null);
               setIsFormOpen(true);
             }}
-            className="inline-flex items-center gap-2 rounded-lg bg-rose-800 px-4 py-2 text-sm font-medium text-white hover:bg-rose-700"
+            className="inline-flex items-center gap-2 rounded-lg bg-bozok-primary text-[#11100b] px-4 py-2 text-sm font-medium text-white hover:bg-bozok-primary/10"
           >
             <Plus className="h-4 w-4" />
             Yeni Oyuncu Ekle
@@ -121,7 +121,7 @@ export const PlayersPage: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Oyuncu adı, gerçek ad, Discord, Riot ID, Optimi ID, FACEIT ara..."
-            className="w-full rounded-lg border border-zinc-700 bg-[#0c0e13] py-2 pr-3 pl-9 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+            className="w-full rounded-lg border border-zinc-700 bg-[#0c0e13] py-2 pr-3 pl-9 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
           />
         </div>
 
@@ -130,7 +130,7 @@ export const PlayersPage: React.FC = () => {
             aria-label="Oyuna göre filtrele"
             value={gameFilter}
             onChange={(e) => setGameFilter(e.target.value)}
-            className="w-full rounded-lg border border-zinc-700 bg-[#0c0e13] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+            className="w-full rounded-lg border border-zinc-700 bg-[#0c0e13] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
           >
             <option value="all">Tüm Oyunlar ({db.players.length})</option>
             {db.games.map((g) => (
@@ -146,7 +146,7 @@ export const PlayersPage: React.FC = () => {
             aria-label="Duruma göre filtrele"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | PlayerStatus)}
-            className="w-full rounded-lg border border-zinc-700 bg-[#0c0e13] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+            className="w-full rounded-lg border border-zinc-700 bg-[#0c0e13] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
           >
             <option value="all">Tüm Durumlar ({db.players.length})</option>
             <option value="active">
@@ -162,10 +162,10 @@ export const PlayersPage: React.FC = () => {
       {selectedGame && (
         <div
           data-testid="selected-game-player-count"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-900/50 bg-rose-950/20 px-4 py-2.5 text-sm"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-bozok-primary/35 bg-bozok-primary/10 px-4 py-2.5 text-sm"
         >
           <div className="flex items-center gap-2 font-semibold text-zinc-100">
-            <Gamepad2 className="h-4 w-4 text-rose-400" />
+            <Gamepad2 className="h-4 w-4 text-bozok-primary" />
             <span>
               {selectedGame.name.toLocaleUpperCase('tr-TR')} — {selectedGameTotalCount} Oyuncu
             </span>
@@ -207,7 +207,7 @@ export const PlayersPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setViewingPlayer(player)}
-                        className="truncate text-base font-semibold text-zinc-100 hover:text-rose-300"
+                        className="truncate text-base font-semibold text-zinc-100 hover:text-bozok-primary"
                       >
                         {player.nickname}
                       </button>
@@ -242,7 +242,7 @@ export const PlayersPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setDeletingPlayer(player)}
-                      className="rounded-lg p-1.5 text-zinc-400 hover:bg-rose-950/60 hover:text-rose-400"
+                      className="rounded-lg p-1.5 text-zinc-400 hover:bg-bozok-primary/10 hover:text-bozok-primary"
                       title="Sil"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -261,7 +261,7 @@ export const PlayersPage: React.FC = () => {
                         className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-800/80 bg-[#0e1016] px-3 py-1.5 text-xs"
                       >
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-semibold text-rose-300">
+                          <span className="font-semibold text-bozok-primary">
                             {gp.gameNameSnapshot}
                           </span>
                           {gp.inGameName && (
@@ -297,7 +297,7 @@ export const PlayersPage: React.FC = () => {
                         className="inline-flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-900/90 px-2 py-0.5 text-[11px] text-zinc-300"
                         title={cf.note || cf.title}
                       >
-                        <Tag className="h-3 w-3 text-rose-400" />
+                        <Tag className="h-3 w-3 text-bozok-primary" />
                         <span className="text-zinc-400">{cf.title}:</span>
                         <span className="font-mono text-zinc-100">{cf.value}</span>
                       </span>
