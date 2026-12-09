@@ -461,8 +461,8 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
           isCaptain
             ? 'border-accent-700/60 bg-accent-tint-20'
             : 'border-zinc-800 bg-[#0d0f14] hover:border-zinc-700'
-        } ${showInsertBefore ? 'border-t-2 border-t-rose-500' : ''} ${
-          showInsertAfter ? 'border-b-2 border-b-rose-500' : ''
+        } ${showInsertBefore ? 'border-t-2 border-bozok-primary/60' : ''} ${
+          showInsertAfter ? 'border-b-2 border-bozok-primary/60' : ''
         }`}
       >
         <div className="flex min-w-0 items-center gap-2">
@@ -473,7 +473,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
           <button
             type="button"
             onClick={() => openPlayerInfo(playerId)}
-            className="min-w-0 flex-1 truncate text-left font-medium text-zinc-100 hover:text-rose-300"
+            className="min-w-0 flex-1 truncate text-left font-medium text-zinc-100 hover:text-bozok-primary"
           >
             {nickname}
           </button>
@@ -537,7 +537,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                 handleAssignPlayerToTeam(tournament.id, e.target.value, playerId, role);
               }
             }}
-            className="min-w-0 rounded border border-zinc-800 bg-zinc-900 px-1 py-1 text-[10px] text-zinc-300 focus:border-rose-700 focus:outline-none disabled:cursor-not-allowed disabled:opacity-40"
+            className="min-w-0 rounded border border-zinc-800 bg-zinc-900 px-1 py-1 text-[10px] text-zinc-300 focus:border-bozok-primary focus:outline-none disabled:cursor-not-allowed disabled:opacity-40"
             title="Başka takıma taşı"
           >
             <option value="">Taşı</option>
@@ -551,7 +551,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
           <button
             type="button"
             onClick={() => handleRemovePlayerFromTeam(tournament.id, team.id, playerId)}
-            className="inline-flex min-w-0 items-center justify-center gap-1 rounded px-1 py-1 text-[10px] text-zinc-500 hover:bg-rose-950/60 hover:text-rose-400"
+            className="inline-flex min-w-0 items-center justify-center gap-1 rounded px-1 py-1 text-[10px] text-zinc-500 hover:bg-bozok-primary/10 hover:text-bozok-primary"
             title="Takımdan Çıkar (Havuza Döndür)"
           >
             <UserMinus className="h-3 w-3 shrink-0" />
@@ -568,7 +568,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-[#13151c] p-4">
         <div>
           <h3 className="flex items-center gap-2 text-base font-semibold text-zinc-100">
-            <Shield className="h-4 w-4 text-rose-400" />
+            <Shield className="h-4 w-4 text-bozok-primary" />
             Manuel Takım Yönetimi ({tournament.teams.length} Takım)
           </h3>
           <p className="text-xs text-zinc-400">
@@ -585,7 +585,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
               setRandomError(null);
             }}
             disabled={tournament.participants.length === 0}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-700/70 bg-rose-950/30 px-3.5 py-2 text-xs font-medium text-rose-200 hover:bg-rose-900/40 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 px-3.5 py-2 text-xs font-medium text-bozok-primary hover:bg-bozok-primary/10 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Shuffle className="h-3.5 w-3.5" />
             Rastgele Dağıt
@@ -612,7 +612,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
           <button
             type="button"
             onClick={() => setShowCreateForm((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-rose-800 px-3.5 py-2 text-xs font-medium text-white hover:bg-rose-700"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-bozok-primary text-[#11100b] px-3.5 py-2 text-xs font-medium text-white hover:bg-bozok-primary/10"
           >
             <Plus className="h-3.5 w-3.5" />
             Yeni Takım Oluştur
@@ -662,7 +662,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                     setRandomPreview(null);
                     setRandomError(null);
                   }}
-                  className="mt-1 w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                 >
                   <option value="random">Tam Rastgele</option>
                   <option value="snake">Puana Göre Dengeli (Snake Draft)</option>
@@ -678,7 +678,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                     setDefaultDraftScore(e.target.value);
                     setRandomPreview(null);
                   }}
-                  className="mt-1 w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                 />
               </label>
             </div>
@@ -702,7 +702,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                     setRandomTeamCount(Number(e.target.value));
                     setRandomPreview(null);
                   }}
-                  className="mt-1 w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                 />
               </label>
               <label className="text-xs font-medium text-zinc-300">
@@ -715,7 +715,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                     setRandomStarterCount(Number(e.target.value));
                     setRandomPreview(null);
                   }}
-                  className="mt-1 w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                 />
               </label>
               <label className="text-xs font-medium text-zinc-300">
@@ -728,13 +728,13 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                     setRandomSubstituteCount(Number(e.target.value));
                     setRandomPreview(null);
                   }}
-                  className="mt-1 w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                 />
               </label>
             </div>
 
             {randomError && (
-              <div role="alert" className="mt-3 rounded-lg border border-rose-800 bg-rose-950/40 p-3 text-xs text-rose-200">
+              <div role="alert" className="mt-3 rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 p-3 text-xs text-bozok-primary">
                 {randomError}
               </div>
             )}
@@ -755,7 +755,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                           <div className="mb-3 grid grid-cols-3 gap-2 rounded-lg border border-zinc-800 bg-[#101218] p-2 text-center">
                             <div>
                               <div className="text-[10px] text-zinc-500">Toplam Puan</div>
-                              <div className="mt-0.5 text-sm font-semibold text-rose-300">
+                              <div className="mt-0.5 text-sm font-semibold text-bozok-primary">
                                 {summary.total.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}
                               </div>
                             </div>
@@ -784,7 +784,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                               ) || null
                             )
                           }
-                          className="mt-1 w-full rounded border border-zinc-700 bg-[#0d0f14] px-2.5 py-1.5 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                          className="mt-1 w-full rounded border border-zinc-700 bg-[#0d0f14] px-2.5 py-1.5 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                           maxLength={60}
                         />
                       </label>
@@ -833,7 +833,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                 <button
                   type="button"
                   onClick={generateRandomPreview}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-rose-800 px-3.5 py-2 text-xs font-medium text-white hover:bg-rose-700"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-bozok-primary text-[#11100b] px-3.5 py-2 text-xs font-medium text-white hover:bg-bozok-primary/10"
                 >
                   <Shuffle className="h-3.5 w-3.5" />
                   Önizleme Oluştur
@@ -843,7 +843,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                   type="button"
                   onClick={confirmRandomDistribution}
                   disabled={randomPreview.some((team) => !team.name.trim())}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-rose-800 px-3.5 py-2 text-xs font-medium text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-bozok-primary text-[#11100b] px-3.5 py-2 text-xs font-medium text-white hover:bg-bozok-primary/10 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <Users className="h-3.5 w-3.5" />
                   Dağılımı Onayla ve Kaydet
@@ -858,20 +858,20 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
       {showCreateForm && (
         <form
           onSubmit={handleCreateSubmit}
-          className="rounded-xl border border-rose-900/60 bg-[#14161e] p-4"
+          className="rounded-xl border border-bozok-primary/35 bg-[#14161e] p-4"
         >
           <div className="mb-3 text-sm font-semibold text-zinc-100">Yeni Takım Bilgileri</div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div>
               <label className="mb-1 block text-xs font-medium text-zinc-300">
-                Takım Adı <span className="text-rose-400">*</span>
+                Takım Adı <span className="text-bozok-primary">*</span>
               </label>
               <input
                 type="text"
                 value={newTeamName}
                 onChange={(e) => setNewTeamName(e.target.value)}
                 placeholder="Örn: NOVA"
-                className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                 required
                 autoFocus
               />
@@ -885,7 +885,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                 value={newTeamDesc}
                 onChange={(e) => setNewTeamDesc(e.target.value)}
                 placeholder="Takım hakkında kısa not veya slogan..."
-                className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
               />
             </div>
           </div>
@@ -899,7 +899,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-rose-800 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-rose-700"
+              className="rounded-lg bg-bozok-primary text-[#11100b] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-bozok-primary/10"
             >
               Takımı Oluştur
             </button>
@@ -919,14 +919,14 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
           onDrop={onDropOnUnassignedPool}
           className={`rounded-xl border bg-[#13151c] p-4 transition-colors lg:col-span-4 xl:col-span-3 ${
             dragOverTarget === 'unassigned_pool'
-              ? 'border-rose-600 bg-rose-950/15'
+              ? 'border-bozok-primary/35 bg-bozok-primary/10'
               : 'border-zinc-800'
           }`}
         >
           <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
             <div>
               <h4 className="flex items-center gap-1.5 text-sm font-semibold text-zinc-100">
-                <Users className="h-4 w-4 text-rose-400" />
+                <Users className="h-4 w-4 text-bozok-primary" />
                 Katılımcı Havuzu ({unassignedParticipants.length})
               </h4>
               <p className="text-[11px] text-zinc-400">
@@ -942,7 +942,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
               value={poolSearch}
               onChange={(e) => setPoolSearch(e.target.value)}
               placeholder="Havuzda ara..."
-              className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] py-1.5 pr-2.5 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] py-1.5 pr-2.5 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
             />
           </div>
 
@@ -970,7 +970,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                         <button
                           type="button"
                           onClick={() => openPlayerInfo(part.playerId)}
-                          className="truncate font-semibold text-zinc-100 hover:text-rose-300"
+                          className="truncate font-semibold text-zinc-100 hover:text-bozok-primary"
                         >
                           {s.nickname}
                         </button>
@@ -1006,7 +1006,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                               r as TeamRoleType
                             );
                           }}
-                          className="w-full rounded border border-zinc-800 bg-zinc-900 px-2 py-1 text-[11px] text-zinc-300 focus:border-rose-700 focus:outline-none"
+                          className="w-full rounded border border-zinc-800 bg-zinc-900 px-2 py-1 text-[11px] text-zinc-300 focus:border-bozok-primary focus:outline-none"
                         >
                           <option value="">Takıma ekle...</option>
                           {tournament.teams.map((tm) => (
@@ -1043,7 +1043,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
               <button
                 type="button"
                 onClick={() => setShowCreateForm(true)}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-rose-800 px-4 py-2 text-sm font-medium text-white hover:bg-rose-700"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-bozok-primary text-[#11100b] px-4 py-2 text-sm font-medium text-white hover:bg-bozok-primary/10"
               >
                 <Plus className="h-4 w-4" />
                 İlk Takımı Oluştur
@@ -1068,7 +1068,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                     <div className="flex items-start justify-between gap-3 border-b border-zinc-800 pb-3">
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-bold tracking-wider text-rose-400 uppercase">
+                          <span className="text-[11px] font-bold tracking-wider text-bozok-primary uppercase">
                             TAKIM:
                           </span>
                           <h4 className="truncate text-base font-bold text-zinc-100">
@@ -1128,7 +1128,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                           }
                           className={`rounded-lg p-1.5 ${
                             team.notes.trim() || notesOpen
-                              ? 'text-rose-300 hover:bg-rose-950/50'
+                              ? 'text-bozok-primary hover:bg-bozok-primary/10'
                               : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100'
                           }`}
                           title="Takım Notları"
@@ -1150,7 +1150,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                         <button
                           type="button"
                           onClick={() => setDeletingTeam(team)}
-                          className="rounded-lg p-1.5 text-zinc-400 hover:bg-rose-950/60 hover:text-rose-400"
+                          className="rounded-lg p-1.5 text-zinc-400 hover:bg-bozok-primary/10 hover:text-bozok-primary"
                           title="Takımı Sil"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -1169,7 +1169,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                       onDrop={(e) => onDropOnTeamZone(e, team.id, 'starter')}
                       className={`mt-3 rounded-lg border p-2.5 transition-colors ${
                         dragOverTarget === starterZoneKey
-                          ? 'border-rose-600 bg-rose-950/20'
+                          ? 'border-bozok-primary/35 bg-bozok-primary/10'
                           : 'border-zinc-800/80 bg-[#101218]'
                       }`}
                     >
@@ -1186,9 +1186,9 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                             );
                             setPickerSearch('');
                           }}
-                          className="inline-flex items-center gap-1 rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-[11px] text-zinc-200 hover:border-rose-700"
+                          className="inline-flex items-center gap-1 rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-[11px] text-zinc-200 hover:border-bozok-primary/35"
                         >
-                          <UserPlus className="h-3 w-3 text-rose-400" />
+                          <UserPlus className="h-3 w-3 text-bozok-primary" />
                           As Ekle
                         </button>
                       </div>
@@ -1217,7 +1217,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                       onDrop={(e) => onDropOnTeamZone(e, team.id, 'substitute')}
                       className={`mt-3 rounded-lg border p-2.5 transition-colors ${
                         dragOverTarget === subZoneKey
-                          ? 'border-rose-600 bg-rose-950/20'
+                          ? 'border-bozok-primary/35 bg-bozok-primary/10'
                           : 'border-zinc-800/80 bg-[#101218]'
                       }`}
                     >
@@ -1234,9 +1234,9 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                             );
                             setPickerSearch('');
                           }}
-                          className="inline-flex items-center gap-1 rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-[11px] text-zinc-200 hover:border-rose-700"
+                          className="inline-flex items-center gap-1 rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-[11px] text-zinc-200 hover:border-bozok-primary/35"
                         >
-                          <UserPlus className="h-3 w-3 text-rose-400" />
+                          <UserPlus className="h-3 w-3 text-bozok-primary" />
                           Yedek Ekle
                         </button>
                       </div>
@@ -1267,7 +1267,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                             handleUpdateTeamNotes(tournament.id, team.id, e.target.value)
                           }
                           placeholder="Takım özel notları, iletişim, strateji vb."
-                          className="w-full rounded border border-zinc-800 bg-[#090b0f] p-2 text-xs text-zinc-100 placeholder:text-zinc-600 focus:border-rose-700 focus:outline-none"
+                          className="w-full rounded border border-zinc-800 bg-[#090b0f] p-2 text-xs text-zinc-100 placeholder:text-zinc-600 focus:border-bozok-primary focus:outline-none"
                         />
                       </div>
                     )}
@@ -1311,7 +1311,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                 onClick={() => setPickerSource('unassigned')}
                 className={`flex-1 rounded-lg border px-3 py-1.5 text-xs font-medium ${
                   pickerSource === 'unassigned'
-                    ? 'border-rose-700 bg-rose-950/60 text-rose-100'
+                    ? 'border-bozok-primary/35 bg-bozok-primary/10 text-bozok-primary'
                     : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200'
                 }`}
               >
@@ -1322,7 +1322,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                 onClick={() => setPickerSource('central')}
                 className={`flex-1 rounded-lg border px-3 py-1.5 text-xs font-medium ${
                   pickerSource === 'central'
-                    ? 'border-rose-700 bg-rose-950/60 text-rose-100'
+                    ? 'border-bozok-primary/35 bg-bozok-primary/10 text-bozok-primary'
                     : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200'
                 }`}
               >
@@ -1337,7 +1337,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                 value={pickerSearch}
                 onChange={(e) => setPickerSearch(e.target.value)}
                 placeholder="Oyuncu adı, oyun içi ID, rank veya rol ara..."
-                className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] py-2 pr-8 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] py-2 pr-8 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
                 autoFocus
               />
               {pickerSearch && (
@@ -1358,7 +1358,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                   type="checkbox"
                   checked={pickerOnlyGame}
                   onChange={(e) => setPickerOnlyGame(e.target.checked)}
-                  className="accent-rose-700"
+                  className="accent-bozok-primary"
                 />
                 Sadece {tournament.gameSnapshot.name} profili olanları göster
               </label>
@@ -1382,13 +1382,13 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                         pickerTarget.role
                       );
                     }}
-                    className="flex w-full items-center justify-between gap-2 rounded-lg border border-zinc-800 bg-[#0e1015] px-3 py-2 text-left text-xs hover:border-rose-700 hover:bg-rose-950/20"
+                    className="flex w-full items-center justify-between gap-2 rounded-lg border border-zinc-800 bg-[#0e1015] px-3 py-2 text-left text-xs hover:border-bozok-primary/35 hover:bg-bozok-primary/10"
                   >
                     <div>
                       <div className="font-semibold text-zinc-100">{item.nickname}</div>
                       <div className="text-[11px] text-zinc-400">{item.subtitle}</div>
                     </div>
-                    <span className="rounded bg-rose-900/50 px-2 py-0.5 text-[11px] font-medium text-rose-200">
+                    <span className="rounded bg-bozok-primary/10 px-2 py-0.5 text-[11px] font-medium text-bozok-primary">
                       + Ekle
                     </span>
                   </button>
@@ -1417,7 +1417,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                   type="text"
                   value={editTeamName}
                   onChange={(e) => setEditTeamName(e.target.value)}
-                  className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                   required
                 />
               </div>
@@ -1429,7 +1429,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                   type="text"
                   value={editTeamDesc}
                   onChange={(e) => setEditTeamDesc(e.target.value)}
-                  className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-2">
@@ -1442,7 +1442,7 @@ export const TournamentTeamsTab: React.FC<TournamentTeamsTabProps> = ({ tourname
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-rose-800 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-rose-700"
+                  className="rounded-lg bg-bozok-primary text-[#11100b] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-bozok-primary/10"
                 >
                   Kaydet
                 </button>
