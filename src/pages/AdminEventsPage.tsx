@@ -220,7 +220,7 @@ export const AdminEventsPage: React.FC = () => {
         </div>
       </header>
 
-      {error && <div role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">{error}</div>}
+      {error && <div role="alert" className="rounded-xl border border-bozok-primary/35 bg-bozok-primary/10 px-4 py-3 text-sm text-bozok-primary">{error}</div>}
       {notice && <div role="status" className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">{notice}</div>}
 
       {formOpen && (
@@ -332,7 +332,7 @@ export const AdminEventsPage: React.FC = () => {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`rounded-full px-2 py-1 text-[11px] font-bold ${event.status === 'published' ? 'bg-emerald-500/10 text-emerald-300' : event.status === 'cancelled' ? 'bg-red-500/10 text-red-300' : 'bg-amber-500/10 text-amber-200'}`}>{statusLabels[event.status]}</span>
+                      <span className={`rounded-full px-2 py-1 text-[11px] font-bold ${event.status === 'published' ? 'bg-emerald-500/10 text-emerald-300' : event.status === 'cancelled' ? 'bg-bozok-primary/10 text-bozok-primary' : 'bg-amber-500/10 text-amber-200'}`}>{statusLabels[event.status]}</span>
                       <span className="rounded-full bg-bozok-secondary px-2 py-1 text-[11px] font-semibold text-bozok-muted">{event.visibility === 'public' ? 'Herkese açık' : 'Özel'}</span>
                     </div>
                     <h3 className="mt-3 text-lg font-bold text-bozok-text">{event.title}</h3>
@@ -342,7 +342,7 @@ export const AdminEventsPage: React.FC = () => {
                     <button type="button" onClick={() => beginEdit(event)} disabled={saving} aria-label={`${event.title} etkinliğini düzenle`}
                       className="rounded-lg border border-bozok-border p-2 text-bozok-muted hover:bg-bozok-secondary hover:text-bozok-text"><Edit3 className="h-4 w-4" /></button>
                     <button type="button" onClick={() => void archive(event)} disabled={saving} aria-label={`${event.title} etkinliğini arşivle`}
-                      className="rounded-lg border border-bozok-border p-2 text-bozok-muted hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300"><Archive className="h-4 w-4" /></button>
+                      className="rounded-lg border border-bozok-border p-2 text-bozok-muted hover:border-bozok-primary/35 hover:bg-bozok-primary/10 hover:text-bozok-primary"><Archive className="h-4 w-4" /></button>
                   </div>
                 </div>
                 {event.description && <p className="mt-3 line-clamp-3 text-sm leading-6 text-bozok-muted">{event.description}</p>}
