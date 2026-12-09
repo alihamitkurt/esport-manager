@@ -459,3 +459,87 @@ export const PublicTournamentDetailPage: React.FC = () => {
     </div>
   );
 };
+
+export const PublicLeaderboardPage: React.FC = () => {
+  const { db } = useEsports();
+  const standings = db.tournaments
+    .filter(
+      (tournament) =>
+        tournament.category === 'internal' && isPublicTournamentListItem(tournament)
+    )
+    .map((tournament) => ({
+      tournament,
+      rows: calculateStandings(tournament, db.settings).filter((row) => row.played > 0),
+    }))
+    .filter((entry) => entry.rows.length > 0);
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <PageHeading eyebrow="Rekabet tablosu" title="Sıralamalar" description="Tamamlanan turnuva maçlarına göre hesaplanan takım puan tabloları." />
+      {standings.length ? (
+        <div className="space-y-8">
+          {standings.map(({ tournament, rows }) => (
+            <Card key={tournament.id} className="overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-bozok-border p-5">
+                <div>
+                  <h2 className="font-bold text-bozok-text">{tournament.name}</h2>
+                  <p className="mt-1 text-xs text-bozok-muted">{tournament.gameSnapshot.name} · {formatDisplayDate(tournament.date)}</p>
+                </div>
+                <Link to={`/tournaments/${tournament.id}`} className="inline-flex items-center gap-1 text-sm font-semibold text-bozok-muted hover:text-bozok-text">
+                  Turnuva <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+              <DataTable
+                caption={`${tournament.name} takım sıralaması`}
+                rows={rows}
+                rowKey={(row) => row.teamId}
+                columns={[
+                  { id: 'rank', header: '#', render: (row) => <span className="font-mono text-bozok-muted">{rows.indexOf(row) + 1}</span> },
+                  { id: 'team', header: 'Takım', render: (row) => <span className="font-bold">{row.teamName}</span> },
+                  { id: 'played', header: 'O', render: (row) => row.played },
+                  { id: 'record', header: 'G / B / M', render: (row) => `${row.wins} / ${row.draws} / ${row.losses}` },
+                  { id: 'difference', header: 'Av', render: (row) => row.scoreDiff },
+                  { id: 'points', header: 'Puan', render: (row) => <Badge tone="red">{row.points}</Badge> },
+                ]}
+              />
+            </Card>
+          ))}
+        </div>
+      ) : (
+        <NoPublicData title="Henüz sıralama oluşturulmadı" description="Tamamlanmış maç sonuçları girildiğinde gerçek turnuva puan tabloları burada gösterilecek." />
+      )}
+    </div>
+  );
+};
+
+export const PublicEventsPage: React.FC = () => (
+  <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <PageHeading eyebrow="Topluluk takvimi" title="Etkinlikler" description="Katılımcı organizasyonların kampüs buluşmaları ve e-spor etkinlikleri." />
+    <NoPublicData title="Henüz etkinlik duyurusu yok" description="Etkinlik sistemi henüz yayında değil. Yeni etkinlikler duyurulduğunda bu sayfada listelenecek." />
+  </div>
+);
+
+export const PublicNewsPage: React.FC = () => (
+  <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <PageHeading eyebrow="Topluluk haberleri" title="Haberler ve duyurular" description="Katılımcı topluluklardan güncel haberler." />
+    <NoPublicData title="Henüz haber yayınlanmadı" description="Haber ve duyuru yönetimi henüz mevcut değil. İçerikler yayımlanmaya başladığında burada görünecek." />
+  </div>
+);
+
+export const PublicAboutPage: React.FC = () => (
+  <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <PageHeading eyebrow="Hakkımızda" title={PLATFORM_BRAND.name} description={PLATFORM_BRAND.description} />
+    <Card className="max-w-3xl p-6 sm:p-9">
+      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Users className="h-6 w-6" /></div>
+      <h2 className="mt-5 text-xl font-black text-bozok-text">Birlikte oynuyor, birlikte gelişiyoruz.</h2>
+      <p className="mt-3 text-sm leading-7 text-bozok-muted">
+        {PLATFORM_BRAND.name}, üniversitelerin ve e-spor topluluklarının oyuncu
+        profillerini, takımlarını, turnuvalarını ve etkinliklerini bir araya
+        getirmeyi amaçlayan bağımsız bir platformdur.
+      </p>
+      <Link to="/tournaments" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-bozok-text hover:text-bozok-primary">
+        Turnuvaları keşfet <ArrowRight className="h-4 w-4" />
+      </Link>
+    </Card>
+  </div>
+);
