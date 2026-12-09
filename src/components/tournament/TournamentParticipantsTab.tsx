@@ -133,7 +133,7 @@ export const TournamentParticipantsTab: React.FC<TournamentParticipantsTabProps>
         <div className="flex items-center justify-between gap-2 border-b border-zinc-800 pb-3">
           <div>
             <h3 className="flex items-center gap-2 text-sm font-semibold text-zinc-100">
-              <UserPlus className="h-4 w-4 text-rose-400" />
+              <UserPlus className="h-4 w-4 text-bozok-primary" />
               Merkezi Havuzdan Oyuncu Ekle
             </h3>
             <p className="text-xs text-zinc-400">
@@ -144,7 +144,7 @@ export const TournamentParticipantsTab: React.FC<TournamentParticipantsTabProps>
             type="button"
             onClick={handleBulkAdd}
             disabled={selectedPoolIds.length === 0}
-            className="rounded-lg bg-rose-800 px-3 py-1.5 text-xs font-medium text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-lg bg-bozok-primary text-[#11100b] px-3 py-1.5 text-xs font-medium text-white hover:bg-bozok-primary/10 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Seçilenleri Ekle ({selectedPoolIds.length})
           </button>
@@ -158,7 +158,7 @@ export const TournamentParticipantsTab: React.FC<TournamentParticipantsTabProps>
               value={poolSearch}
               onChange={(e) => setPoolSearch(e.target.value)}
               placeholder="Havuzda ara (isim, ID, rank, özel alan)..."
-              className="w-full rounded-lg border border-zinc-700 bg-[#0c0e13] py-2 pr-3 pl-9 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-700 bg-[#0c0e13] py-2 pr-3 pl-9 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
             />
           </div>
 
@@ -168,9 +168,9 @@ export const TournamentParticipantsTab: React.FC<TournamentParticipantsTabProps>
                 type="checkbox"
                 checked={onlyMatchingGame}
                 onChange={(e) => setOnlyMatchingGame(e.target.checked)}
-                className="accent-rose-700"
+                className="accent-bozok-primary"
               />
-              <Filter className="h-3 w-3 text-rose-400" />
+              <Filter className="h-3 w-3 text-bozok-primary" />
               Sadece {tournament.gameSnapshot.name} profili olanlar
             </label>
 
@@ -179,7 +179,7 @@ export const TournamentParticipantsTab: React.FC<TournamentParticipantsTabProps>
                 type="checkbox"
                 checked={onlyActivePlayers}
                 onChange={(e) => setOnlyActivePlayers(e.target.checked)}
-                className="accent-rose-700"
+                className="accent-bozok-primary"
               />
               Sadece Aktifler
             </label>
@@ -193,7 +193,7 @@ export const TournamentParticipantsTab: React.FC<TournamentParticipantsTabProps>
                 className="inline-flex items-center gap-1.5 hover:text-zinc-200"
               >
                 {selectablePoolIds.every((id) => selectedPoolIds.includes(id)) ? (
-                  <CheckSquare className="h-3.5 w-3.5 text-rose-400" />
+                  <CheckSquare className="h-3.5 w-3.5 text-bozok-primary" />
                 ) : (
                   <Square className="h-3.5 w-3.5" />
                 )}
@@ -224,7 +224,7 @@ export const TournamentParticipantsTab: React.FC<TournamentParticipantsTabProps>
                     alreadyAdded
                       ? 'cursor-default border-zinc-800/60 bg-[#0d0f14] opacity-60'
                       : isSelected
-                        ? 'cursor-pointer border-rose-700 bg-rose-950/30'
+                        ? 'cursor-pointer border-bozok-primary/35 bg-bozok-primary/10'
                         : 'cursor-pointer border-zinc-800 bg-[#0f1117] hover:border-zinc-700'
                   }`}
                 >
@@ -232,7 +232,7 @@ export const TournamentParticipantsTab: React.FC<TournamentParticipantsTabProps>
                     {alreadyAdded ? (
                       <UserCheck className="h-4 w-4 shrink-0 text-emerald-400" />
                     ) : isSelected ? (
-                      <CheckSquare className="h-4 w-4 shrink-0 text-rose-400" />
+                      <CheckSquare className="h-4 w-4 shrink-0 text-bozok-primary" />
                     ) : (
                       <Square className="h-4 w-4 shrink-0 text-zinc-500" />
                     )}
@@ -264,7 +264,7 @@ export const TournamentParticipantsTab: React.FC<TournamentParticipantsTabProps>
                         e.stopPropagation();
                         handleAddParticipants(tournament.id, [player.id]);
                       }}
-                      className="shrink-0 rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-[11px] text-zinc-200 hover:border-rose-700 hover:text-white"
+                      className="shrink-0 rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-[11px] text-zinc-200 hover:border-bozok-primary/35 hover:text-white"
                     >
                       Ekle
                     </button>
@@ -281,7 +281,7 @@ export const TournamentParticipantsTab: React.FC<TournamentParticipantsTabProps>
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-3">
           <div>
             <h3 className="flex items-center gap-2 text-sm font-semibold text-zinc-100">
-              <Users className="h-4 w-4 text-rose-400" />
+              <Users className="h-4 w-4 text-bozok-primary" />
               Turnuva Katılımcıları ({tournament.participants.length})
             </h3>
             <p className="text-xs text-zinc-400">
@@ -296,7 +296,7 @@ export const TournamentParticipantsTab: React.FC<TournamentParticipantsTabProps>
               value={participantSearch}
               onChange={(e) => setParticipantSearch(e.target.value)}
               placeholder="Katılımcılarda ara..."
-              className="w-full rounded-lg border border-zinc-700 bg-[#0c0e13] py-1.5 pr-3 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-700 bg-[#0c0e13] py-1.5 pr-3 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
             />
           </div>
         </div>
@@ -329,12 +329,12 @@ export const TournamentParticipantsTab: React.FC<TournamentParticipantsTabProps>
                         onClick={() =>
                           setViewingDetail({ player: livePlayer, participant: part })
                         }
-                        className="font-semibold text-zinc-100 hover:text-rose-300"
+                        className="font-semibold text-zinc-100 hover:text-bozok-primary"
                       >
                         {snap.nickname}
                       </button>
                       {assigned ? (
-                        <span className="rounded border border-rose-900/60 bg-rose-950/50 px-2 py-0.5 text-[11px] font-medium text-rose-200">
+                        <span className="rounded border border-bozok-primary/35 bg-bozok-primary/10 px-2 py-0.5 text-[11px] font-medium text-bozok-primary">
                           {assigned.team.name} ({assigned.role === 'starter' ? 'As' : 'Yedek'})
                         </span>
                       ) : (
@@ -382,7 +382,7 @@ export const TournamentParticipantsTab: React.FC<TournamentParticipantsTabProps>
                             key={cf.id}
                             className="inline-flex items-center gap-1 rounded bg-zinc-900 px-1.5 py-0.5 text-[10px] text-zinc-300"
                           >
-                            <Tag className="h-2.5 w-2.5 text-rose-400" />
+                            <Tag className="h-2.5 w-2.5 text-bozok-primary" />
                             {cf.title}: <span className="font-mono">{cf.value}</span>
                           </span>
                         ))}
@@ -404,7 +404,7 @@ export const TournamentParticipantsTab: React.FC<TournamentParticipantsTabProps>
                     <button
                       type="button"
                       onClick={() => setRemovingParticipant(part)}
-                      className="rounded-lg p-1.5 text-zinc-400 hover:bg-rose-950/60 hover:text-rose-400"
+                      className="rounded-lg p-1.5 text-zinc-400 hover:bg-bozok-primary/10 hover:text-bozok-primary"
                       title="Turnuvadan Çıkar"
                     >
                       <Trash2 className="h-4 w-4" />
