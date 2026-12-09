@@ -1,9 +1,7 @@
 # Supabase database setup
 
-This directory contains the first relational schema migrations for esport-manager.
-The ordered migrations in this directory (0001–0014 and 0016–0017) were applied to the connected Supabase project `opnxoophwpgfjvubllka` on 2026-12-09 and verified in its migration history. A separate owner-specific bootstrap operation, recorded in Supabase as `0015_bootstrap_project_owner_super_admin`, granted the sole existing Auth account both the legacy `app_metadata.role = admin` claim and the `platform_roles.super_admin` role. Its user identifier is deliberately not committed to this repository. The local Supabase test suite has not yet been run. Do not treat the repository's
-`schema.sql` as a migration runner; the ordered files in `migrations/` are the
-proposed source of truth for a new application schema.
+This directory contains the version-controlled database migrations for esport-manager.
+Migrations 0001–0014 and 0016–0028 were applied to the connected Supabase project `opnxoophwpgfjvubllka` on 2026-12-09 and verified in its migration history. The owner-specific bootstrap operation `0015_bootstrap_project_owner_super_admin` was recorded separately in Supabase and is intentionally not committed: it granted the existing project owner the legacy `app_metadata.role = admin` claim and `platform_roles.super_admin`. No user identifier or secret is stored in this repository. The local Supabase test suite has not yet been run. Do not treat the repository's `schema.sql` as a migration runner; the ordered files in `migrations/` are the source of truth for new environments.
 
 The connected Supabase project was inspected before deployment. The migrations created the schema and policies only; no game, university, team, tournament, or demo seed records were inserted. The separate owner bootstrap updated only the sole existing Auth account's server-managed `app_metadata.role` and added its `platform_roles.super_admin` row; no password, email, or profile data was changed.
 
@@ -17,12 +15,16 @@ existing workspace state and authorization behavior. Migration
 by that code and retains the current `app_metadata.role = 'admin'` workspace
 policy. It does not change `data` JSONB.
 
-The new `platform_roles` table is a separate authorization source. The current
-React application does not yet read it, and the legacy workspace policy does
-not automatically recognize `platform_roles.role = 'super_admin'`. Existing
-admins must retain their current server-managed `app_metadata.role = 'admin'`
-claim until an application release deliberately migrates the workspace access
-path. No `app_metadata` or Auth account is changed by these migrations.
+The `platform_roles` table is the authoritative source for platform-wide role
+management. The React administration layout checks
+`public.is_platform_super_admin()` before showing the administrator-management
+navigation, and the `manage-admins` Edge Function independently verifies the
+caller's `super_admin` row before granting or revoking roles. Platform Admin
+grants also maintain the legacy server-managed `app_metadata.role = 'admin'`
+claim because the existing organization workspace still uses that claim for
+its access policy. Do not remove that compatibility claim until the workspace
+authorization path is deliberately migrated. University Admin membership is
+scoped to its selected university and does not grant global platform access.
 
 The React application also continues to read the player account profile from
 `auth.users.user_metadata.player_profile`; these migrations do not backfill or
@@ -84,6 +86,28 @@ for the compatibility table, not a second setup script.
     refuses to run if either bucket contains objects.
 16. `0017_index_foreign_key_columns.sql` adds indexes for the foreign-key
     columns identified by the Supabase performance advisor.
+17. `0018_sync_account_profiles.sql` synchronizes the normalized account
+    profile with the authenticated user's profile data.
+18. `0019_profile_sync_uses_rls.sql` aligns profile synchronization with the
+    row-level access model.
+19. `0020_list_my_tournaments.sql` adds the authenticated user's tournament
+    participation history.
+20. `0021_normalize_club_workspace_records.sql` introduces normalized records
+    for the legacy club workspace without deleting its existing JSON data.
+21. `0022_player_friendships_and_requests.sql` adds player-code friend
+    requests, acceptance, removal, and private friendship listing.
+22. `0023_friend_presence_and_live_team_invites.sql` adds scoped realtime
+    presence and live team invitation support.
+23. `0024_move_friend_presence_authorizer_to_private_schema.sql` moves the
+    presence authorization helper out of the exposed public schema.
+24. `0025_fix_friend_presence_topic_profile_key_offset.sql` fixes profile
+    identity parsing for presence topics.
+25. `0026_fix_workspace_load_meta_reference.sql` fixes metadata lookup when
+    loading the legacy workspace; it does not rewrite existing records.
+26. `0027_add_platform_admin_role.sql` adds the separate Platform Admin role
+    while preserving the Super Admin distinction.
+27. `0028_enable_realtime_notifications.sql` adds the notifications table to
+    the Supabase Realtime publication for user-scoped live updates.
 
 `0011` does not install an Auth signup trigger. The authenticated application
 must call `public.ensure_my_profile()` after it has a session; calling it again
@@ -298,7 +322,7 @@ supabase stop
 ```
 
 `supabase db reset` applies the version-controlled migrations in
-`supabase/migrations/` in filename order (0001–0014 and 0016–0017) to the local
+`supabase/migrations/` in filename order (0001–0014 and 0016–0028) to the local
 database. The owner-specific 0015 bootstrap has no reusable SQL file and is
 not applied to a fresh local database. `supabase test db` runs the pgTAP
 files in `supabase/tests/`. These commands are documented for the next testing
@@ -340,7 +364,7 @@ Add pgTAP or equivalent SQL tests for:
 - Audit append-only behavior and notification owner isolation.
 - Storage path scoping, private object access, role scopes, size, and MIME.
 
-The 16 version-controlled migration files were reviewed and applied to the
+The 27 version-controlled migration files were reviewed and applied to the
 connected hosted project. No disposable local database, `supabase start`, or
 pgTAP run has been completed. Signup and login were not tested end-to-end.
 
