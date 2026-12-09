@@ -103,63 +103,72 @@ export const PublicHomePage: React.FC = () => {
 
   return (
     <div>
-      <section className="bozok-arena relative isolate overflow-hidden border-b border-bozok-border">
-        <div aria-hidden="true" className="bozok-grid pointer-events-none absolute inset-0 -z-10 opacity-60" />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-36 top-8 -z-10 h-[34rem] w-[34rem] rounded-full border border-bozok-primary/20" />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-12 top-24 -z-10 h-[24rem] w-[24rem] rounded-full border border-bozok-primary/20" />
-        <div className="mx-auto grid min-h-[590px] max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-24">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-bozok-primary/40 bg-bozok-primary/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-red-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-bozok-primary" />
-              {organizationName || 'Üniversiteler ve e-spor toplulukları'}
+      <section className="arena-hero relative isolate overflow-hidden">
+        <div aria-hidden="true" className="arena-hero-grid pointer-events-none absolute inset-0" />
+        <div aria-hidden="true" className="arena-hero-glow pointer-events-none absolute -right-40 -top-40 h-[42rem] w-[42rem] rounded-full" />
+        <div className="relative mx-auto grid min-h-[660px] max-w-[1440px] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:px-12 lg:py-24">
+          <div className="relative z-10 max-w-3xl">
+            <div className="arena-kicker">
+              <span className="arena-kicker-dot" />
+              {organizationName || 'ÜNİVERSİTE E-SPOR EKOSİSTEMİ'}
+              <span className="arena-kicker-line" />
+              <span className="text-bozok-muted">01 / ARENA</span>
             </div>
-            <h1 className="mt-7 text-5xl font-black leading-[0.98] tracking-[-0.055em] text-bozok-text sm:text-6xl lg:text-7xl">
-              E-sporda
+            <h1 className="arena-display mt-8 text-[3.6rem] font-black leading-[0.92] tracking-[-0.075em] text-white sm:text-7xl lg:text-[6.5rem]">
+              OYUNUN
               <br />
-              <span className="text-bozok-primary">yeni bir alan.</span>
+              <span className="arena-display-accent">ÖTESİNDE.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-bozok-muted sm:text-lg">
+            <p className="mt-7 max-w-xl text-base leading-8 text-zinc-300 sm:text-lg">
               {PLATFORM_BRAND.description}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/register"
-                className="bozok-button-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold"
-              >
-                Hesap oluştur <ArrowRight className="h-4 w-4" />
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link to="/register" className="arena-cta-primary">
+                ARENAYA KATIL <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link
-                to="/tournaments"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-bozok-border bg-bozok-card/70 px-5 py-3 text-sm font-bold text-bozok-text transition hover:border-zinc-500 hover:bg-bozok-card"
-              >
-                Turnuvaları Keşfet <Trophy className="h-4 w-4 text-bozok-primary" />
+              <Link to="/tournaments" className="arena-cta-secondary">
+                TURNUVALARI KEŞFET <Trophy className="h-4 w-4" />
               </Link>
             </div>
-            <div className="mt-8 flex items-center gap-2 text-xs font-medium text-bozok-muted">
-              <ArrowDownRight className="h-4 w-4 text-bozok-primary" />
-              Üniversite e-spor toplulukları için ortak platform
+            <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/10 pt-6">
+              <div><span className="block text-2xl font-black text-white">01</span><span className="text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">Oyuncu merkezi</span></div>
+              <div className="h-9 w-px bg-white/10" />
+              <div><span className="block text-2xl font-black text-white">02</span><span className="text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">Takım organizasyonu</span></div>
+              <div className="h-9 w-px bg-white/10" />
+              <div><span className="block text-2xl font-black text-white">03</span><span className="text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">Turnuva yönetimi</span></div>
             </div>
           </div>
 
-          <div className="relative mx-auto flex aspect-square w-full max-w-[410px] items-center justify-center">
-            <div className="absolute inset-5 rotate-45 rounded-[2.5rem] border border-bozok-primary/25 bg-bozok-bg/30 shadow-[0_0_100px_rgba(214,40,53,0.12)]" />
-            <div className="absolute inset-14 rotate-45 rounded-[2rem] border border-white/10 bg-gradient-to-br from-bozok-card/80 to-bozok-bg/80 backdrop-blur-sm" />
-            <div className="relative flex h-44 w-44 items-center justify-center rounded-[2rem] border border-bozok-primary/35 bg-bozok-bg-secondary/90 text-bozok-primary shadow-[0_0_70px_rgba(214,40,53,0.2)] sm:h-52 sm:w-52">
-              <BrandMark className="h-32 w-32 sm:h-40 sm:w-40" />
+          <div className="arena-showcase relative mx-auto w-full max-w-[540px]">
+            <div className="arena-showcase-top">
+              <span className="flex items-center gap-2"><span className="arena-live-dot" /> PLATFORM OVERVIEW</span>
+              <span>ESM / 2026</span>
             </div>
-            <div className="absolute left-0 top-[22%] rounded-lg border border-bozok-border bg-bozok-bg-secondary/90 px-3 py-2 text-xs font-semibold text-bozok-text shadow-xl">
-              <Gamepad2 className="mr-2 inline h-4 w-4 text-bozok-primary" />
-              OYUN · TAKIM · REKABET
+            <div className="arena-showcase-main">
+              <div className="arena-showcase-watermark">ARENA</div>
+              <div className="relative z-10">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[10px] font-black uppercase tracking-[0.24em] text-[#e8d28a]">COMPETE · CONNECT · GROW</span>
+                  <BrandMark className="h-9 w-9 text-[#d2b45c]" />
+                </div>
+                <div className="mt-14">
+                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-zinc-500">HER ŞEY TEK MERKEZDE</p>
+                  <h2 className="mt-3 max-w-sm text-4xl font-black leading-[0.95] tracking-[-0.06em] text-white sm:text-5xl">KENDİ<br/>ARENANI<br/><span className="text-[#d2b45c]">KUR.</span></h2>
+                </div>
+                <div className="mt-12 grid grid-cols-3 gap-2">
+                  <div className="arena-mini-tile"><Users className="h-4 w-4"/><span>OYUNCULAR</span></div>
+                  <div className="arena-mini-tile"><Shield className="h-4 w-4"/><span>TAKIMLAR</span></div>
+                  <div className="arena-mini-tile"><Trophy className="h-4 w-4"/><span>TURNUVALAR</span></div>
+                </div>
+              </div>
             </div>
-            <div className="absolute bottom-[18%] right-0 rounded-lg border border-bozok-border bg-bozok-bg-secondary/90 px-3 py-2 text-xs font-semibold text-bozok-text shadow-xl">
-              <Shield className="mr-2 inline h-4 w-4 text-bozok-primary" />
-              {PLATFORM_BRAND.name}
-            </div>
+            <div className="arena-showcase-foot"><span>{PLATFORM_BRAND.name}</span><span>YOUR GAME. YOUR COMMUNITY.</span></div>
+            <div className="arena-index-mark">A / 01</div>
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl space-y-20 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div className="arena-content mx-auto max-w-[1440px] space-y-24 px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
         <section aria-labelledby="community-stats">
           <div className="mb-5 flex items-end justify-between gap-4">
             <div>
@@ -213,13 +222,13 @@ export const PublicHomePage: React.FC = () => {
                 <Link
                   key={tournament.tournament_id}
                   to={`/tournaments/${encodeURIComponent(tournament.tournament_id)}`}
-                  className="group rounded-2xl border border-bozok-border bg-bozok-card p-5 transition hover:-translate-y-0.5 hover:border-bozok-primary/50"
+                  className="arena-tournament-card group rounded-2xl border border-bozok-border bg-bozok-card p-6 transition hover:-translate-y-1 hover:border-bozok-primary/50"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-bozok-primary/10 text-bozok-primary"><Trophy className="h-5 w-5" /></span>
                     <Badge>{publicStatusLabels[tournament.status] || 'Yayımlandı'}</Badge>
                   </div>
-                  <h3 className="mt-5 text-lg font-bold text-bozok-text group-hover:text-red-200">{tournament.name}</h3>
+                  <h3 className="mt-5 text-xl font-black tracking-tight text-bozok-text group-hover:text-bozok-primary">{tournament.name}</h3>
                   <p className="mt-1 text-sm text-bozok-muted">{tournament.game_name}</p>
                   <div className="mt-5 flex items-center justify-between border-t border-bozok-border pt-4 text-xs text-bozok-muted">
                     <span>{tournament.starts_at ? new Date(tournament.starts_at).toLocaleDateString('tr-TR') : 'Tarih açıklanmadı'}</span>
@@ -238,7 +247,7 @@ export const PublicHomePage: React.FC = () => {
                     </span>
                     <TournamentStatusBadge status={tournament.status} />
                   </div>
-                  <h3 className="mt-5 text-lg font-bold text-bozok-text group-hover:text-red-200">{tournament.name}</h3>
+                  <h3 className="mt-5 text-xl font-black tracking-tight text-bozok-text group-hover:text-bozok-primary">{tournament.name}</h3>
                   <p className="mt-1 text-sm text-bozok-muted">{tournament.gameSnapshot.name}</p>
                   <div className="mt-5 flex items-center justify-between border-t border-bozok-border pt-4 text-xs text-bozok-muted">
                     <span>{formatDisplayDate(tournament.date)}</span>
