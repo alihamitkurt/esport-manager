@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { PLATFORM_BRAND } from '../constants/brand';
