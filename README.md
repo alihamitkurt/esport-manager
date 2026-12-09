@@ -23,12 +23,7 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-`.env.example` dosyası bağlı Supabase projesinin URL'si ve yalnızca tarayıcıda kullanılabilen publishable anahtarla önceden yapılandırılmıştır. Kopyaladıktan sonra ek anahtar girmeniz gerekmez:
-
-```dotenv
-VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
-VITE_SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_OR_ANON_KEY
-```
+`.env.example` dosyası bağlı Supabase projesinin URL'si ve yalnızca tarayıcıda kullanılabilen publishable anahtarla önceden yapılandırılmıştır. Kopyaladıktan sonra ek anahtar girmeniz gerekmez.
 
 **Asla** Supabase secret/service-role anahtarını `VITE_*` değişkenlerine, Git'e veya tarayıcı koduna koymayın. Gerçek `.env.local` dosyası Git tarafından yok sayılır.
 
