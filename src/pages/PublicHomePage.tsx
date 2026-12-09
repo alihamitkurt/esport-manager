@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Gamepad2, Trophy } from 'lucide-react';
+import { ArrowRight, Gamepad2, Shield, Trophy, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useEsports } from '../context/EsportsContext';
 import { formatDisplayDate } from '../utils/date';
