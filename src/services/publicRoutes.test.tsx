@@ -39,8 +39,8 @@ describe('public platform routes', () => {
 
   it('renders the platform home and links to a real public route', async () => {
     const app = await renderAt('/');
-    expect(app.textContent).toContain('E-sporda');
-    expect(app.textContent).toContain('Hesap oluştur');
+    expect(app.textContent).toContain('OYUNUN');
+    expect(app.textContent).toContain('ARENAYA KATIL');
     expect(app.textContent).toContain('Topluluk verileri henüz yayınlanmadı');
     expect(app.querySelector('a[href="/login"]')?.textContent).toContain('Giriş yap');
     expect(app.querySelector('a[href="/register"]')?.textContent).toContain('Kayıt ol');
