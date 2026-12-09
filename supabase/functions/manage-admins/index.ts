@@ -109,7 +109,7 @@ Deno.serve(async (req: Request) => {
         const now = new Date().toISOString();
         const { error } = await admin.from("university_memberships").upsert({
           university_id: universityId, user_id: user.id, role: "university_admin", status: "active",
-          is_primary: false, joined_at: now, decided_at: now, decided_by: callerId,
+          decided_at: now, decided_by: callerId,
         }, { onConflict: "university_id,user_id" });
         if (error) throw error;
       }
