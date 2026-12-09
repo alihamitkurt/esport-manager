@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Check, Copy, UserPlus, Users, X } from 'lucide-react';
+import { Check, Copy, ExternalLink, UserPlus, Users, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Avatar, Badge, Button, Card, EmptyState, Input, LoadingState } from '../components/ui';
 import { cancelFriendRequest, ensureFriendshipIdentity, listMyFriendships, removeFriend, respondToFriendRequest, sendFriendRequest, subscribeToFriendPresence, type FriendshipRow } from '../repositories/friendshipRepository';
 
@@ -78,7 +79,17 @@ export const FriendsPage: React.FC = () => {
     <Card key={item.friendship_id} className="flex flex-wrap items-center gap-3 p-4">
       <Avatar name={nameOf(item)} src={item.avatar_url || undefined} />
       <div className="min-w-0 flex-1">
-        <p className="truncate font-semibold text-bozok-text">{nameOf(item)}</p>
+        {item.username ? (
+          <Link
+            to={`/players/${encodeURIComponent(item.username)}`}
+            className="inline-flex max-w-full items-center gap-1 truncate font-semibold text-bozok-text hover:text-bozok-primary"
+          >
+            <span className="truncate">{nameOf(item)}</span>
+            <ExternalLink className="h-3 w-3 shrink-0" />
+          </Link>
+        ) : (
+          <p className="truncate font-semibold text-bozok-text">{nameOf(item)}</p>
+        )}
         <p className="text-xs text-bozok-muted">{item.username ? `@${item.username} · ` : ''}{item.player_code} · {dateOf(item.created_at)}</p>
         {item.relationship === 'friend' && <p className={`mt-1 flex items-center gap-1.5 text-xs ${item.presence_key && onlineIds.has(item.presence_key) ? 'text-emerald-400' : 'text-bozok-muted'}`}><span className={`h-2 w-2 rounded-full ${item.presence_key && onlineIds.has(item.presence_key) ? 'bg-emerald-400' : 'bg-bozok-muted/60'}`} />{item.presence_key && onlineIds.has(item.presence_key) ? 'Çevrimiçi' : 'Çevrimdışı'}</p>}
       </div>
