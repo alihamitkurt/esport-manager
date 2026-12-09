@@ -151,7 +151,7 @@ describe('Esports Manager Domain & Persistence', () => {
     });
 
     expect(migrated.settings.clubName).toBe('Mevcut Kulüp');
-    expect(migrated.settings.applicationName).toBe('esport-manager');
+    expect(migrated.settings.applicationName).toBe('eSport Manager');
     expect(migrated.settings.clubSlogan).toBe('');
     expect(migrated.settings.themeId).toBe('bordo');
 
@@ -167,7 +167,7 @@ describe('Esports Manager Domain & Persistence', () => {
     ).database;
     expect(restored.settings).toEqual({
       ...migrated.settings,
-      applicationName: 'esport-manager',
+      applicationName: 'eSport Manager',
     });
   });
 
