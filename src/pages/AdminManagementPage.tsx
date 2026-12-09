@@ -113,7 +113,7 @@ export const AdminManagementPage: React.FC = () => {
         </button>
       </header>
 
-      {error && <div role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">{error}</div>}
+      {error && <div role="alert" className="rounded-xl border border-bozok-primary/35 bg-bozok-primary/10 px-4 py-3 text-sm text-bozok-primary">{error}</div>}
       {notice && <div role="status" className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">{notice}</div>}
 
       <section className="rounded-2xl border border-bozok-border bg-bozok-card p-5 sm:p-6">
@@ -182,7 +182,7 @@ export const AdminManagementPage: React.FC = () => {
                 </div>
                 {item.role === 'admin' && <button type="button" disabled={saving}
                   onClick={() => void handleRevoke(item.userId, 'admin', undefined, item.email)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 px-3 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/10 disabled:opacity-50">
+                  className="inline-flex items-center gap-1 rounded-lg border border-bozok-primary/35 px-3 py-2 text-xs font-semibold text-bozok-primary hover:bg-bozok-primary/10 disabled:opacity-50">
                   <ShieldMinus className="h-4 w-4" /> Yetkiyi kaldır
                 </button>}
                 {item.role === 'super_admin' && <span className="rounded-lg border border-bozok-primary/30 px-3 py-2 text-xs font-semibold text-bozok-primary">Ana hesap · korunuyor</span>}
@@ -208,7 +208,7 @@ export const AdminManagementPage: React.FC = () => {
                 </div>
                 {item.status === 'active' && <button type="button" disabled={saving}
                   onClick={() => void handleRevoke(item.userId, 'university_admin', item.universityId, item.email)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 px-3 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/10 disabled:opacity-50">
+                  className="inline-flex items-center gap-1 rounded-lg border border-bozok-primary/35 px-3 py-2 text-xs font-semibold text-bozok-primary hover:bg-bozok-primary/10 disabled:opacity-50">
                   <ShieldMinus className="h-4 w-4" /> Yetkiyi kaldır
                 </button>}
               </div>
