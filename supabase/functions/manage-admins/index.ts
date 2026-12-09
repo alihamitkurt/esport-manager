@@ -38,7 +38,7 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed." }, 405);
   try {
-    const token = req.headers.get("Authorization")?.replace(/^Bearer\\s+/i, "");
+    const token = req.headers.get("Authorization")?.replace(/^Bearer\s+/i, "");
     if (!token) return json({ error: "Oturum bulunamadı." }, 401);
     const callerClient = createClient(url, anonKey, { auth: { autoRefreshToken: false, persistSession: false } });
     const { data: authData, error: authError } = await callerClient.auth.getUser(token);
@@ -85,7 +85,7 @@ Deno.serve(async (req: Request) => {
       const email = String(body.email ?? "").trim().toLowerCase();
       const role = String(body.role ?? "");
       const reason = String(body.reason ?? "").trim().slice(0, 300);
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return json({ error: "Geçerli bir e-posta adresi girin." }, 400);
+      if (!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email)) return json({ error: "Geçerli bir e-posta adresi girin." }, 400);
       if (!["admin", "university_admin"].includes(role)) return json({ error: "Geçersiz yetki türü." }, 400);
       if (role === "university_admin" && !String(body.universityId ?? "")) return json({ error: "Üniversite seçilmelidir." }, 400);
       const { user, invited } = await findOrInviteUser(email);
