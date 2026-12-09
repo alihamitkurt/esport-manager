@@ -15,7 +15,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   clubName: 'ESPOR KULÜBÜ',
   clubSlogan: '',
   applicationName: APPLICATION_NAME,
-  themeId: 'kirmizi',
+  themeId: 'altin',
   profileImageDataUrl: '',
   defaultWinPoints: 3,
   defaultDrawPoints: 1,
@@ -244,9 +244,10 @@ export function normalizeDatabase(raw: unknown): EsportsDatabase {
   }
 
   const settingsRaw = isObject(raw.settings) ? raw.settings : {};
-  const savedThemeId = settingsRaw.themeId === 'bordo'
-    ? 'kirmizi'
-    : THEME_IDS.find((id) => id === settingsRaw.themeId);
+  const savedThemeId =
+    settingsRaw.themeId === 'bordo' || settingsRaw.themeId === 'kirmizi'
+      ? 'altin'
+      : THEME_IDS.find((id) => id === settingsRaw.themeId);
   const settings: AppSettings = {
     clubName:
       typeof settingsRaw.clubName === 'string' && settingsRaw.clubName.trim()
