@@ -538,9 +538,22 @@ export function createRandomBracketPairings(
     [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
   }
   const capacity = 2 ** Math.ceil(Math.log2(shuffled.length));
+  const byeCount = capacity - shuffled.length;
   const pairings: Array<[string | null, string | null]> = [];
-  for (let index = 0; index < capacity; index += 2) {
-    pairings.push([shuffled[index] || null, shuffled[index + 1] || null]);
+
+  // Place each BYE opposite a real team. Never create an empty first-round match.
+  let cursor = 0;
+  for (let index = 0; index < byeCount; index += 1) {
+    pairings.push([shuffled[cursor++], null]);
+  }
+  while (cursor < shuffled.length) {
+    pairings.push([shuffled[cursor++], shuffled[cursor++]]);
+  }
+
+  // Shuffle match positions as well so BYEs are not always grouped together.
+  for (let index = pairings.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(random() * (index + 1));
+    [pairings[index], pairings[swapIndex]] = [pairings[swapIndex], pairings[index]];
   }
   return pairings;
 }
