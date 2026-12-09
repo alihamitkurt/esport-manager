@@ -211,7 +211,7 @@
 
     .bozok-button-primary {
       background-color: var(--bozok-primary);
-      color: var(--bozok-text);
+      color: #11100b;
       transition: background-color 160ms ease, transform 160ms ease;
     }
 
