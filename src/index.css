@@ -307,3 +307,59 @@
   .arena-showcase-watermark { font-size:110px; }
   .arena-index-mark { display:none; }
 }
+
+
+/* Admin workspace refinement: consistent hierarchy, calmer surfaces and clearer controls. */
+.arena-admin-topbar {
+  background: linear-gradient(110deg, rgb(201 166 70 / 7%), rgb(17 19 24 / 94%) 42%);
+  box-shadow: 0 16px 44px rgb(0 0 0 / 16%), inset 0 1px rgb(255 255 255 / 3%);
+}
+.arena-admin-workspace main { min-width: 0; }
+.arena-admin-workspace main h1,
+.arena-admin-workspace main h2 { letter-spacing: -.035em; }
+.arena-admin-workspace main h1 { font-family: 'Barlow Condensed', 'Manrope', sans-serif; font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 800; line-height: 1; text-transform: uppercase; }
+.arena-admin-workspace main h2 { font-size: 1.08rem; font-weight: 800; }
+.arena-admin-workspace main h3 { font-weight: 750; }
+.arena-admin-workspace main [class*="rounded-xl"][class*="border"],
+.arena-admin-workspace main [class*="rounded-2xl"][class*="border"] {
+  border-color: color-mix(in srgb, var(--theme-border-base) 78%, white 5%);
+}
+.arena-admin-workspace main [class*="bg-[#13151c]"],
+.arena-admin-workspace main [class*="bg-[#14161d]"],
+.arena-admin-workspace main [class*="bg-[#151821]"] {
+  background: linear-gradient(145deg, #191b21, #111318) !important;
+  box-shadow: inset 0 1px rgb(255 255 255 / 3%), 0 12px 34px rgb(0 0 0 / 12%);
+}
+.arena-admin-workspace main input:not([type="checkbox"]):not([type="radio"]),
+.arena-admin-workspace main select,
+.arena-admin-workspace main textarea {
+  border-color: #343741;
+  background-color: #0e1015;
+  color: #f4f4f5;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.arena-admin-workspace main input:not([type="checkbox"]):not([type="radio"]):focus,
+.arena-admin-workspace main select:focus,
+.arena-admin-workspace main textarea:focus {
+  border-color: rgb(201 166 70 / 70%);
+  background-color: #12141a;
+  box-shadow: 0 0 0 3px rgb(201 166 70 / 10%);
+  outline: none;
+}
+.arena-admin-workspace main table { border-collapse: separate; border-spacing: 0; }
+.arena-admin-workspace main thead th { color: #a9a39a; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.arena-admin-workspace main tbody tr { transition: background .16s ease; }
+.arena-admin-workspace main tbody tr:hover { background: rgb(201 166 70 / 4%); }
+.arena-admin-workspace main button { transition: border-color .16s ease, background-color .16s ease, color .16s ease, transform .16s ease, box-shadow .16s ease; }
+.arena-admin-workspace main button:focus-visible,
+.arena-admin-nav:focus-visible { outline: 2px solid #e8d28a; outline-offset: 3px; }
+.arena-admin-nav { min-height: 44px; }
+.arena-admin-sidebar nav { scrollbar-width: thin; scrollbar-color: #343741 transparent; }
+@media (max-width: 1023px) {
+  .arena-admin-workspace { padding-top: 1.25rem; }
+  .arena-admin-workspace main h1 { font-size: 2.15rem; }
+}
+@media (max-width: 640px) {
+  .arena-admin-workspace main [class*="rounded-2xl"][class*="p-6"] { padding: 1rem; }
+  .arena-admin-workspace main [class*="grid-cols-4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
