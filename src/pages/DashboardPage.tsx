@@ -1,10 +1,13 @@
 import React from 'react';
 import {
+  Activity,
   ArrowRight,
-  Calendar,
+  ArrowUpRight,
+  CalendarDays,
   Gamepad2,
   Plus,
-  Shield,
+  ShieldCheck,
+  Sparkles,
   Trophy,
   Users,
 } from 'lucide-react';
@@ -38,205 +41,151 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       ? savedOrganizationName
       : 'Organizasyon adı eklenmedi';
 
-  const activePlayersCount = db.players.filter((p) => p.status === 'active').length;
+  const activePlayersCount = db.players.filter((player) => player.status === 'active').length;
   const activeTournaments = db.tournaments.filter(isActiveTournament);
-  const ongoingCount = db.tournaments.filter((t) => t.status === 'ongoing').length;
-
+  const ongoingCount = db.tournaments.filter((tournament) => tournament.status === 'ongoing');
+  const rosterCount = db.tournaments.reduce((total, tournament) => total + tournament.teams.length, 0);
   const recentTournaments: Tournament[] = [...db.tournaments]
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, 5);
+  const hasWorkspaceData = db.games.length > 0 || db.players.length > 0 ||
+    db.tournaments.length > 0 || db.clubTeams.length > 0;
+
+  const stats = [
+    {
+      label: 'Oyuncu havuzu',
+      value: db.players.length,
+      detail: `${activePlayersCount} aktif oyuncu`,
+      icon: <Users className="h-5 w-5" />,
+      action: () => onNavigate('players' as AppSection),
+      tone: 'players',
+    },
+    {
+      label: 'Turnuvalar',
+      value: db.tournaments.length,
+      detail: `${ongoingCount.length} devam ediyor · ${activeTournaments.length} aktif / planlı`,
+      icon: <Trophy className="h-5 w-5" />,
+      action: () => onNavigate('tournaments' as AppSection),
+      tone: 'tournaments',
+    },
+    {
+      label: 'Kayıtlı oyunlar',
+      value: db.games.length,
+      detail: 'Organizasyon oyun kataloğu',
+      icon: <Gamepad2 className="h-5 w-5" />,
+      action: () => onNavigate('games' as AppSection),
+      tone: 'games',
+    },
+    {
+      label: 'Kulüp takımları',
+      value: db.clubTeams.length,
+      detail: `${rosterCount} turnuva kadrosu oluşturulmuş`,
+      icon: <ShieldCheck className="h-5 w-5" />,
+      action: () => onNavigate('teams' as AppSection),
+      tone: 'teams',
+    },
+  ];
 
   return (
-    <div className="arena-dashboard space-y-8">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-black tracking-[-0.04em] text-white sm:text-4xl">
-            {APPLICATION_NAME}
+    <div className="arena-dashboard space-y-7">
+      <section className="arena-dashboard-hero">
+        <div className="arena-dashboard-hero-copy">
+          <div className="arena-dashboard-eyebrow"><span /> YÖNETİM MERKEZİ <span className="arena-dashboard-eyebrow-line" /></div>
+          <p className="mt-5 text-sm font-medium text-white/55">{organizationName}</p>
+          <h1 className="mt-2 text-3xl font-black tracking-[-0.045em] text-white sm:text-4xl">
+            Kontrol sende<span className="text-[#d6b65f]">.</span>
           </h1>
-          <p className="mt-1 text-sm text-zinc-400">
-            {organizationName} · {db.settings.clubSlogan || 'Organizasyon yönetim paneli'} · Oyuncu havuzu, turnuvalar ve takımlar tek ekranda.
+          <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-400">
+            {db.settings.clubSlogan || 'Oyuncularını yönet, takımlarını oluştur ve turnuva operasyonlarını tek merkezden yürüt.'}
           </p>
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            <button type="button" onClick={onNewTournament} className="arena-dashboard-primary">
+              <Plus className="h-4 w-4" /> Turnuva oluştur
+            </button>
+            <button type="button" onClick={onNewPlayer} className="arena-dashboard-secondary">
+              <Users className="h-4 w-4" /> Oyuncu ekle
+            </button>
+          </div>
         </div>
-
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={onNewGame}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-[#151821] px-3 py-2 text-xs font-medium text-zinc-200 hover:border-zinc-600 hover:bg-zinc-800"
-          >
-            <Plus className="h-3.5 w-3.5 text-bozok-primary" />
-            Oyun Ekle
-          </button>
-          <button
-            type="button"
-            onClick={onNewPlayer}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-[#151821] px-3 py-2 text-xs font-medium text-zinc-200 hover:border-zinc-600 hover:bg-zinc-800"
-          >
-            <Plus className="h-3.5 w-3.5 text-rose-400" />
-            Oyuncu Ekle
-          </button>
-          <button
-            type="button"
-            onClick={onNewTournament}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-bozok-primary px-3.5 py-2 text-xs font-medium text-white hover:bg-bozok-hover"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            Yeni Turnuva
-          </button>
+        <div className="arena-dashboard-hero-aside">
+          <div className="arena-dashboard-orbit"><Trophy className="h-9 w-9" /></div>
+          <div className="arena-dashboard-aside-label">ORGANİZASYON DURUMU</div>
+          <div className="arena-dashboard-aside-value">{hasWorkspaceData ? 'Çalışma alanı aktif' : 'Kuruluma hazır'}</div>
+          <div className="arena-dashboard-aside-note"><Activity className="h-3.5 w-3.5" /> Kayıtlı veriler anlık olarak kullanılır</div>
+          <div className="arena-dashboard-aside-foot"><span>{APPLICATION_NAME}</span><span>01 / OVERVIEW</span></div>
         </div>
-      </div>
+      </section>
 
-      {/* Stat Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <button
-          type="button"
-          onClick={() => onNavigate('players')}
-          className="arena-stat-card rounded-2xl border border-zinc-800 bg-[#13151c] p-5 text-left transition-all hover:-translate-y-1 hover:border-bozok-primary/50"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-zinc-400">Toplam Oyuncu</span>
-            <Users className="h-4 w-4 text-rose-400" />
-          </div>
-          <div className="mt-2 text-2xl font-bold text-zinc-100">{db.players.length}</div>
-          <div className="mt-1 text-xs text-zinc-500">{activePlayersCount} aktif oyuncu</div>
-        </button>
+      <section aria-label="Organizasyon istatistikleri" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {stats.map((stat) => (
+          <button key={stat.label} type="button" onClick={stat.action} className={`arena-dashboard-stat arena-dashboard-stat-${stat.tone}`}>
+            <span className="arena-dashboard-stat-icon">{stat.icon}</span>
+            <span className="mt-5 block text-xs font-semibold uppercase tracking-[.12em] text-zinc-500">{stat.label}</span>
+            <span className="mt-1 block text-3xl font-black tracking-tight text-white">{stat.value}</span>
+            <span className="mt-2 flex items-center justify-between gap-2 text-xs text-zinc-500">
+              <span>{stat.detail}</span><ArrowUpRight className="h-4 w-4 shrink-0 text-[#d6b65f]" />
+            </span>
+          </button>
+        ))}
+      </section>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('tournaments')}
-          className="rounded-xl border border-zinc-800 bg-[#13151c] p-4 text-left transition-colors hover:border-bozok-primary/50"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-zinc-400">Turnuvalar</span>
-            <Trophy className="h-4 w-4 text-rose-400" />
-          </div>
-          <div className="mt-2 text-2xl font-bold text-zinc-100">{db.tournaments.length}</div>
-          <div className="mt-1 text-xs text-zinc-500">
-            {ongoingCount} devam ediyor • {activeTournaments.length} aktif/planlı
-          </div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onNavigate('games')}
-          className="rounded-xl border border-zinc-800 bg-[#13151c] p-4 text-left transition-colors hover:border-rose-900/70"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-zinc-400">Tanımlı Oyunlar</span>
-            <Gamepad2 className="h-4 w-4 text-rose-400" />
-          </div>
-          <div className="mt-2 text-2xl font-bold text-zinc-100">{db.games.length}</div>
-          <div className="mt-1 text-xs text-zinc-500">Esnek oyun & rank tanımları</div>
-        </button>
-
-        <div className="arena-stat-card rounded-2xl border border-zinc-800 bg-[#13151c] p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-zinc-400">Kurulu Takım Sayısı</span>
-            <Shield className="h-4 w-4 text-rose-400" />
-          </div>
-          <div className="mt-2 text-2xl font-bold text-zinc-100">
-            {db.tournaments.reduce((acc, t) => acc + t.teams.length, 0)}
-          </div>
-          <div className="mt-1 text-xs text-zinc-500">Tüm turnuvalar genelinde</div>
-        </div>
-      </div>
-
-      {/* Onboarding hint if empty */}
-      {db.games.length === 0 && db.players.length === 0 && db.tournaments.length === 0 && (
-        <div className="rounded-xl border border-rose-900/50 bg-rose-950/20 p-5">
-          <h2 className="text-base font-semibold text-zinc-100">Başlangıç Rehberi</h2>
-          <p className="mt-1 text-sm text-zinc-300">
-            Kulüp yönetimine başlamak için şu 3 adımı takip edebilirsiniz:
-          </p>
-          <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
-            <div className="rounded-lg border border-zinc-800 bg-[#12141b] p-3.5">
-              <div className="text-xs font-bold text-rose-400">1. ADIM</div>
-              <div className="mt-1 font-medium text-zinc-100">Oyunları Tanımlayın</div>
-              <p className="mt-1 text-xs text-zinc-400">
-                Valorant, CS2 veya oynadığınız diğer oyunları ekleyin.
-              </p>
-              <button
-                type="button"
-                onClick={onNewGame}
-                className="mt-3 text-xs font-medium text-bozok-primary hover:text-bozok-primary"
-              >
-                + İlk Oyunu Ekle
-              </button>
-            </div>
-            <div className="rounded-lg border border-zinc-800 bg-[#12141b] p-3.5">
-              <div className="text-xs font-bold text-rose-400">2. ADIM</div>
-              <div className="mt-1 font-medium text-zinc-100">Oyuncu Havuzunu Oluşturun</div>
-              <p className="mt-1 text-xs text-zinc-400">
-                Oyuncuları bir kez kaydedin, oyun profilleri ve özel bilgi kutuları ekleyin.
-              </p>
-              <button
-                type="button"
-                onClick={onNewPlayer}
-                className="mt-3 text-xs font-medium text-rose-300 hover:text-rose-200"
-              >
-                + İlk Oyuncuyu Ekle
-              </button>
-            </div>
-            <div className="rounded-lg border border-zinc-800 bg-[#12141b] p-3.5">
-              <div className="text-xs font-bold text-rose-400">3. ADIM</div>
-              <div className="mt-1 font-medium text-zinc-100">Turnuva ve Takımları Kurun</div>
-              <p className="mt-1 text-xs text-zinc-400">
-                Katılımcıları seçin, sürükle-bırak ile takımları kurun, Discord çıktısı alın.
-              </p>
-              <button
-                type="button"
-                onClick={onNewTournament}
-                className="mt-3 text-xs font-medium text-rose-300 hover:text-rose-200"
-              >
-                + Turnuva Oluştur
-              </button>
+      {!hasWorkspaceData && (
+        <section className="arena-dashboard-onboarding">
+          <div className="flex items-start gap-3">
+            <span className="arena-dashboard-onboarding-icon"><Sparkles className="h-5 w-5" /></span>
+            <div>
+              <h2 className="font-bold text-white">Organizasyonunu hazırlamaya başla</h2>
+              <p className="mt-1 text-sm text-zinc-400">İlk adımları tamamladığında yönetim panelin burada gerçek verilerinle dolacak.</p>
             </div>
           </div>
-        </div>
+          <div className="mt-5 grid gap-3 md:grid-cols-3">
+            <button type="button" onClick={onNewGame} className="arena-dashboard-step">
+              <span>01</span><strong>Oyun kataloğunu oluştur</strong><small>Valorant, CS2 ve oynadığınız diğer oyunları ekleyin.</small><ArrowRight className="h-4 w-4" />
+            </button>
+            <button type="button" onClick={onNewPlayer} className="arena-dashboard-step">
+              <span>02</span><strong>Oyuncu havuzunu kur</strong><small>Oyuncu profillerini tek merkezde toplayın.</small><ArrowRight className="h-4 w-4" />
+            </button>
+            <button type="button" onClick={onNewTournament} className="arena-dashboard-step">
+              <span>03</span><strong>İlk turnuvanı başlat</strong><small>Katılımcıları ve takımları organize edin.</small><ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+        </section>
       )}
 
-      {/* Recent Tournaments */}
-      <section className="arena-panel rounded-2xl border border-zinc-800 bg-[#13151c] p-6">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-base font-semibold text-zinc-100">Son Turnuvalar</h2>
-          <button
-            type="button"
-            onClick={() => onNavigate('tournaments')}
-            className="inline-flex items-center gap-1 text-xs font-medium text-rose-300 hover:text-rose-200"
-          >
-            Tümünü Gör <ArrowRight className="h-3.5 w-3.5" />
+      <section className="arena-dashboard-panel">
+        <div className="arena-dashboard-section-head">
+          <div>
+            <div className="arena-dashboard-section-kicker"><CalendarDays className="h-3.5 w-3.5" /> ORGANİZASYON TAKİBİ</div>
+            <h2 className="mt-2 text-xl font-bold text-white">Son turnuvalar</h2>
+            <p className="mt-1 text-sm text-zinc-500">Oluşturduğun turnuvalara hızlıca göz at.</p>
+          </div>
+          <button type="button" onClick={() => onNavigate('tournaments' as AppSection)} className="arena-dashboard-view-all">
+            Tüm turnuvalar <ArrowRight className="h-4 w-4" />
           </button>
         </div>
 
         {recentTournaments.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-zinc-800 py-8 text-center text-sm text-zinc-500">
-            Henüz turnuva oluşturulmamış.
+          <div className="arena-dashboard-empty">
+            <span><Trophy className="h-5 w-5" /></span>
+            <div className="font-semibold text-zinc-300">Henüz turnuva bulunmuyor</div>
+            <p className="mt-1 text-sm text-zinc-500">İlk turnuvanı oluşturarak rekabeti başlatabilirsin.</p>
+            <button type="button" onClick={onNewTournament} className="mt-4 arena-dashboard-primary"><Plus className="h-4 w-4" /> Turnuva oluştur</button>
           </div>
         ) : (
-          <div className="space-y-2.5">
-            {recentTournaments.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => onOpenTournament(t.id)}
-                className="flex w-full items-center justify-between gap-3 rounded-lg border border-zinc-800/90 bg-[#101218] px-3.5 py-3 text-left transition-colors hover:border-rose-900/70 hover:bg-[#161923]"
-              >
-                <div className="min-w-0">
-                  <div className="truncate font-medium text-zinc-100">{t.name}</div>
-                  <div className="mt-1 flex flex-wrap items-center gap-2.5 text-xs text-zinc-400">
-                    <span className="text-rose-300">{t.gameSnapshot.name}</span>
-                    <span className="inline-flex items-center gap-1">
-                      <Calendar className="h-3 w-3" />
-                      {formatDisplayDate(t.date)}
-                      {t.startTime ? ` • ${t.startTime}` : ''}
-                    </span>
-                    <span>
-                      {t.participants.length} katılımcı • {t.teams.length} takım
-                    </span>
-                  </div>
-                </div>
-                <TournamentStatusBadge status={t.status} />
+          <div className="arena-dashboard-tournament-list">
+            {recentTournaments.map((tournament, index) => (
+              <button key={tournament.id} type="button" onClick={() => onOpenTournament(tournament.id)} className="arena-dashboard-tournament-row">
+                <span className="arena-dashboard-tournament-index">{String(index + 1).padStart(2, '0')}</span>
+                <span className="min-w-0 flex-1 text-left">
+                  <strong className="block truncate text-sm font-semibold text-zinc-100">{tournament.name}</strong>
+                  <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500">
+                    <span className="text-[#d6b65f]">{tournament.gameSnapshot.name}</span>
+                    <span>{formatDisplayDate(tournament.date)}{tournament.startTime ? ` · ${tournament.startTime}` : ''}</span>
+                    <span>{tournament.participants.length} katılımcı · {tournament.teams.length} takım</span>
+                  </span>
+                </span>
+                <TournamentStatusBadge status={tournament.status} />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-600" />
               </button>
             ))}
           </div>
