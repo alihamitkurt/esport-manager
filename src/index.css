@@ -724,3 +724,28 @@ body {
   .arena-section-stats > div:last-child > *:nth-child(-n+2) { border-top: 0 !important; }
   .arena-section-updates > * { padding: 22px !important; }
 }
+
+
+/* Prevent accidental text highlighting across the app while keeping form editing usable. */
+.arena-public-app,
+.arena-admin-app,
+.arena-public-app *,
+.arena-admin-app * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.arena-public-app input,
+.arena-public-app textarea,
+.arena-public-app select,
+.arena-public-app [contenteditable="true"],
+.arena-admin-app input,
+.arena-admin-app textarea,
+.arena-admin-app select,
+.arena-admin-app [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+.arena-brand-initial {
+  color: inherit;
+  text-shadow: none;
+}
