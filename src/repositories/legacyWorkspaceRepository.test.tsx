@@ -12,7 +12,7 @@ import {
 
 const { supabaseMock } = vi.hoisted(() => ({
   supabaseMock: {
-    from: vi.fn(),
+    rpc: vi.fn(),
     auth: {
       onAuthStateChange: vi.fn(),
       getSession: vi.fn(),
@@ -24,33 +24,6 @@ vi.mock('../lib/supabase', () => ({
   isSupabaseConfigured: true,
   supabase: supabaseMock,
 }));
-
-interface MockResult {
-  data: unknown;
-  error: { code?: string; message: string } | null;
-}
-
-function createQuery(results: MockResult[]) {
-  const nextResult = () => results.shift() ?? { data: null, error: null };
-  const query = {
-    select: vi.fn(),
-    eq: vi.fn(),
-    upsert: vi.fn(),
-    single: vi.fn(() => Promise.resolve(nextResult())),
-    then: (onFulfilled: (result: MockResult) => unknown, onRejected?: (error: unknown) => unknown) =>
-      Promise.resolve(nextResult()).then(onFulfilled, onRejected),
-  };
-  query.select.mockReturnValue(query);
-  query.eq.mockReturnValue(query);
-  query.upsert.mockReturnValue(query);
-  return query;
-}
-
-function mockQuery(...results: MockResult[]) {
-  const query = createQuery(results);
-  supabaseMock.from.mockReturnValue(query);
-  return query;
-}
 
 const adminUser: User = {
   id: 'admin-user',
@@ -100,7 +73,7 @@ async function unmount(root: Root, container: HTMLDivElement) {
   container.remove();
 }
 
-describe('legacyWorkspaceRepository', () => {
+describe('legacyWorkspaceRepository normalized storage', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -113,90 +86,88 @@ describe('legacyWorkspaceRepository', () => {
     });
   });
 
-  it('returns the selected workspace row', async () => {
+  it('loads the caller workspace through the normalized RPC', async () => {
     const workspace = {
       user_id: 'owner-1',
-      club_name: 'Campus Arena',
+      club_name: 'Arena',
       data: { schemaVersion: 1 },
     };
-    const query = mockQuery({ data: workspace, error: null });
+    supabaseMock.rpc.mockResolvedValue({ data: [workspace], error: null });
 
     await expect(loadLegacyWorkspace('owner-1')).resolves.toEqual(workspace);
-    expect(supabaseMock.from).toHaveBeenCalledWith('club_workspaces');
-    expect(query.select).toHaveBeenCalledWith('*');
-    expect(query.eq).toHaveBeenCalledWith('user_id', 'owner-1');
-    expect(query.single).toHaveBeenCalledOnce();
+    expect(supabaseMock.rpc).toHaveBeenCalledWith('load_my_club_workspace');
   });
 
-  it('returns null when the workspace does not exist', async () => {
-    mockQuery({ data: null, error: { code: 'PGRST116', message: 'No rows found' } });
-
+  it('returns null when no workspace exists', async () => {
+    supabaseMock.rpc.mockResolvedValue({ data: [], error: null });
     await expect(loadLegacyWorkspace('owner-1')).resolves.toBeNull();
   });
 
-  it('propagates workspace SELECT errors', async () => {
-    const error = { code: '42501', message: 'permission denied' };
-    mockQuery({ data: null, error });
+  it('rejects a workspace response belonging to another user', async () => {
+    supabaseMock.rpc.mockResolvedValue({
+      data: [{ user_id: 'another-user', club_name: 'Other', data: {} }],
+      error: null,
+    });
+    await expect(loadLegacyWorkspace('owner-1')).rejects.toThrow(
+      'Yüklenen kulüp çalışma alanı oturum sahibiyle eşleşmiyor.'
+    );
+  });
 
+  it('propagates workspace read errors', async () => {
+    const error = { code: '42501', message: 'permission denied' };
+    supabaseMock.rpc.mockResolvedValue({ data: null, error });
     await expect(loadLegacyWorkspace('owner-1')).rejects.toBe(error);
   });
 
-  it('creates a workspace using the requested user ID and data', async () => {
+  it('creates a workspace via the atomic normalized save RPC and reads it back', async () => {
     const database = createEmptyDatabase();
     const workspace = { user_id: 'owner-2', club_name: 'Arena', data: database };
-    const query = mockQuery({ data: workspace, error: null });
+    supabaseMock.rpc
+      .mockResolvedValueOnce({ data: null, error: null })
+      .mockResolvedValueOnce({ data: [workspace], error: null });
 
     await expect(createLegacyWorkspace('owner-2', 'Arena', database)).resolves.toEqual(workspace);
-    expect(query.upsert).toHaveBeenCalledWith(
-      { user_id: 'owner-2', club_name: 'Arena', data: database },
-      { onConflict: 'user_id' }
-    );
-    expect(query.select).toHaveBeenCalledWith('*');
-    expect(query.single).toHaveBeenCalledOnce();
+    expect(supabaseMock.rpc).toHaveBeenNthCalledWith(1, 'save_my_club_workspace', {
+      p_club_name: 'Arena',
+      p_data: database,
+    });
+    expect(supabaseMock.rpc).toHaveBeenNthCalledWith(2, 'load_my_club_workspace');
   });
 
-  it('propagates workspace UPSERT errors', async () => {
+  it('propagates normalized save errors', async () => {
     const error = { code: '42501', message: 'permission denied' };
-    const database = createEmptyDatabase();
-    mockQuery({ data: null, error });
-
-    await expect(saveLegacyWorkspace('owner-3', database)).rejects.toBe(error);
+    supabaseMock.rpc.mockResolvedValue({ data: null, error });
+    await expect(saveLegacyWorkspace('owner-3', createEmptyDatabase())).rejects.toBe(error);
   });
 
-  it('saves the workspace data for the specified user', async () => {
+  it('saves normalized records and the compatibility backup atomically through one RPC', async () => {
     const database = createEmptyDatabase();
-    const query = mockQuery({ data: null, error: null });
+    supabaseMock.rpc.mockResolvedValue({ data: null, error: null });
 
     await saveLegacyWorkspace('owner-4', database);
 
-    expect(supabaseMock.from).toHaveBeenCalledWith('club_workspaces');
-    expect(query.upsert).toHaveBeenCalledWith(
-      {
-        user_id: 'owner-4',
-        club_name: database.settings.clubName,
-        data: database,
-      },
-      { onConflict: 'user_id' }
-    );
+    expect(supabaseMock.rpc).toHaveBeenCalledWith('save_my_club_workspace', {
+      p_club_name: database.settings.clubName,
+      p_data: database,
+    });
   });
 
-  it('loads an admin workspace through the repository', async () => {
+  it('loads an admin workspace through normalized records', async () => {
     const database = createEmptyDatabase();
     database.settings.clubName = 'Loaded Arena';
-    const query = mockQuery({
-      data: {
+    supabaseMock.rpc.mockResolvedValue({
+      data: [{
         user_id: adminUser.id,
         club_name: database.settings.clubName,
         data: database,
         updated_at: database.updatedAt,
-      },
+      }],
       error: null,
     });
 
     const { container, root } = await renderProvider(adminUser);
     try {
-      expect(supabaseMock.from).toHaveBeenCalledWith('club_workspaces');
-      expect(query.eq).toHaveBeenCalledWith('user_id', adminUser.id);
+      expect(supabaseMock.rpc).toHaveBeenCalledWith('load_my_club_workspace');
       expect(container.querySelector('[data-testid="workspace"]')?.textContent).toContain(
         '"clubName":"Loaded Arena","databaseReady":true'
       );
@@ -210,31 +181,31 @@ describe('legacyWorkspaceRepository', () => {
       ...adminUser,
       user_metadata: { club_name: 'Initial Arena' },
     };
-    const query = mockQuery(
-      { data: null, error: { code: 'PGRST116', message: 'No rows found' } },
-      {
-        data: {
+    const database = createEmptyDatabase();
+    database.settings.clubName = 'Initial Arena';
+    supabaseMock.rpc
+      .mockResolvedValueOnce({ data: [], error: null })
+      .mockResolvedValueOnce({ data: null, error: null })
+      .mockResolvedValueOnce({
+        data: [{
           user_id: user.id,
           club_name: 'Initial Arena',
-          data: createEmptyDatabase(),
-        },
+          data: database,
+        }],
         error: null,
-      }
-    );
+      });
 
     const { container, root } = await renderProvider(user);
     try {
-      expect(supabaseMock.from).toHaveBeenCalledTimes(2);
-      expect(query.upsert).toHaveBeenCalledWith(
-        {
-          user_id: user.id,
-          club_name: 'Initial Arena',
-          data: expect.objectContaining({
-            settings: expect.objectContaining({ clubName: 'Initial Arena' }),
-          }),
-        },
-        { onConflict: 'user_id' }
-      );
+      expect(supabaseMock.rpc).toHaveBeenCalledTimes(3);
+      expect(supabaseMock.rpc).toHaveBeenNthCalledWith(1, 'load_my_club_workspace');
+      expect(supabaseMock.rpc).toHaveBeenNthCalledWith(2, 'save_my_club_workspace', {
+        p_club_name: 'Initial Arena',
+        p_data: expect.objectContaining({
+          settings: expect.objectContaining({ clubName: 'Initial Arena' }),
+        }),
+      });
+      expect(supabaseMock.rpc).toHaveBeenNthCalledWith(3, 'load_my_club_workspace');
       expect(container.querySelector('[data-testid="workspace"]')?.textContent).toContain(
         '"clubName":"Initial Arena","databaseReady":true'
       );
@@ -246,7 +217,7 @@ describe('legacyWorkspaceRepository', () => {
   it('does not load a workspace for a normal user', async () => {
     const { container, root } = await renderProvider(regularUser);
     try {
-      expect(supabaseMock.from).not.toHaveBeenCalled();
+      expect(supabaseMock.rpc).not.toHaveBeenCalled();
       expect(container.querySelector('[data-testid="workspace"]')?.textContent).toContain(
         '"databaseReady":true,"workspaceError":""'
       );
