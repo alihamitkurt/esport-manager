@@ -1175,3 +1175,54 @@ body {
   .arena-admin-list-page .arena-page-heading > button { width: 100%; }
   .arena-admin-list-page .arena-entity-card { border-radius: 13px; }
 }
+
+
+/* Tournament operations workspace */
+.arena-tournament-detail,.arena-tournament-list { --tournament-accent:#d6b65f; --tournament-accent-soft:rgb(214 182 95 / 10%); }
+.arena-tournament-detail > div:first-child {
+  border:1px solid rgb(255 255 255 / 8%); border-radius:17px;
+  padding:16px; background:linear-gradient(145deg,#191b21,#121419);
+}
+.arena-tournament-detail h1 { font-size:clamp(1.25rem,2vw,1.75rem); font-weight:850; letter-spacing:-.04em; }
+.arena-tournament-detail > div:nth-child(2) {
+  display:flex; gap:7px; overflow-x:auto; border:1px solid rgb(255 255 255 / 7%);
+  border-radius:14px; padding:8px; background:#111318;
+  scrollbar-width:thin; scrollbar-color:#51472b transparent;
+}
+.arena-tournament-detail > div:nth-child(2) button { flex:none; border:1px solid transparent; border-radius:10px; }
+.arena-tournament-detail > div:nth-child(2) button[aria-current="page"],
+.arena-tournament-detail > div:nth-child(2) button:focus-visible {
+  border-color:rgb(214 182 95 / 35%); background:rgb(214 182 95 / 10%); color:#f4e3ae;
+}
+.arena-tournament-detail section,.arena-tournament-detail [class*="rounded-xl"][class*="border"] {
+  border-color:rgb(255 255 255 / 8%);
+}
+.arena-tournament-detail [class*="border-rose-800"],
+.arena-tournament-detail [class*="border-rose-900"] { border-color:rgb(214 182 95 / 42%) !important; }
+.arena-tournament-detail [class*="bg-rose-950"] { background-color:rgb(214 182 95 / 10%) !important; }
+.arena-tournament-detail [class*="text-rose-100"],
+.arena-tournament-detail [class*="text-rose-200"],
+.arena-tournament-detail [class*="text-rose-300"],
+.arena-tournament-detail [class*="text-rose-400"] { color:#e2c978 !important; }
+.arena-tournament-detail [class*="bg-rose-800"] { background-color:#a8893d !important; }
+.arena-tournament-detail [class*="hover\\:bg-rose-700"]:hover { background-color:#c4a64f !important; }
+.arena-tournament-detail [class*="focus\\:border-rose"] { border-color:#d6b65f !important; }
+.arena-tournament-list > div:first-child { gap:16px; }
+.arena-tournament-list h1 { font-size:clamp(1.5rem,2.4vw,2rem); font-weight:850; letter-spacing:-.045em; }
+.arena-tournament-list [role="tablist"] { border:1px solid rgb(255 255 255 / 8%); border-radius:13px; padding:5px; background:#121419; }
+.arena-tournament-list [role="tab"] { border-color:transparent; border-radius:9px; }
+.arena-tournament-list [role="tab"][aria-selected="true"] { border-color:rgb(214 182 95 / 35%); background:rgb(214 182 95 / 10%); color:#f0d991; }
+.arena-tournament-list [class*="bg-rose-800"] { background-color:#a8893d !important; }
+.arena-tournament-list [class*="border-rose-800"] { border-color:rgb(214 182 95 / 42%) !important; }
+.arena-tournament-list [class*="text-rose-100"],
+.arena-tournament-list [class*="text-rose-300"] { color:#e2c978 !important; }
+.arena-tournament-detail :is(input,select,textarea),
+.arena-tournament-list :is(input,select,textarea) { border-color:#353842; background-color:#0e1015; }
+.arena-tournament-detail :is(input,select,textarea):focus,
+.arena-tournament-list :is(input,select,textarea):focus { border-color:rgb(214 182 95 / 75%); box-shadow:0 0 0 3px rgb(214 182 95 / 9%); outline:none; }
+@media(max-width:640px) {
+  .arena-tournament-detail > div:first-child { padding:12px; }
+  .arena-tournament-detail > div:nth-child(2) { margin-inline:-2px; }
+  .arena-tournament-list [role="tablist"] { width:100%; overflow-x:auto; }
+  .arena-tournament-list [role="tab"] { flex:none; }
+}
