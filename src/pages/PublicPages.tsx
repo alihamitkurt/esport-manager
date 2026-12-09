@@ -661,6 +661,73 @@ export const PublicTournamentDetailPage: React.FC = () => {
               )}
             </div>
           )}
+          {tournament.competition.teams.length > 0 && (
+            <section className="mt-8 border-t border-bozok-border pt-7">
+              <h2 className="text-lg font-bold text-bozok-text">Turnuva takımları</h2>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {tournament.competition.teams.map((team) => (
+                  <div key={team.id} className="rounded-xl border border-bozok-border bg-bozok-secondary p-4">
+                    <div className="font-bold text-bozok-text">{team.name}</div>
+                    <p className="mt-1 text-xs text-bozok-muted">{team.roster_count} kadro üyesi</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+          {tournament.competition.fixtures.length > 0 && (
+            <section className="mt-8 border-t border-bozok-border pt-7">
+              <h2 className="text-lg font-bold text-bozok-text">Fikstür ve sonuçlar</h2>
+              <div className="mt-4 space-y-2">
+                {tournament.competition.fixtures.map((match) => (
+                  <div key={match.id} className="rounded-xl border border-bozok-border bg-bozok-secondary p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-bozok-muted">
+                      <span>{match.round_label || 'Karşılaşma'}</span>
+                      <span>{match.scheduled_at ? new Date(match.scheduled_at).toLocaleString('tr-TR') : 'Tarih açıklanmadı'}</span>
+                    </div>
+                    <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+                      <span className="truncate text-right text-sm font-semibold text-bozok-text">{match.team_a_name}</span>
+                      <Badge>{match.score_a ?? '—'} : {match.score_b ?? '—'}</Badge>
+                      <span className="truncate text-sm font-semibold text-bozok-text">{match.team_b_name}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+          {tournament.competition.bracket.length > 0 && (
+            <section className="mt-8 border-t border-bozok-border pt-7">
+              <h2 className="text-lg font-bold text-bozok-text">Turnuva ağacı</h2>
+              <div className="mt-4 grid gap-3 md:grid-cols-2">
+                {tournament.competition.bracket.map((match) => (
+                  <div key={match.match_id} className="rounded-xl border border-bozok-border bg-bozok-secondary p-4">
+                    <div className="flex items-center justify-between gap-2 text-xs text-bozok-muted">
+                      <span>Tur {match.round_index + 1} · Maç {match.match_order + 1}</span>
+                      <span>{match.best_of}</span>
+                    </div>
+                    <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+                      <span className="truncate text-right text-sm font-semibold text-bozok-text">{match.team_a_name}</span>
+                      <Badge>{match.score_a ?? '—'} : {match.score_b ?? '—'}</Badge>
+                      <span className="truncate text-sm font-semibold text-bozok-text">{match.team_b_name}</span>
+                    </div>
+                    {match.winner_team_name && <p className="mt-2 text-xs font-semibold text-emerald-500">Kazanan: {match.winner_team_name}</p>}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+          {tournament.competition.external_results.length > 0 && (
+            <section className="mt-8 border-t border-bozok-border pt-7">
+              <h2 className="text-lg font-bold text-bozok-text">Dış turnuva dereceleri</h2>
+              <div className="mt-4 space-y-2">
+                {tournament.competition.external_results.map((result, index) => (
+                  <div key={`${result.team_name}-${index}`} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-bozok-border bg-bozok-secondary p-3">
+                    <span className="font-semibold text-bozok-text">{result.team_name}</span>
+                    <Badge>{result.placement}</Badge>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
         </Card>
       </div>
     );
