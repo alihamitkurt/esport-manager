@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, BarChart3, Gamepad2, Heart, MessageCircle, Search, Send, Shield, Trash2, Trophy, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, BarChart3, Flag, Gamepad2, Heart, MessageCircle, Search, Send, Shield, Trash2, Trophy, Users } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { useEsports } from '../context/EsportsContext';
 import { isSupabaseConfigured } from '../lib/supabase';
@@ -11,7 +11,7 @@ import { Avatar } from '../components/ui';
 import { Badge, Card, DataTable, EmptyState, LoadingState } from '../components/ui';
 import { PLATFORM_BRAND } from '../constants/brand';
 import { ensureMyPlayerIdentity } from '../repositories/playerTeamRepository';
-import { createCommunityComment, createCommunityPost, deleteCommunityPost, listCommunityPosts, toggleCommunityReaction, type CommunityPost } from '../repositories/communityRepository';
+import { createCommunityComment, createCommunityPost, deleteCommunityPost, listCommunityPosts, reportCommunityPost, toggleCommunityReaction, type CommunityPost } from '../repositories/communityRepository';
 import { listPublicEvents, type PublicEvent } from '../repositories/publicEventRepository';
 import { getPublicPlayerCareer, getPublicPlayerProfile, listPublicPlayerProfiles, type PublicPlayerCareer, type PublicProfile, type PublicProfileListItem } from '../repositories/publicProfileRepository';
 import {
@@ -1075,6 +1075,28 @@ export const PublicNewsPage: React.FC = () => {
     }
   };
 
+  const handleReport = async (post: CommunityPost) => {
+    if (!authUser || post.author_profile_id === profileId) return;
+    const reason = window.prompt('Bu gönderiyi neden şikâyet ediyorsun?');
+    if (!reason?.trim()) return;
+    setBusy(post.id);
+    setError('');
+    try {
+      await reportCommunityPost({
+        reporterId: authUser.id,
+        authorProfileId: post.author_profile_id,
+        postId: post.id,
+        postBody: post.body,
+        reason,
+      });
+      window.alert('Şikâyetin moderasyon ekibine iletildi.');
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Şikâyet gönderilemedi.');
+    } finally {
+      setBusy('');
+    }
+  };
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <PageHeading eyebrow="Oyuncu topluluğu" title="Topluluk akışı" description="Turnuvaları konuş, takımını tanıt, başarılarını paylaş ve diğer oyuncularla etkileşime geç." />
@@ -1120,6 +1142,7 @@ export const PublicNewsPage: React.FC = () => {
                   </div>
                   <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-7 text-bozok-text">{post.body}</p>
                 </div>
+                {authUser && profileId !== post.author_profile_id && <button type="button" aria-label="Gönderiyi şikâyet et" disabled={busy === post.id} onClick={() => void handleReport(post)} className="rounded-lg p-2 text-bozok-muted hover:bg-rose-950/40 hover:text-rose-300"><Flag className="h-4 w-4" /></button>}
                 {profileId === post.author_profile_id && <button type="button" aria-label="Gönderiyi sil" disabled={busy === post.id} onClick={() => void handleDelete(post.id)} className="rounded-lg p-2 text-bozok-muted hover:bg-rose-950/40 hover:text-rose-300"><Trash2 className="h-4 w-4" /></button>}
               </div>
               <div className="mt-4 flex items-center gap-4 border-t border-bozok-border pt-3">
