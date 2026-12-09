@@ -5,9 +5,9 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useEsports } from '../context/EsportsContext';
 import { PlayerAccountProfile, PlayerGameAccount, PlayerSocialLink } from '../types/accountProfile';
 import { DEFAULT_SETTINGS } from '../services/storage';
-import { Avatar, Badge, Button, Card, EmptyState, Input, Tabs } from '../components/ui';
+import { Avatar, Badge, Button, Card, EmptyState, Input, LoadingState, Tabs } from '../components/ui';
 import { MyTeamsPage } from './PlayerTeamPages';
-import { ensureMyPlayerIdentity } from '../repositories/playerTeamRepository';
+import { ensureMyPlayerIdentity, listMyTournaments, type MyTournamentRow } from '../repositories/playerTeamRepository';
 
 const profileTabs = [
   { id: 'general', label: 'Genel bilgiler' },
@@ -24,6 +24,83 @@ const hintClass = 'text-xs font-normal leading-5 text-bozok-muted';
 
 function getDisplayName(profile: PlayerAccountProfile, email: string): string {
   return profile.username || email.split('@')[0] || 'Oyuncu';
+}
+
+function MyTournamentsPage() {
+  const [tournaments, setTournaments] = useState<MyTournamentRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  const load = async () => {
+    setLoading(true);
+    setError('');
+    try {
+      setTournaments(await listMyTournaments());
+    } catch (loadError) {
+      setError(loadError instanceof Error ? loadError.message : 'Turnuva geçmişi yüklenemedi.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => { void load(); }, []);
+
+  const participationLabel: Record<MyTournamentRow['participation_status'], string> = {
+    pending: 'Başvuru bekliyor',
+    approved: 'Katılım onaylandı',
+    rejected: 'Başvuru reddedildi',
+    withdrawn: 'Başvurudan çekildin',
+    disqualified: 'Diskalifiye',
+  };
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+      <Link to="/profile" className="text-sm font-semibold text-bozok-muted hover:text-bozok-text">
+        ← Profilime dön
+      </Link>
+      <header className="mb-6 mt-6">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-bozok-primary">Kişisel alan</p>
+        <h1 className="mt-2 text-3xl font-black text-bozok-text">Turnuvalarım</h1>
+        <p className="mt-2 text-sm text-bozok-muted">Bireysel başvuruların ve aktif üyesi olduğun takımların turnuva kayıtları.</p>
+      </header>
+      {loading ? (
+        <LoadingState label="Turnuva geçmişin yükleniyor..." />
+      ) : error ? (
+        <Card className="p-5">
+          <p role="alert" className="text-sm text-red-300">{error}</p>
+          <Button className="mt-4" variant="secondary" onClick={() => void load()}>Yeniden dene</Button>
+        </Card>
+      ) : tournaments.length === 0 ? (
+        <EmptyState
+          title="Henüz turnuva kaydın yok"
+          description="Bir turnuvaya bireysel başvurduğunda veya aktif üyesi olduğun takım turnuvaya katıldığında kayıtların burada görünecek."
+        />
+      ) : (
+        <section aria-label="Katıldığım turnuvalar" className="grid gap-4 sm:grid-cols-2">
+          {tournaments.map((item) => (
+            <Card key={item.tournament_id} className="p-5">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-bozok-primary">{item.game_name}</p>
+                  <h2 className="mt-1 text-lg font-bold text-bozok-text">{item.tournament_name}</h2>
+                </div>
+                <Badge tone={item.participation_status === 'approved' ? 'green' : item.participation_status === 'rejected' || item.participation_status === 'disqualified' ? 'red' : 'amber'}>
+                  {participationLabel[item.participation_status]}
+                </Badge>
+              </div>
+              <p className="mt-3 text-sm text-bozok-muted">
+                {item.entry_type === 'team' ? `Takım: ${item.team_name || 'Takım kaydı'}` : 'Bireysel katılım'}
+              </p>
+              <p className="mt-1 text-xs text-bozok-muted">
+                {item.starts_at ? new Date(item.starts_at).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' }) : 'Tarih henüz açıklanmadı'}
+              </p>
+              <p className="mt-3 text-xs text-bozok-muted">Turnuva durumu: {item.tournament_status}</p>
+            </Card>
+          ))}
+        </section>
+      )}
+    </div>
+  );
 }
 
 export const AccountProfilePage: React.FC = () => {
@@ -51,23 +128,7 @@ export const AccountProfilePage: React.FC = () => {
     return <MyTeamsPage />;
   }
 
-  if (tab === 'tournaments') {
-    return (
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-        <Link to="/profile" className="text-sm font-semibold text-bozok-muted hover:text-bozok-text">
-          ← Profilime dön
-        </Link>
-        <header className="mb-6 mt-6">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-bozok-primary">Kişisel alan</p>
-          <h1 className="mt-2 text-3xl font-black text-bozok-text">Turnuvalarım</h1>
-        </header>
-        <EmptyState
-          title="Turnuva geçmişi bulunmuyor"
-          description="Hesap ile takım ve turnuva kayıtları arasında henüz bir üyelik ilişkisi bulunmuyor. Bu ilişki, çoklu organizasyon şeması ve sunucu tarafı yetkilendirme tasarımı onaylandıktan sonra bağlanabilir."
-        />
-      </div>
-    );
-  }
+  if (tab === 'tournaments') return <MyTournamentsPage />;
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
