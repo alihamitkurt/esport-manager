@@ -130,7 +130,7 @@ export const AdminLayout: React.FC = () => {
         )}
 
         <aside
-          className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-bozok-border bg-bozok-bg-secondary transition-transform duration-200 lg:translate-x-0 ${
+          className={`arena-admin-sidebar fixed inset-y-0 left-0 z-40 flex w-[17rem] flex-col border-r border-bozok-border bg-bozok-bg-secondary transition-transform duration-200 lg:translate-x-0 ${
             mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
