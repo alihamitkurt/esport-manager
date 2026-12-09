@@ -12,6 +12,12 @@ import { isSupabaseConfigured } from '../lib/supabase';
 import { listPublicTournaments, type PublicTournament } from '../repositories/publicCommunityRepository';
 import { isPublicTournamentInDiscovery } from '../services/tournamentVisibility';
 
+const publicStatusLabels: Record<string, string> = {
+  draft: 'Taslak', planned: 'Planlandı', registration_open: 'Kayıt açık',
+  registration_closed: 'Kayıt kapalı', ongoing: 'Devam ediyor',
+  completed: 'Tamamlandı', cancelled: 'İptal edildi',
+};
+
 export const PublicHomePage: React.FC = () => {
   const { db, databaseReady } = useEsports();
   const [publicTournaments, setPublicTournaments] = useState<PublicTournament[]>([]);
@@ -175,7 +181,6 @@ export const PublicHomePage: React.FC = () => {
               Tüm haberler <ArrowRight className="h-4 w-4" />
             </Link>
           </Card>
-        </section>
         </section>
       </div>
     </div>
