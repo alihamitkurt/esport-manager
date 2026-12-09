@@ -1226,3 +1226,23 @@ body {
   .arena-tournament-list [role="tablist"] { width:100%; overflow-x:auto; }
   .arena-tournament-list [role="tab"] { flex:none; }
 }
+
+
+.arena-bracket-workspace > header,.arena-fixtures-workspace > header {
+  border:1px solid rgb(255 255 255 / 8%); border-radius:15px; padding:15px;
+  background:linear-gradient(145deg,#191b21,#121419);
+}
+.arena-bracket-workspace article,.arena-fixtures-workspace article {
+  border-color:rgb(255 255 255 / 9%); border-radius:13px;
+  background:linear-gradient(145deg,#1b1e25,#121419);
+  box-shadow:0 10px 24px rgb(0 0 0 / 14%);
+}
+.arena-bracket-workspace article button:hover { background:rgb(214 182 95 / 4%); }
+.arena-bracket-workspace [class*="bg-rose-800"] { background-color:#a8893d !important; }
+.arena-bracket-workspace [class*="text-rose-300"],
+.arena-fixtures-workspace [class*="text-rose-300"] { color:#e2c978 !important; }
+.arena-bracket-workspace [class*="border-rose-900"] { border-color:rgb(214 182 95 / 38%) !important; }
+.arena-bracket-workspace [class*="bg-rose-950"] { background-color:rgb(214 182 95 / 8%) !important; }
+.arena-fixtures-workspace section { border-color:rgb(255 255 255 / 8%); border-radius:14px; }
+.arena-fixtures-workspace table thead { background:#1b1d23; }
+.arena-fixtures-workspace table tbody tr:hover { background:rgb(214 182 95 / 4%); }
