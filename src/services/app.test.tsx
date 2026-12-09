@@ -218,7 +218,7 @@ describe('App UI Integration', () => {
     const clickButton = async (button: HTMLButtonElement) => {
       await act(async () => button.click());
     };
-    const teamsNav = Array.from(container.querySelectorAll('aside nav button')).find((button) =>
+    const teamsNav = Array.from(container.querySelectorAll('nav[aria-label="Yönetim menüsü"] button')).find((button) =>
       button.textContent?.includes('Takımlar')
     ) as HTMLButtonElement;
     await clickButton(teamsNav);
@@ -604,7 +604,7 @@ describe('App UI Integration', () => {
     await renderApp(root);
 
     const settingsButton = Array.from(container.querySelectorAll('button')).find((button) =>
-      button.textContent?.includes('Ayarlar / Yedekleme')
+      button.textContent?.includes('Sistem ayarları')
     );
     await act(async () => settingsButton!.click());
     const textInputs = Array.from(container.querySelectorAll('input[type="text"]')) as HTMLInputElement[];
@@ -707,7 +707,7 @@ describe('App UI Integration', () => {
     await renderApp(root);
 
     const playersButton = Array.from(container.querySelectorAll('button')).find((button) =>
-      button.textContent?.includes('Oyuncu Havuzu')
+      button.textContent?.includes('Oyuncular')
     );
     await act(async () => playersButton!.click());
     const importButton = Array.from(container.querySelectorAll('button')).find((button) =>
