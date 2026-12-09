@@ -14,7 +14,6 @@ const publicLinks = [
   { to: '/teams', label: 'Takımlar' },
   { to: '/leaderboard', label: 'Sıralamalar' },
   { to: '/events', label: 'Etkinlikler' },
-  { to: '/news', label: 'Topluluk' },
 ];
 
 export const PublicLayout: React.FC = () => {
@@ -149,7 +148,6 @@ export const PublicLayout: React.FC = () => {
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm text-bozok-muted">
             <Link to="/about" className="hover:text-bozok-text">Hakkımızda</Link>
-            <Link to="/news" className="hover:text-bozok-text">Topluluk</Link>
             {discordInviteUrl && (
               <a href={discordInviteUrl} target="_blank" rel="noreferrer" className="hover:text-bozok-text">
                 Discord topluluğu
