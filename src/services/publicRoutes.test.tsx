@@ -1,16 +1,9 @@
 import { act } from 'react';
 import { createRoot, Root } from 'react-dom/client';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import App from '../App';
 import { LocalStorageAdapter, STORAGE_KEY } from './storage';
 
-vi.mock('../repositories/playerTeamRepository', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../repositories/playerTeamRepository')>();
-  return {
-    ...actual,
-    subscribeToMyNotifications: vi.fn().mockResolvedValue(() => {}),
-  };
-});
 
 describe('public platform routes', () => {
   let root: Root | undefined;
