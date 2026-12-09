@@ -12,7 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { AppSection, Tournament } from '../types/esports';
+import { Tournament } from '../types/esports';
 import { useEsports } from '../context/EsportsContext';
 import { APPLICATION_NAME } from '../constants/brand';
 import { DEFAULT_SETTINGS } from '../services/storage';
