@@ -151,7 +151,7 @@ export const ClubTeamsPage: React.FC = () => {
           type="button"
           onClick={openCreateForm}
           disabled={db.games.length === 0}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-700 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_0_16px_rgba(var(--theme-rgb),0.25)] transition hover:bg-bozok-primary/10 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
+          className="bozok-button-primary inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold shadow-[0_0_16px_rgba(var(--theme-rgb),0.25)] transition disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
         >
           <Plus className="h-4 w-4" />
           Yeni Takım Oluştur
@@ -205,7 +205,7 @@ export const ClubTeamsPage: React.FC = () => {
             <button
               type="button"
               onClick={openCreateForm}
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-accent-700 px-4 py-2 text-sm font-semibold text-white hover:bg-bozok-primary/10"
+              className="bozok-button-primary mt-5 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold"
             >
               <Plus className="h-4 w-4" />
               İlk Takımı Oluştur
