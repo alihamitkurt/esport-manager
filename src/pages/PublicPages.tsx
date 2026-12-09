@@ -53,7 +53,7 @@ export const PublicPlayersPage: React.FC = () => {
       <PageHeading
         eyebrow="Oyuncu kadrosu"
         title="Oyuncular"
-        description="Topluluğa katılan oyuncuları keşfet, oyun profillerini incele ve rekabet edeceğin kişileri bul."
+        description="Topluluklarda yer alan oyuncuların oyun profilleri ve rekabet bilgileri. Topluluğa katılan oyuncuları keşfet, oyun profillerini incele ve rekabet edeceğin kişileri bul."
       />
       <section aria-labelledby="community-player-profiles">
         <div className="mb-4 flex items-center justify-between gap-3">
