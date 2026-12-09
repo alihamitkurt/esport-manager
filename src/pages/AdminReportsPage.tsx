@@ -102,7 +102,7 @@ export const AdminReportsPage: React.FC = () => {
       <div className="flex flex-wrap gap-2">
         {(['pending','reviewing','resolved','rejected','all'] as const).map((value) => <button key={value} type="button" onClick={() => setFilter(value)} className={`rounded-lg border px-3 py-2 text-xs font-bold ${filter === value ? 'border-bozok-primary/50 bg-bozok-primary/10 text-bozok-primary' : 'border-bozok-border text-bozok-muted hover:text-bozok-text'}`}>{value === 'all' ? 'Tümü' : statusLabels[value]}</button>)}
       </div>
-      {error && <p role="alert" className="rounded-xl border border-rose-900/50 bg-rose-950/30 p-3 text-sm text-rose-200">{error}</p>}
+      {error && <p role="alert" className="rounded-xl border border-bozok-primary/35 bg-bozok-primary/10 p-3 text-sm text-bozok-primary">{error}</p>}
       {notice && <p role="status" className="rounded-xl border border-emerald-900/40 bg-emerald-950/20 p-3 text-sm text-emerald-200">{notice}</p>}
       {loading ? <LoadingState label="Şikâyetler yükleniyor..." /> : filtered.length === 0 ? <EmptyState title="Bu filtrede şikâyet yok" description="Yeni bildirimler geldiğinde burada listelenecek." /> : (
         <div className="space-y-3">
@@ -124,7 +124,7 @@ export const AdminReportsPage: React.FC = () => {
                   <div className="flex flex-wrap gap-2">
                     <button type="button" disabled={savingId === report.id} onClick={() => void updateReport(report,'reviewing')} className="rounded-lg border border-bozok-border px-3 py-2 text-xs font-bold text-bozok-text hover:bg-bozok-secondary">İncelemeye al</button>
                     <button type="button" disabled={savingId === report.id} onClick={() => void updateReport(report,'resolved')} className="inline-flex items-center gap-1 rounded-lg bg-emerald-900/40 px-3 py-2 text-xs font-bold text-emerald-200 hover:bg-emerald-900/60"><CheckCheck className="h-3.5 w-3.5" /> Çözüldü</button>
-                    <button type="button" disabled={savingId === report.id} onClick={() => void updateReport(report,'rejected')} className="rounded-lg border border-rose-900/50 px-3 py-2 text-xs font-bold text-rose-200 hover:bg-rose-950/30">Reddet</button>
+                    <button type="button" disabled={savingId === report.id} onClick={() => void updateReport(report,'rejected')} className="rounded-lg border border-bozok-primary/35 px-3 py-2 text-xs font-bold text-bozok-primary hover:bg-bozok-primary/10">Reddet</button>
                   </div>
                 </div>
               </Card>
