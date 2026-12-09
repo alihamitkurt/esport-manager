@@ -89,7 +89,7 @@ export const PlayerDetailModal: React.FC<PlayerDetailModalProps> = ({
       <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-zinc-800 bg-[#14161d] p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-3 border-b border-zinc-800 pb-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-rose-900/60 bg-rose-950/60 text-rose-400">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-bozok-primary/35 bg-bozok-primary/10 text-bozok-primary">
               <User className="h-5 w-5" />
             </div>
             <div>
@@ -142,7 +142,7 @@ export const PlayerDetailModal: React.FC<PlayerDetailModalProps> = ({
           {snap && (
             <div className="rounded-lg border border-zinc-800 bg-[#101218] p-3.5">
               <div className="mb-2 flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-xs font-semibold text-rose-300 uppercase">
+                <span className="flex items-center gap-1.5 text-xs font-semibold text-bozok-primary uppercase">
                   <Gamepad2 className="h-4 w-4" />
                   Turnuva Katılım Anındaki Oyun Bilgisi
                 </span>
@@ -204,7 +204,7 @@ export const PlayerDetailModal: React.FC<PlayerDetailModalProps> = ({
           {!snap && player && (
             <div className="rounded-lg border border-zinc-800 bg-[#101218] p-3.5">
               <div className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold text-zinc-300 uppercase">
-                <Gamepad2 className="h-4 w-4 text-rose-400" />
+                <Gamepad2 className="h-4 w-4 text-bozok-primary" />
                 Oyun Profilleri ({player.gameProfiles.length})
               </div>
               {player.gameProfiles.length === 0 ? (
@@ -262,7 +262,7 @@ export const PlayerDetailModal: React.FC<PlayerDetailModalProps> = ({
           {/* Custom Info Boxes */}
           <div className="rounded-lg border border-zinc-800 bg-[#101218] p-3.5">
             <div className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold text-zinc-300 uppercase">
-              <Tag className="h-4 w-4 text-rose-400" />
+              <Tag className="h-4 w-4 text-bozok-primary" />
               Özel Bilgi Kutuları ({customFields.length})
             </div>
             {customFields.length === 0 ? (
@@ -275,7 +275,7 @@ export const PlayerDetailModal: React.FC<PlayerDetailModalProps> = ({
                     className="rounded-lg border border-zinc-800 bg-[#151821] p-3"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-rose-300">{cf.title}</span>
+                      <span className="text-xs font-semibold text-bozok-primary">{cf.title}</span>
                     </div>
                     <div className="mt-1 flex items-center gap-1 font-mono text-sm text-zinc-100">
                       <span className="break-all">{cf.value}</span>
@@ -297,7 +297,7 @@ export const PlayerDetailModal: React.FC<PlayerDetailModalProps> = ({
                 onClose();
                 onEdit(player);
               }}
-              className="rounded-lg border border-rose-800 bg-rose-950/60 px-4 py-2 text-sm font-medium text-rose-100 hover:bg-rose-900/70"
+              className="rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 px-4 py-2 text-sm font-medium text-bozok-primary hover:bg-bozok-primary/10"
             >
               Profili Düzenle
             </button>
