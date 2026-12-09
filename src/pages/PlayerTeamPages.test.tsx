@@ -2,7 +2,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { MyTeamDetailPage, MyTeamsPage, NotificationsPage } from './PlayerTeamPages';
+import { getNotificationDestination, MyTeamDetailPage, MyTeamsPage, NotificationsPage } from './PlayerTeamPages';
 
 const { repositoryMock } = vi.hoisted(() => ({
   repositoryMock: {
@@ -274,5 +274,31 @@ describe('NotificationsPage', () => {
     } finally {
       await unmount(root, container);
     }
+  });
+});
+
+
+describe('notification destinations', () => {
+  const notification = (type: string, payload: Record<string, unknown> = {}) => ({
+    id: 'notification_1',
+    type,
+    title: 'Test bildirimi',
+    body: null,
+    payload,
+    read_at: null,
+    created_at: '2026-12-09T12:00:00.000Z',
+  });
+
+  it('opens the relevant area for friend, team, tournament and event notifications', () => {
+    expect(getNotificationDestination(notification('friend_request'))).toBe('/friends');
+    expect(getNotificationDestination(notification('team_invitation', { team_id: 'team/one' })))
+      .toBe('/profile/teams/team%2Fone');
+    expect(getNotificationDestination(notification('tournament_registration', { tournament_id: 'cup/one' })))
+      .toBe('/tournaments/cup%2Fone');
+    expect(getNotificationDestination(notification('event_published'))).toBe('/events');
+  });
+
+  it('does not treat unknown notification types as navigable links', () => {
+    expect(getNotificationDestination(notification('system_announcement'))).toBeNull();
   });
 });
