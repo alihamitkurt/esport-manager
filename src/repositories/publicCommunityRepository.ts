@@ -115,8 +115,8 @@ export async function listPublicTeams(): Promise<PublicTeam[] | null> {
   return rows(data, 'Herkese açık takımlar').map(mapTeam);
 }
 
-export async function getPublicTeam(teamId: string): Promise<PublicTeamDetail | null | undefined> {
-  if (!supabase) return undefined;
+export async function getPublicTeam(teamId: string): Promise<PublicTeamDetail | null> {
+  if (!supabase) return null;
   const { data, error } = await supabase.rpc('get_public_team', { p_team_id: teamId });
   if (error) throw error;
   const result = rows(data, 'Takım detayı');
@@ -131,8 +131,8 @@ export async function listPublicTournaments(): Promise<PublicTournament[] | null
   return rows(data, 'Herkese açık turnuvalar').map(mapTournament);
 }
 
-export async function getPublicTournament(tournamentId: string): Promise<PublicTournamentDetail | null | undefined> {
-  if (!supabase) return undefined;
+export async function getPublicTournament(tournamentId: string): Promise<PublicTournamentDetail | null> {
+  if (!supabase) return null;
   const { data, error } = await supabase.rpc('get_public_tournament', { p_tournament_id: tournamentId });
   if (error) throw error;
   const result = rows(data, 'Turnuva detayı');
