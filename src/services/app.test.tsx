@@ -106,7 +106,7 @@ describe('App UI Integration', () => {
 
     // Navigate to Players Pool
     const playersNavBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('Oyuncu Havuzu')
+      b.textContent?.includes('Oyuncular')
     );
     await act(async () => {
       playersNavBtn!.click();
@@ -258,7 +258,7 @@ describe('App UI Integration', () => {
       substituteIds: [substitute.player.id],
     });
 
-    const tournamentsNav = Array.from(container.querySelectorAll('aside nav button')).find((button) =>
+    const tournamentsNav = Array.from(container.querySelectorAll('nav[aria-label="Yönetim menüsü"] button')).find((button) =>
       button.textContent?.includes('Turnuvalar')
     ) as HTMLButtonElement;
     await clickButton(tournamentsNav);
@@ -856,7 +856,7 @@ describe('App UI Integration', () => {
       await act(async () => button.click());
     };
     const playersNav = Array.from(container.querySelectorAll('button')).find((button) =>
-      button.textContent?.includes('Oyuncu Havuzu')
+      button.textContent?.includes('Oyuncular')
     ) as HTMLButtonElement;
     await clickButton(playersNav);
     await clickButton(container.querySelector('button[title="Sil"]') as HTMLButtonElement);
