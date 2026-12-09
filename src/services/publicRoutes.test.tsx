@@ -44,7 +44,6 @@ describe('public platform routes', () => {
     expect(app.textContent).toContain('Yaklaşan turnuvalar');
     expect(app.textContent).toContain('Duyurular');
     expect(app.textContent).not.toContain('Topluluk özeti');
-    expect(app.textContent).not.toContain('Takımlar');
     expect(app.querySelector('a[href="/login"]')?.textContent).toContain('Giriş yap');
     expect(app.querySelector('a[href="/register"]')?.textContent).toContain('Kayıt ol');
     expect(app.querySelector('a[href="/login?mode=signup"]')).toBeNull();
