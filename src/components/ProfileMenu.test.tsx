@@ -29,7 +29,7 @@ describe('ProfileMenu', () => {
 
     await act(async () => {
       root.render(
-        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <BrowserRouter>
           <ProfileMenu
             email="player@example.com"
             profile={{ ...EMPTY_PLAYER_ACCOUNT_PROFILE, username: 'player_one' }}
@@ -76,7 +76,7 @@ describe('ProfileMenu', () => {
 
     await act(async () => {
       root.render(
-        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <BrowserRouter>
           <ProfileMenu
             email="player@example.com"
             profile={EMPTY_PLAYER_ACCOUNT_PROFILE}
