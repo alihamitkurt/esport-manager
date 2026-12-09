@@ -134,14 +134,14 @@ export const AdminLayout: React.FC = () => {
             mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
-          <div className="flex h-[4.5rem] items-center justify-between border-b border-bozok-border px-5">
+          <div className="flex h-[5rem] items-center justify-between border-b border-bozok-border px-5">
             <BrandLockup />
             <span className="hidden rounded-md border border-bozok-border px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-bozok-muted lg:inline-flex">
               Yönetim
             </span>
           </div>
 
-          <div className="m-3 rounded-xl border border-bozok-border bg-bozok-card p-3">
+          <div className="arena-admin-org m-3 rounded-2xl border border-bozok-border bg-bozok-card p-4">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-bozok-primary/30 bg-bozok-primary/10 text-bozok-primary">
                 {db.settings.profileImageDataUrl ? (
@@ -184,7 +184,7 @@ export const AdminLayout: React.FC = () => {
                   type="button"
                   aria-current={active ? 'page' : undefined}
                   onClick={() => navigateTo(item.path)}
-                  className={`flex w-full items-center justify-between rounded-lg border px-3 py-2.5 text-left text-sm font-semibold transition ${
+                  className={`arena-admin-nav flex w-full items-center justify-between rounded-xl border px-3 py-3 text-left text-sm font-semibold transition ${
                     active
                       ? 'border-bozok-primary/40 bg-bozok-primary/10 text-bozok-text'
                       : 'border-transparent text-bozok-muted hover:bg-bozok-card hover:text-bozok-text'
@@ -252,7 +252,7 @@ export const AdminLayout: React.FC = () => {
           </div>
         </aside>
 
-        <div className="min-w-0 pt-14 lg:ml-72 lg:pt-0">
+        <div className="min-w-0 pt-14 lg:ml-[17rem] lg:pt-0">
           <div className="mx-auto min-h-screen max-w-[1500px] px-4 pb-10 pt-5 sm:px-6 lg:px-8 lg:pt-8">
             <div className="mb-6 hidden items-center justify-between border-b border-bozok-border pb-4 lg:flex">
               <div>
