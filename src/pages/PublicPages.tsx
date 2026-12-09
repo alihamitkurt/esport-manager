@@ -144,7 +144,7 @@ export const PublicPlayersPage: React.FC = () => {
           <LoadingState label="Oyuncu profilleri yükleniyor..." />
         ) : profileError ? (
           <Card className="p-5">
-            <p role="alert" className="text-sm text-red-300">{profileError}</p>
+            <p role="alert" className="text-sm text-bozok-primary">{profileError}</p>
           </Card>
         ) : profiles.length ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -388,7 +388,7 @@ export const PublicTeamsPage: React.FC = () => {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <PageHeading eyebrow="Takım kadroları" title="Takımlar" description="Yayımlanan rekabetçi takım kadrolarını keşfet." />
       {loading ? <LoadingState label="Takımlar yükleniyor..." /> : error ? (
-        <Card className="p-5"><p role="alert" className="text-sm text-red-300">{error}</p></Card>
+        <Card className="p-5"><p role="alert" className="text-sm text-bozok-primary">{error}</p></Card>
       ) : hasTeams ? (
         <>
         <PublicSearchInput value={search} onChange={setSearch} placeholder="Takım, etiket, oyun veya üniversite ara..." />
@@ -540,7 +540,7 @@ export const PublicTournamentsPage: React.FC = () => {
       {loading ? (
         <LoadingState label="Turnuvalar yükleniyor..." />
       ) : error ? (
-        <Card className="p-5"><p role="alert" className="text-sm text-red-300">{error}</p></Card>
+        <Card className="p-5"><p role="alert" className="text-sm text-bozok-primary">{error}</p></Card>
       ) : hasTournaments ? (
         <>
           <PublicSearchInput
@@ -897,7 +897,7 @@ export const PublicLeaderboardPage: React.FC = () => {
             <h2 className="font-bold text-bozok-text">Genel takım sıralaması</h2>
             <p className="mt-1 text-xs text-bozok-muted">Açık turnuvalardaki tamamlanmış maçlar · Galibiyet 3, beraberlik 1 puan</p>
           </div>
-          {globalLoading ? <div className="p-5"><LoadingState label="Genel sıralama hesaplanıyor..." /></div> : globalError ? <p role="alert" className="p-5 text-sm text-rose-300">{globalError}</p> : globalStandings.length ? (
+          {globalLoading ? <div className="p-5"><LoadingState label="Genel sıralama hesaplanıyor..." /></div> : globalError ? <p role="alert" className="p-5 text-sm text-bozok-primary">{globalError}</p> : globalStandings.length ? (
             <DataTable
               caption="Genel takım sıralaması"
               rows={globalStandings}
@@ -921,7 +921,7 @@ export const PublicLeaderboardPage: React.FC = () => {
             <h2 className="font-bold text-bozok-text">Oyuncu sıralaması</h2>
             <p className="mt-1 text-xs text-bozok-muted">Bireysel açık turnuvalardaki onaylanmış maç sonuçlarına göre</p>
           </div>
-          {playerRankingsLoading ? <div className="p-5"><LoadingState label="Oyuncu sıralaması yükleniyor..." /></div> : playerRankingsError ? <p role="alert" className="p-5 text-sm text-rose-300">{playerRankingsError}</p> : playerRankings.length ? (
+          {playerRankingsLoading ? <div className="p-5"><LoadingState label="Oyuncu sıralaması yükleniyor..." /></div> : playerRankingsError ? <p role="alert" className="p-5 text-sm text-bozok-primary">{playerRankingsError}</p> : playerRankings.length ? (
             <DataTable
               caption="Oyuncu sıralaması"
               rows={playerRankings}
@@ -1011,7 +1011,7 @@ export const PublicEventsPage: React.FC = () => {
         <LoadingState label="Etkinlikler yükleniyor..." />
       ) : error ? (
         <Card className="p-5">
-          <p role="alert" className="text-sm text-red-300">{error}</p>
+          <p role="alert" className="text-sm text-bozok-primary">{error}</p>
         </Card>
       ) : events.length === 0 ? (
         <NoPublicData
