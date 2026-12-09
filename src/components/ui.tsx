@@ -11,7 +11,7 @@ export const Button: React.FC<
     primary: 'bozok-button-primary border border-bozok-primary/70',
     secondary: 'border border-bozok-border bg-bozok-card text-bozok-text hover:border-zinc-600 hover:bg-bozok-secondary',
     ghost: 'border border-transparent text-bozok-muted hover:bg-bozok-card hover:text-bozok-text',
-    danger: 'border border-red-900/70 bg-red-950/50 text-red-200 hover:bg-red-900/60',
+    danger: 'border border-amber-700/50 bg-amber-950/30 text-amber-100 hover:border-amber-600/70 hover:bg-amber-900/40',
   };
   return (
     <button
@@ -35,7 +35,7 @@ export const Badge: React.FC<
 > = ({ tone = 'neutral', className = '', ...props }) => {
   const tones = {
     neutral: 'border-bozok-border bg-bozok-secondary text-bozok-muted',
-    red: 'border-bozok-primary/40 bg-bozok-primary/10 text-red-200',
+    red: 'border-bozok-primary/40 bg-bozok-primary/10 text-bozok-primary',
     green: 'border-emerald-800/70 bg-emerald-950/40 text-emerald-200',
     amber: 'border-amber-800/70 bg-amber-950/40 text-amber-200',
   };
@@ -154,7 +154,7 @@ export const DataTable = <T,>({
   rowKey: (row: T) => React.Key;
   caption: string;
 }) => (
-  <div className="arena-data-table-wrap overflow-x-auto rounded-2xl border border-bozok-border bg-bozok-card shadow-xl shadow-black/10">
+  <div className="arena-data-table-wrap overflow-x-auto rounded-xl border border-bozok-border bg-bozok-card shadow-lg shadow-black/15">
     <table className="arena-data-table w-full min-w-[680px] border-collapse text-left text-sm">
       <caption className="sr-only">{caption}</caption>
       <thead>
