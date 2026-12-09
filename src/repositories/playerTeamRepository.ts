@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabase';
+import type { PlayerAccountProfile } from '../types/accountProfile';
 import { isPlayerCode, type PlayerCode } from '../types/social';
 
 export interface PlayerIdentityRow {
@@ -420,4 +421,25 @@ export function getPlayerTeamErrorMessage(error: unknown): string {
   }
   if (error instanceof Error) return error.message;
   return 'İşlem tamamlanamadı. Lütfen tekrar deneyin.';
+}
+
+
+export async function saveMyPlayerProfile(profile: PlayerAccountProfile): Promise<PlayerIdentityRow> {
+  const rows = getRows(await callRpc('save_my_player_profile', {
+    p_username: profile.username,
+    p_avatar_url: profile.avatarUrl || null,
+    p_full_name: profile.fullName,
+    p_university: profile.university,
+    p_department: profile.department,
+    p_bio: profile.bio,
+    p_is_public: profile.privacy.visible,
+    p_show_real_name: profile.privacy.showRealName,
+    p_show_university: profile.privacy.showUniversity,
+    p_show_game_accounts: profile.privacy.showGameAccounts,
+    p_show_social_links: profile.privacy.showSocialLinks,
+    p_games: profile.games,
+    p_social_links: profile.socialLinks,
+  }), 'Profil kaydetme');
+  if (rows.length === 0) throw new Error('Profil kaydedildi ancak oyuncu kimliği doğrulanamadı.');
+  return mapIdentity(rows[0]);
 }
