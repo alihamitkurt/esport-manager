@@ -39,7 +39,6 @@ import {
   markNotificationRead,
   markAllNotificationsRead,
   NOTIFICATIONS_CHANGED_EVENT,
-  subscribeToMyNotifications,
   removePlayerFromTeam,
   respondToTeamInvitation,
   searchPlayerByCode,
@@ -921,26 +920,9 @@ export const NotificationsPage: React.FC = () => {
   }, [load]);
 
   useEffect(() => {
-    let active = true;
-    let stop: (() => void) | undefined;
-    const subscription = subscribeToMyNotifications(() => {
-      void load();
-      window.dispatchEvent(new Event(NOTIFICATIONS_CHANGED_EVENT));
-    });
-    if (subscription && typeof subscription.then === 'function') {
-      void subscription
-        .then((cleanup) => {
-          if (active) stop = cleanup;
-          else cleanup();
-        })
-        .catch(() => {
-          // The page remains usable with manual refresh if Realtime is unavailable.
-        });
-    }
-    return () => {
-      active = false;
-      stop?.();
-    };
+    const refresh = () => { void load(); };
+    window.addEventListener(NOTIFICATIONS_CHANGED_EVENT, refresh);
+    return () => window.removeEventListener(NOTIFICATIONS_CHANGED_EVENT, refresh);
   }, [load]);
 
   const openNotification = async (notification: TeamNotificationRow) => {
