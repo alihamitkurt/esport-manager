@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Copy } from 'lucide-react';
 import { ExternalLink, Gamepad2, Plus, Shield, Trophy, UserRound } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useEsports } from '../context/EsportsContext';
@@ -6,6 +7,7 @@ import { PlayerAccountProfile, PlayerGameAccount, PlayerSocialLink } from '../ty
 import { DEFAULT_SETTINGS } from '../services/storage';
 import { Avatar, Badge, Button, Card, EmptyState, Input, Tabs } from '../components/ui';
 import { MyTeamsPage } from './PlayerTeamPages';
+import { ensureMyPlayerIdentity } from '../repositories/playerTeamRepository';
 
 const profileTabs = [
   { id: 'general', label: 'Genel bilgiler' },
@@ -26,7 +28,22 @@ function getDisplayName(profile: PlayerAccountProfile, email: string): string {
 
 export const AccountProfilePage: React.FC = () => {
   const { authUser, playerProfile } = useEsports();
+  const [playerCode, setPlayerCode] = useState('');
+  const [playerCodeError, setPlayerCodeError] = useState('');
+  const [copyNotice, setCopyNotice] = useState('');
   const [searchParams] = useSearchParams();
+
+  useEffect(() => {
+    let active = true;
+    void ensureMyPlayerIdentity()
+      .then((identity) => {
+        if (active) setPlayerCode(identity.player_code);
+      })
+      .catch((error: unknown) => {
+        if (active) setPlayerCodeError(error instanceof Error ? error.message : 'Oyuncu kodu yüklenemedi.');
+      });
+    return () => { active = false; };
+  }, []);
   const tab = searchParams.get('tab');
   const displayName = getDisplayName(playerProfile, authUser?.email || '');
 
@@ -60,6 +77,34 @@ export const AccountProfilePage: React.FC = () => {
         <p className="mt-2 text-sm text-bozok-muted">Profil bilgilerini yalnızca sen görebilirsin. Herkese açık profil yayını henüz etkin değil.</p>
       </header>
 
+      <Card className="mb-5 p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-bozok-primary">Benzersiz oyuncu kodun</p>
+            <p className="mt-1 text-xl font-black tracking-wider text-bozok-text">{playerCode || 'Kod hazırlanıyor...'}</p>
+            <p className="mt-1 text-xs text-bozok-muted">Takım kaptanları bu kodla seni bulup takım daveti gönderebilir.</p>
+            {playerCodeError && <p role="alert" className="mt-2 text-xs text-red-300">{playerCodeError}</p>}
+            {copyNotice && <p role="status" className="mt-2 text-xs text-emerald-300">{copyNotice}</p>}
+          </div>
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={!playerCode}
+            onClick={() => {
+              void navigator.clipboard.writeText(playerCode)
+                .then(() => setCopyNotice('Oyuncu kodun kopyalandı.'))
+                .catch(() => setCopyNotice('Kopyalama başarısız; kodu seçip elle kopyalayabilirsin.'));
+            }}
+          >
+            <Copy className="h-4 w-4" /> Kodu Kopyala
+          </Button>
+        </div>
+        {!playerProfile.privacy.visible && (
+          <p className="mt-3 text-xs leading-5 text-amber-200">
+            Kodun hazır. Diğer oyuncuların seni kodla bulabilmesi için Hesap Ayarları → Gizlilik bölümünden profil görünürlüğünü açmalısın.
+          </p>
+        )}
+      </Card>
       <Card className="p-5 sm:p-7">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
           <Avatar name={displayName} src={playerProfile.avatarUrl} className="h-20 w-20 rounded-2xl text-lg" />
