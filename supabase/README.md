@@ -1,13 +1,11 @@
 # Supabase database setup
 
-This directory contains the first relational schema migrations for CAMPUS ARENA.
-They have **not** been applied to any database. Do not treat the repository's
+This directory contains the first relational schema migrations for esport-manager.
+The ordered migrations in this directory were applied to the connected Supabase project `opnxoophwpgfjvubllka` on 2026-12-09 and verified in its migration history. The local Supabase test suite has not yet been run. Do not treat the repository's
 `schema.sql` as a migration runner; the ordered files in `migrations/` are the
 proposed source of truth for a new application schema.
 
-No Supabase project, SQL Editor, Auth API, or local database was contacted while
-these files were prepared. No users, universities, games, or other seed records
-were created.
+The connected Supabase project was inspected before deployment. The migrations created the schema and policies only; no game, university, team, tournament, or demo seed records were inserted. Existing Auth users were not modified.
 
 ## Important application compatibility note
 
@@ -34,8 +32,9 @@ and staged cutover are required before the new tables become the write source.
 
 ## Migration order
 
-Apply migrations only after reviewing them against a fresh local Supabase
-instance and confirming the target project has a backup. Each file is
+For future schema changes, review them against a fresh local Supabase
+instance and confirm the target project has a backup before deployment. The
+13 migrations listed below are already applied to the connected target project. Each file is
 transaction-wrapped; most schema objects are intentionally created without
 `IF NOT EXISTS`, so unexpected pre-existing objects stop the migration.
 Function definitions use `CREATE OR REPLACE` where specified. Do not run
@@ -279,9 +278,8 @@ their assertions; `0012` tests invite response notifications, manager access,
 privacy filtering, cancellation, and re-invitation.
 
 Run the database tests only with the Supabase CLI and Docker Desktop installed
-and Docker Desktop running. The CLI and Docker are not installed in the
-environment where this setup was prepared, so the local stack and tests have
-not been run.
+and Docker Desktop running. The local stack and pgTAP tests have not yet been run; run them before the
+next schema change or production release.
 
 From the repository root in PowerShell, after installing the prerequisites:
 
