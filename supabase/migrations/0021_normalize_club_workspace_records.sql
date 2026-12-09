@@ -92,7 +92,7 @@ begin
   if v_user_id is null then
     raise exception 'An authenticated session is required' using errcode = '28000';
   end if;
-  if (auth.jwt() -> 'app_metadata' ->> 'role') <> 'admin' then
+  if (auth.jwt() -> 'app_metadata' ->> 'role') is distinct from 'admin' then
     raise exception 'Administrator access required' using errcode = '42501';
   end if;
 
@@ -161,12 +161,12 @@ begin
   if v_user_id is null then
     raise exception 'An authenticated session is required' using errcode = '28000';
   end if;
-  if (auth.jwt() -> 'app_metadata' ->> 'role') <> 'admin' then
+  if (auth.jwt() -> 'app_metadata' ->> 'role') is distinct from 'admin' then
     raise exception 'Administrator access required' using errcode = '42501';
   end if;
   if pg_catalog.jsonb_typeof(p_data) <> 'object'
     or pg_catalog.jsonb_typeof(p_data->'settings') <> 'object'
-    or pg_catalog.char_length(pg_catalog.coalesce(p_club_name, '')) not between 1 and 120 then
+    or pg_catalog.char_length(coalesce(p_club_name, '')) not between 1 and 120 then
     raise exception 'Workspace payload is invalid' using errcode = '22023';
   end if;
 
