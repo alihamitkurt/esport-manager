@@ -23,7 +23,7 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Ardından `.env.local` dosyasına Supabase proje URL'sini ve tarayıcıda kullanılabilen publishable (veya uyumluluk için anon) API anahtarını girin:
+`.env.example` dosyası bağlı Supabase projesinin URL'si ve yalnızca tarayıcıda kullanılabilen publishable anahtarla önceden yapılandırılmıştır. Kopyaladıktan sonra ek anahtar girmeniz gerekmez:
 
 ```dotenv
 VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
