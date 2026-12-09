@@ -37,7 +37,7 @@ export const ToastContainer: React.FC<{ includeUndo?: boolean }> = ({ includeUnd
       {toasts.map((toast) => {
         const styles =
           toast.type === 'error'
-            ? 'border-rose-800/80 bg-rose-950/95 text-rose-100'
+            ? 'border-bozok-primary/35 bg-bozok-primary/10 text-bozok-primary'
             : toast.type === 'info'
               ? 'border-zinc-700 bg-[#181b22]/95 text-zinc-100'
               : 'border-emerald-800/70 bg-emerald-950/95 text-emerald-100';
