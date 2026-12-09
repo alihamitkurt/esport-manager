@@ -59,7 +59,7 @@ export const CloneTournamentModal: React.FC<CloneTournamentModalProps> = ({
       <div className="w-full max-w-lg rounded-xl border border-zinc-800 bg-[#14161d] p-6 shadow-2xl">
         <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-rose-900/60 bg-rose-950/60 text-rose-400">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 text-bozok-primary">
               <Copy className="h-5 w-5" />
             </div>
             <div>
@@ -87,7 +87,7 @@ export const CloneTournamentModal: React.FC<CloneTournamentModalProps> = ({
               type="text"
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
-              className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
               required
             />
           </div>
@@ -99,7 +99,7 @@ export const CloneTournamentModal: React.FC<CloneTournamentModalProps> = ({
                 type="date"
                 value={newDate}
                 onChange={(e) => setNewDate(e.target.value)}
-                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                 required
               />
             </div>
@@ -109,7 +109,7 @@ export const CloneTournamentModal: React.FC<CloneTournamentModalProps> = ({
                 type="time"
                 value={newStartTime}
                 onChange={(e) => setNewStartTime(e.target.value)}
-                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-[#0d0f14] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
               />
             </div>
           </div>
@@ -121,7 +121,7 @@ export const CloneTournamentModal: React.FC<CloneTournamentModalProps> = ({
                 type="checkbox"
                 checked={copyParticipants}
                 onChange={(e) => setCopyParticipants(e.target.checked)}
-                className="rounded border-zinc-700 bg-zinc-900 accent-rose-700"
+                className="rounded border-zinc-700 bg-zinc-900 accent-bozok-primary"
               />
               Katılımcıları kopyala ({sourceTournament.participants.length} kişi)
             </label>
@@ -131,7 +131,7 @@ export const CloneTournamentModal: React.FC<CloneTournamentModalProps> = ({
                 checked={copyParticipants && copyTeams}
                 disabled={!copyParticipants}
                 onChange={(e) => setCopyTeams(e.target.checked)}
-                className="rounded border-zinc-700 bg-zinc-900 accent-rose-700 disabled:opacity-40"
+                className="rounded border-zinc-700 bg-zinc-900 accent-bozok-primary disabled:opacity-40"
               />
               Takım yapılarını kopyala ({sourceTournament.teams.length} takım)
             </label>
@@ -140,7 +140,7 @@ export const CloneTournamentModal: React.FC<CloneTournamentModalProps> = ({
                 type="checkbox"
                 checked={copyNotes}
                 onChange={(e) => setCopyNotes(e.target.checked)}
-                className="rounded border-zinc-700 bg-zinc-900 accent-rose-700"
+                className="rounded border-zinc-700 bg-zinc-900 accent-bozok-primary"
               />
               Genel notları ve takım notlarını kopyala
             </label>
@@ -156,7 +156,7 @@ export const CloneTournamentModal: React.FC<CloneTournamentModalProps> = ({
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-rose-800 px-4 py-2 text-sm font-medium text-white hover:bg-rose-700"
+              className="rounded-lg bg-bozok-primary text-[#11100b] px-4 py-2 text-sm font-medium text-white hover:bg-bozok-primary/10"
             >
               Kopyalayarak Oluştur
             </button>
