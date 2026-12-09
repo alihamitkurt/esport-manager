@@ -114,12 +114,8 @@ export const PublicHomePage: React.FC = () => {
               <span className="arena-kicker-line" />
               <span className="text-bozok-muted">KEŞFET</span>
             </div>
-            <h1 className="arena-display mt-8 text-[3.25rem] font-black leading-[0.98] tracking-[-0.065em] text-white sm:text-6xl lg:text-[5.6rem]">
-              TAKIMINI BUL.
-              <br />
-              <span className="arena-display-accent">OYUNUNU</span>
-              <br />
-              SAHNEYE TAŞI.
+            <h1 className="arena-display mt-8 text-[3.5rem] font-medium leading-[1.05] tracking-[-0.045em] text-white sm:text-6xl lg:text-[6.2rem]">
+              esport-manager
             </h1>
             <p className="mt-7 max-w-xl text-base leading-8 text-zinc-300 sm:text-lg">
               Oyuncuları, takımları ve turnuvaları tek yerde keşfet. Profilini oluştur, takımını kur ve üniversite e-spor topluluğunun bir parçası ol.
