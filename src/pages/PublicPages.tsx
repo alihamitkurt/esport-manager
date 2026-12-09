@@ -873,3 +873,10 @@ export const PublicAboutPage: React.FC = () => (
     </Card>
   </div>
 );
+
+export const PublicNewsPage: React.FC = () => (
+  <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <PageHeading eyebrow="Topluluk haberleri" title="Haberler ve duyurular" description="Katılımcı topluluklardan güncel haberler." />
+    <NoPublicData title="Henüz haber yayınlanmadı" description="Haber ve duyuru yönetimi henüz mevcut değil. İçerikler yayımlanmaya başladığında burada görünecek." />
+  </div>
+);
