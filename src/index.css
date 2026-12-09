@@ -1480,3 +1480,216 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+
+/* eSport Manager — restrained gold industrial/editorial identity */
+:root[data-theme="altin"] {
+  --arena-gold: #c9a44d;
+  --arena-gold-bright: #e7c66f;
+  --arena-gold-soft: #f0d995;
+  --arena-gold-deep: #98752e;
+  --arena-ink: #0b0c0e;
+  --arena-surface: #141619;
+  --arena-surface-raised: #1b1e22;
+  --arena-line: #303238;
+}
+:root[data-theme="altin"] ::selection { color: #101113; background: #e7c66f; }
+:root[data-theme="altin"] body {
+  background: #0b0c0e;
+  color: #e8e8e6;
+}
+:root[data-theme="altin"] .arena-public-app,
+:root[data-theme="altin"] .arena-admin-app {
+  background: #0b0c0e;
+}
+:root[data-theme="altin"] .arena-hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid #292b2f;
+  background: #0d0f11;
+}
+:root[data-theme="altin"] .arena-hero::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: #c9a44d;
+  content: "";
+  opacity: .8;
+}
+:root[data-theme="altin"] .arena-showcase-main {
+  background: #151719;
+}
+:root[data-theme="altin"] .arena-showcase {
+  border-color: #3b3425;
+  box-shadow: 0 26px 70px rgb(0 0 0 / 34%);
+}
+:root[data-theme="altin"] .arena-showcase-main::after {
+  border-color: rgb(201 164 77 / 17%);
+}
+:root[data-theme="altin"] .arena-site-header,
+:root[data-theme="altin"] .arena-admin-header {
+  background: rgb(11 12 14 / 96%);
+  border-color: #292b2f;
+  box-shadow: none;
+}
+:root[data-theme="altin"] .arena-site-footer {
+  background: #0d0f11;
+}
+:root[data-theme="altin"] .arena-tournament-card,
+:root[data-theme="altin"] .arena-stat-card,
+:root[data-theme="altin"] .arena-panel,
+:root[data-theme="altin"] .arena-admin-list-page .arena-entity-card,
+:root[data-theme="altin"] .arena-dashboard-stat,
+:root[data-theme="altin"] .arena-dashboard-panel,
+:root[data-theme="altin"] .arena-dashboard-onboarding,
+:root[data-theme="altin"] .arena-admin-list-page .arena-filter-bar,
+:root[data-theme="altin"] .arena-tournament-detail > div:first-child,
+:root[data-theme="altin"] .arena-bracket-workspace > header,
+:root[data-theme="altin"] .arena-fixtures-workspace > header {
+  border-color: #2c2f33;
+  background: #151719;
+  box-shadow: none;
+}
+:root[data-theme="altin"] .arena-tournament-card::before {
+  width: 3px;
+  height: 100%;
+  background: #c9a44d;
+  opacity: .75;
+}
+:root[data-theme="altin"] .arena-dashboard-hero {
+  border-color: #303238;
+  background: #141619;
+  box-shadow: none;
+}
+:root[data-theme="altin"] .arena-admin-nav-wrap {
+  border-color: #292b2f;
+  background: #101214;
+  box-shadow: none;
+}
+:root[data-theme="altin"] .arena-admin-topnav {
+  border-radius: 7px;
+}
+:root[data-theme="altin"] .arena-nav-link.is-active,
+:root[data-theme="altin"] .arena-admin-topnav.is-active,
+:root[data-theme="altin"] .arena-admin-mobile-link.is-active {
+  border-color: rgb(201 164 77 / 25%);
+  border-left-color: #c9a44d;
+  background: rgb(201 164 77 / 8%);
+  color: #e7c66f;
+  box-shadow: none;
+}
+:root[data-theme="altin"] .arena-nav-link.is-active {
+  box-shadow: inset 0 -2px #c9a44d;
+}
+:root[data-theme="altin"] .arena-cta-primary,
+:root[data-theme="altin"] .bozok-button-primary,
+:root[data-theme="altin"] .arena-dashboard-primary {
+  border: 1px solid #d8b75e;
+  border-radius: 7px;
+  background: #c9a44d;
+  color: #111214;
+  box-shadow: none;
+}
+:root[data-theme="altin"] .arena-cta-primary:hover,
+:root[data-theme="altin"] .bozok-button-primary:hover,
+:root[data-theme="altin"] .arena-dashboard-primary:hover {
+  background: #e0bd63;
+  color: #101113;
+  box-shadow: none;
+  filter: none;
+}
+:root[data-theme="altin"] .arena-cta-secondary:hover,
+:root[data-theme="altin"] .arena-admin-workspace main tbody tr:hover,
+:root[data-theme="altin"] .arena-bracket-workspace article button:hover {
+  border-color: rgb(201 164 77 / 28%);
+  background-color: rgb(201 164 77 / 5%);
+}
+:root[data-theme="altin"] .arena-kicker,
+:root[data-theme="altin"] .arena-display-accent,
+:root[data-theme="altin"] .arena-showcase-foot,
+:root[data-theme="altin"] .arena-mini-tile,
+:root[data-theme="altin"] .arena-dashboard-eyebrow,
+:root[data-theme="altin"] .arena-dashboard-section-kicker,
+:root[data-theme="altin"] .arena-dashboard-view-all {
+  color: #d8b75e;
+}
+:root[data-theme="altin"] .arena-kicker-dot,
+:root[data-theme="altin"] .arena-live-dot,
+:root[data-theme="altin"] .arena-dashboard-eyebrow > span:first-child {
+  background: #c9a44d;
+  box-shadow: none;
+}
+:root[data-theme="altin"] .arena-dashboard-eyebrow-line {
+  background: rgb(201 164 77 / 40%);
+}
+:root[data-theme="altin"] .arena-dashboard-stat-icon,
+:root[data-theme="altin"] .arena-dashboard-onboarding-icon,
+:root[data-theme="altin"] .arena-dashboard-empty > span {
+  border-color: rgb(201 164 77 / 24%);
+  background: rgb(201 164 77 / 8%);
+  color: #d8b75e;
+}
+:root[data-theme="altin"] .arena-dashboard-step:hover,
+:root[data-theme="altin"] .arena-admin-list-page .arena-entity-card:hover {
+  border-color: rgb(201 164 77 / 35%);
+  background: #181a1c;
+  box-shadow: none;
+}
+:root[data-theme="altin"] .arena-dashboard-step > span,
+:root[data-theme="altin"] .arena-dashboard-aside-note svg,
+:root[data-theme="altin"] .arena-dashboard-view-all:hover {
+  color: #e7c66f;
+}
+:root[data-theme="altin"] .arena-admin-workspace main :is(input,select,textarea),
+:root[data-theme="altin"] .arena-admin-list-page :is(input,select,textarea),
+:root[data-theme="altin"] .arena-tournament-detail :is(input,select,textarea),
+:root[data-theme="altin"] .arena-tournament-list :is(input,select,textarea) {
+  border-color: #36393e;
+  background: #0e1012;
+}
+:root[data-theme="altin"] .arena-admin-workspace main :is(input,select,textarea):focus,
+:root[data-theme="altin"] .arena-admin-list-page :is(input,select,textarea):focus,
+:root[data-theme="altin"] .arena-tournament-detail :is(input,select,textarea):focus,
+:root[data-theme="altin"] .arena-tournament-list :is(input,select,textarea):focus {
+  border-color: #b99543;
+  box-shadow: 0 0 0 2px rgb(201 164 77 / 12%);
+  outline: none;
+}
+:root[data-theme="altin"] .arena-tournament-detail > div:nth-child(2),
+:root[data-theme="altin"] .arena-tournament-list [role="tablist"] {
+  border-color: #2c2f33;
+  background: #111315;
+}
+:root[data-theme="altin"] .arena-tournament-detail > div:nth-child(2) button[aria-current="page"],
+:root[data-theme="altin"] .arena-tournament-list [role="tab"][aria-selected="true"] {
+  border-color: rgb(201 164 77 / 35%);
+  background: rgb(201 164 77 / 9%);
+  color: #e7c66f;
+}
+:root[data-theme="altin"] .arena-bracket-workspace article,
+:root[data-theme="altin"] .arena-fixtures-workspace article {
+  border-color: #303238;
+  background: #151719;
+  box-shadow: none;
+}
+:root[data-theme="altin"] .arena-fixtures-workspace table thead {
+  background: #1b1e22;
+}
+:root[data-theme="altin"] .arena-admin-workspace main thead th {
+  color: #b4b1a8;
+}
+:root[data-theme="altin"] .arena-admin-workspace main button:focus-visible,
+:root[data-theme="altin"] .arena-admin-nav:focus-visible {
+  outline: 2px solid #d8b75e;
+  outline-offset: 3px;
+}
+:root[data-theme="altin"] .arena-dashboard-hero h1,
+:root[data-theme="altin"] .arena-hero h1,
+:root[data-theme="altin"] .arena-admin-workspace main h1 {
+  letter-spacing: -.045em;
+}
+@media (max-width: 640px) {
+  :root[data-theme="altin"] .arena-hero h1 {
+    letter-spacing: -.04em;
+  }
+}
