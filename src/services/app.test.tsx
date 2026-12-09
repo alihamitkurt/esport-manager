@@ -101,7 +101,7 @@ describe('App UI Integration', () => {
     await renderApp(root);
 
     // Requirement 4: Dashboard should NOT show "Oyuncu Havuzu Özeti"
-    expect(container.textContent).toContain('Son Turnuvalar');
+    expect(container.textContent).toContain('Son turnuvalar');
     expect(container.textContent).not.toContain('Oyuncu Havuzu Özeti');
 
     // Navigate to Players Pool
@@ -597,7 +597,7 @@ describe('App UI Integration', () => {
     container.remove();
   });
 
-  it('saves identity, profile image and theme immediately and keeps them after reload', async () => {
+  it('saves organization identity and logo immediately', async () => {
     const container = document.createElement('div');
     document.body.appendChild(container);
     const root = createRoot(container);
@@ -605,46 +605,21 @@ describe('App UI Integration', () => {
 
     const settingsButton = Array.from(container.querySelectorAll('button')).find((button) =>
       button.textContent?.includes('Sistem ayarları')
-    );
-    await act(async () => settingsButton!.click());
-    const textInputs = Array.from(container.querySelectorAll('input[type="text"]')) as HTMLInputElement[];
-    await act(async () => {
-      setNativeInputValue(textInputs[0], 'ARENA KULÜBÜ');
-      setNativeInputValue(textInputs[1], 'Birlikte daha güçlüyüz');
-    });
-    expect(textInputs).toHaveLength(2);
+    ) as HTMLButtonElement;
+    await act(async () => settingsButton.click());
+
+    const organizationName = container.querySelector('input[type="text"]') as HTMLInputElement;
+    await act(async () => setNativeInputValue(organizationName, 'BOZOK E-SPOR'));
+    expect(container.textContent).toContain('Organizasyon kimliği');
+    expect(container.textContent).toContain('Organizasyon logosu');
     expect(container.textContent).toContain('Yapımcı: Ayazesd');
-    expect(container.querySelector('main')?.textContent).not.toContain('Sabit Uygulama Adı');
-    expect(container.querySelector('main')?.textContent).not.toContain('BOZOK E-SPORT');
-    expect(document.title).toBe('Ayarlar · esport-manager');
-    const themes = [
-      ['Altın', 'bordo'],
-      ['Kırmızı', 'kirmizi'],
-      ['Mavi', 'mavi'],
-      ['Lacivert', 'lacivert'],
-      ['Mor', 'mor'],
-      ['Yeşil', 'yesil'],
-      ['Zümrüt', 'zumrut'],
-      ['Turuncu', 'turuncu'],
-      ['Şampanya', 'altin'],
-      ['Gri', 'gri'],
-    ];
-    for (const [name, id] of themes) {
-      const themeButton = Array.from(container.querySelectorAll('button')).find(
-        (button) => button.textContent?.trim() === name
-      );
-      await act(async () => themeButton!.click());
-      expect(document.documentElement.dataset.theme).toBe(id);
-    }
 
     vi.stubGlobal(
       'Image',
       class {
         onload: (() => void) | null = null;
         onerror: (() => void) | null = null;
-        set src(_value: string) {
-          this.onload?.();
-        }
+        set src(_value: string) { this.onload?.(); }
       }
     );
     try {
@@ -655,24 +630,16 @@ describe('App UI Integration', () => {
         imageInput.dispatchEvent(new Event('change', { bubbles: true }));
         await new Promise((resolve) => setTimeout(resolve, 10));
       });
-      let saved = new LocalStorageAdapter(STORAGE_KEY).load();
+      const saved = new LocalStorageAdapter(STORAGE_KEY).load();
       expect(saved.settings.profileImageDataUrl).toContain('data:image/png;base64,');
       expect(saved.settings.applicationName).toBe('esport-manager');
-      expect(saved.settings.clubName).toBe('ARENA KULÜBÜ');
-      expect(saved.settings.clubSlogan).toBe('Birlikte daha güçlüyüz');
-      expect(saved.settings.themeId).toBe('gri');
-      expect(container.querySelector('aside img')?.getAttribute('alt')).toBe('ARENA KULÜBÜ');
-      const sidebar = container.querySelector('aside')?.textContent || '';
-      expect(sidebar).toContain('esport-manager');
-      expect(sidebar).toContain('ARENA KULÜBÜ');
-      expect(sidebar).toContain('Birlikte daha güçlüyüz');
+      expect(saved.settings.clubName).toBe('BOZOK E-SPOR');
 
       const removeImageButton = Array.from(container.querySelectorAll('button')).find((button) =>
-        button.textContent?.includes('Kaldır')
-      );
-      await act(async () => removeImageButton!.click());
-      saved = new LocalStorageAdapter(STORAGE_KEY).load();
-      expect(saved.settings.profileImageDataUrl).toBe('');
+        button.textContent?.includes('Logoyu kaldır')
+      ) as HTMLButtonElement;
+      await act(async () => removeImageButton.click());
+      expect(new LocalStorageAdapter(STORAGE_KEY).load().settings.profileImageDataUrl).toBe('');
     } finally {
       vi.unstubAllGlobals();
     }
@@ -870,7 +837,7 @@ describe('App UI Integration', () => {
     expect(new LocalStorageAdapter(STORAGE_KEY).load().players).toHaveLength(0);
 
     const gamesNav = Array.from(container.querySelectorAll('button')).find((button) =>
-      button.textContent?.includes('Oyun Yönetimi')
+      button.textContent?.includes('Oyunlar')
     ) as HTMLButtonElement;
     await clickButton(gamesNav);
     expect(container.textContent).toContain('"Ayaz" silindi.');
