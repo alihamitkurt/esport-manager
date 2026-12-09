@@ -120,7 +120,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-[#13151c] p-4">
         <div>
           <h3 className="flex items-center gap-2 text-base font-semibold text-zinc-100">
-            <Swords className="h-4 w-4 text-rose-400" />
+            <Swords className="h-4 w-4 text-bozok-primary" />
             Fikstür ve Sonuçlar ({tournament.matches.length} Maç)
           </h3>
           <p className="text-xs text-zinc-400">
@@ -135,7 +135,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
                 type="button"
                 onClick={() => handleGenerateRoundRobinFixtures(tournament.id, 'single')}
                 disabled={tournament.teams.length < 2}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-[#1b1e27] px-3 py-2 text-xs font-medium text-zinc-200 hover:border-rose-700 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-[#1b1e27] px-3 py-2 text-xs font-medium text-zinc-200 hover:border-bozok-primary/35 disabled:cursor-not-allowed disabled:opacity-40"
                 title="Her takım diğer takımlarla bir kez karşılaşır"
               >
                 <Calendar className="h-3.5 w-3.5" /> Tek Devreli Lig
@@ -144,7 +144,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
                 type="button"
                 onClick={() => handleGenerateRoundRobinFixtures(tournament.id, 'double')}
                 disabled={tournament.teams.length < 2}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-[#1b1e27] px-3 py-2 text-xs font-medium text-zinc-200 hover:border-rose-700 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-[#1b1e27] px-3 py-2 text-xs font-medium text-zinc-200 hover:border-bozok-primary/35 disabled:cursor-not-allowed disabled:opacity-40"
                 title="Her takım diğer takımlarla iç saha ve deplasmanda karşılaşır"
               >
                 <Calendar className="h-3.5 w-3.5" /> Çift Devreli Lig
@@ -155,7 +155,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
             type="button"
             onClick={openNewMatch}
             disabled={tournament.teams.length < 2}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-rose-800 px-3.5 py-2 text-xs font-medium text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-bozok-primary text-[#11100b] px-3.5 py-2 text-xs font-medium text-white hover:bg-bozok-primary/10 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Plus className="h-3.5 w-3.5" />
             Maç Ekle
@@ -195,7 +195,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
                       {match.roundLabel && (
-                        <span className="rounded bg-zinc-900 px-2 py-0.5 font-medium text-rose-300">
+                        <span className="rounded bg-zinc-900 px-2 py-0.5 font-medium text-bozok-primary">
                           {match.roundLabel}
                         </span>
                       )}
@@ -259,7 +259,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
                     <button
                       type="button"
                       onClick={() => setDeletingMatch(match)}
-                      className="rounded-lg p-1.5 text-zinc-400 hover:bg-rose-950/60 hover:text-rose-400"
+                      className="rounded-lg p-1.5 text-zinc-400 hover:bg-bozok-primary/10 hover:text-bozok-primary"
                       title="Maçı Sil"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -276,7 +276,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
       <section className="rounded-xl border border-zinc-800 bg-[#13151c] p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h4 className="flex items-center gap-2 text-sm font-semibold text-zinc-200">
-            <Trophy className="h-4 w-4 text-rose-400" />
+            <Trophy className="h-4 w-4 text-bozok-primary" />
             Puan Tablosu ve Sıralama
           </h4>
           <span className="text-[11px] text-zinc-500">
@@ -316,13 +316,13 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
                     <td className="px-2 py-2.5 text-center text-zinc-300">{row.played}</td>
                     <td className="px-2 py-2.5 text-center text-emerald-400">{row.wins}</td>
                     <td className="px-2 py-2.5 text-center text-zinc-400">{row.draws}</td>
-                    <td className="px-2 py-2.5 text-center text-rose-400">{row.losses}</td>
+                    <td className="px-2 py-2.5 text-center text-bozok-primary">{row.losses}</td>
                     <td className="px-2 py-2.5 text-center text-zinc-300">{row.scoreFor}</td>
                     <td className="px-2 py-2.5 text-center text-zinc-300">{row.scoreAgainst}</td>
                     <td className="px-2 py-2.5 text-center font-mono text-zinc-300">
                       {row.scoreDiff > 0 ? `+${row.scoreDiff}` : row.scoreDiff}
                     </td>
-                    <td className="py-2.5 pl-2 text-right font-mono text-sm font-bold text-rose-300">
+                    <td className="py-2.5 pl-2 text-right font-mono text-sm font-bold text-bozok-primary">
                       {row.points}
                     </td>
                   </tr>
@@ -356,7 +356,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
 
             <form onSubmit={handleSubmit} className="mt-4 space-y-4">
               {formError && (
-                <div className="rounded-lg border border-rose-800 bg-rose-950/60 px-3 py-2 text-xs text-rose-200">
+                <div className="rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 px-3 py-2 text-xs text-bozok-primary">
                   {formError}
                 </div>
               )}
@@ -371,7 +371,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
                     value={roundLabel}
                     onChange={(e) => setRoundLabel(e.target.value)}
                     placeholder="Örn: 1. Tur, Yarı Final"
-                    className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                   />
                 </div>
                 <div>
@@ -381,7 +381,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value as MatchStatus)}
-                    className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                   >
                     <option value="scheduled">Planlandı</option>
                     <option value="live">Devam Ediyor</option>
@@ -399,7 +399,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
                   <select
                     value={teamAId}
                     onChange={(e) => setTeamAId(e.target.value)}
-                    className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                   >
                     {tournament.teams.map((tm) => (
                       <option key={tm.id} value={tm.id}>
@@ -416,7 +416,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
                   <select
                     value={teamBId}
                     onChange={(e) => setTeamBId(e.target.value)}
-                    className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                   >
                     {tournament.teams.map((tm) => (
                       <option key={tm.id} value={tm.id}>
@@ -438,7 +438,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
                     value={scoreA}
                     onChange={(e) => setScoreA(e.target.value)}
                     placeholder="-"
-                    className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                   />
                 </div>
                 <div>
@@ -451,7 +451,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
                     value={scoreB}
                     onChange={(e) => setScoreB(e.target.value)}
                     placeholder="-"
-                    className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                   />
                 </div>
                 <div>
@@ -462,7 +462,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
                     type="date"
                     value={matchDate}
                     onChange={(e) => setMatchDate(e.target.value)}
-                    className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-2 text-xs text-zinc-100 focus:border-rose-700 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-2 text-xs text-zinc-100 focus:border-bozok-primary focus:outline-none"
                   />
                 </div>
                 <div>
@@ -473,7 +473,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
                     type="time"
                     value={matchTime}
                     onChange={(e) => setMatchTime(e.target.value)}
-                    className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-2 text-xs text-zinc-100 focus:border-rose-700 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-2 text-xs text-zinc-100 focus:border-bozok-primary focus:outline-none"
                   />
                 </div>
               </div>
@@ -487,7 +487,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Harita, BO3 bilgisi vb."
-                  className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                 />
               </div>
 
@@ -501,7 +501,7 @@ export const TournamentFixturesTab: React.FC<TournamentFixturesTabProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-rose-800 px-4 py-2 text-xs font-medium text-white hover:bg-rose-700"
+                  className="rounded-lg bg-bozok-primary text-[#11100b] px-4 py-2 text-xs font-medium text-white hover:bg-bozok-primary/10"
                 >
                   {editingMatch ? 'Güncelle' : 'Maçı Ekle'}
                 </button>
