@@ -34,6 +34,13 @@ by the existing workspace. University Admin grants affect only the selected
 university membership. The function keeps the service-role key on the server
 and refuses to revoke a Super Admin role.
 
+The `manage-events` Edge Function is also deployed with JWT verification
+enabled. It allows Platform Admin and Super Admin accounts to list, create,
+update, and archive events. It validates event dates, capacity, visibility,
+status, and registration URLs on the server, and writes an audit-log entry for
+each successful mutation. Event management uses the existing `events` table;
+no schema migration or demo event data is required.
+
 The React application also continues to read the player account profile from
 `auth.users.user_metadata.player_profile`; these migrations do not backfill or
 redirect that flow. Normalized tables are not a drop-in replacement for the
