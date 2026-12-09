@@ -173,7 +173,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
       <div className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-xl border border-zinc-800 bg-[#14161d] p-6 shadow-2xl">
         <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-rose-900/60 bg-rose-950/60 text-rose-400">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 text-bozok-primary">
               <User className="h-5 w-5" />
             </div>
             <div>
@@ -196,7 +196,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-6">
           {error && (
-            <div className="rounded-lg border border-rose-800 bg-rose-950/60 px-3.5 py-2.5 text-sm text-rose-200">
+            <div className="rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 px-3.5 py-2.5 text-sm text-bozok-primary">
               {error}
             </div>
           )}
@@ -209,14 +209,14 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <label className="mb-1 block text-xs font-medium text-zinc-300">
-                  Oyuncu Adı / Nickname <span className="text-rose-400">*</span>
+                  Oyuncu Adı / Nickname <span className="text-bozok-primary">*</span>
                 </label>
                 <input
                   type="text"
                   value={nickname}
                   onChange={(e) => setNickname(e.target.value)}
                   placeholder="Örn: ShadowTR"
-                  className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
                   required
                 />
               </div>
@@ -230,7 +230,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
                   value={realName}
                   onChange={(e) => setRealName(e.target.value)}
                   placeholder="Ad Soyad"
-                  className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
                 />
               </div>
 
@@ -243,7 +243,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
                   value={discord}
                   onChange={(e) => setDiscord(e.target.value)}
                   placeholder="Örn: shadow#0001 veya shadowtr"
-                  className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
                 />
               </div>
 
@@ -254,7 +254,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as PlayerStatus)}
-                  className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                 >
                   <option value="active">Aktif</option>
                   <option value="passive">Pasif</option>
@@ -271,7 +271,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
                 value={generalNotes}
                 onChange={(e) => setGeneralNotes(e.target.value)}
                 placeholder="Oyuncu hakkında genel kulüp notları, uygunluk saatleri vb."
-                className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
               />
             </div>
           </section>
@@ -281,7 +281,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="flex items-center gap-2 text-sm font-semibold tracking-wide text-zinc-200 uppercase">
-                  <Gamepad2 className="h-4 w-4 text-rose-400" />
+                  <Gamepad2 className="h-4 w-4 text-bozok-primary" />
                   Oyun Profilleri ({gameProfiles.length})
                 </h3>
                 <p className="text-xs text-zinc-500">
@@ -292,7 +292,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
                 type="button"
                 onClick={addEmptyGameProfile}
                 disabled={games.length === 0}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-rose-800/70 bg-rose-950/60 px-3 py-1.5 text-xs font-medium text-rose-200 hover:bg-rose-900/70 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-bozok-primary/35 bg-bozok-primary/10 px-3 py-1.5 text-xs font-medium text-bozok-primary hover:bg-bozok-primary/10 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Oyun Profili Ekle
@@ -330,7 +330,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
                       <button
                         type="button"
                         onClick={() => removeGameProfile(gp.localKey)}
-                        className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs text-rose-400 hover:bg-rose-950/50"
+                        className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs text-bozok-primary hover:bg-bozok-primary/10"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         Kaldır
@@ -340,7 +340,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                       <div>
                         <label className="mb-1 block text-xs font-medium text-zinc-400">
-                          Oyun <span className="text-rose-400">*</span>
+                          Oyun <span className="text-bozok-primary">*</span>
                         </label>
                         <select
                           value={gp.gameId}
@@ -351,7 +351,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
                               gameNameSnapshot: g ? g.name : gp.gameNameSnapshot,
                             });
                           }}
-                          className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-2 text-sm text-zinc-100 focus:border-rose-700 focus:outline-none"
+                          className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-2 text-sm text-zinc-100 focus:border-bozok-primary focus:outline-none"
                         >
                           {!selectedGame && gp.gameId && (
                             <option value={gp.gameId}>
@@ -377,7 +377,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
                             updateGameProfile(gp.localKey, { inGameName: e.target.value })
                           }
                           placeholder="Örn: Shadow#TR1"
-                          className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                          className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
                         />
                       </div>
 
@@ -393,7 +393,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
                             updateGameProfile(gp.localKey, { rank: e.target.value })
                           }
                           placeholder="Örn: Yücelik"
-                          className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                          className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
                         />
                         {selectedGame && selectedGame.ranks.length > 0 && (
                           <datalist id={rankDatalistId}>
@@ -416,7 +416,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
                             updateGameProfile(gp.localKey, { primaryRole: e.target.value })
                           }
                           placeholder="Örn: Duelist"
-                          className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                          className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
                         />
                         {selectedGame && selectedGame.roles.length > 0 && (
                           <datalist id={roleDatalistId}>
@@ -439,7 +439,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
                             updateGameProfile(gp.localKey, { secondaryRole: e.target.value })
                           }
                           placeholder="Örn: Initiator"
-                          className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                          className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
                         />
                       </div>
 
@@ -454,7 +454,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
                             updateGameProfile(gp.localKey, { customScore: e.target.value })
                           }
                           placeholder="Örn: 8.5"
-                          className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                          className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
                         />
                       </div>
                     </div>
@@ -470,7 +470,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
                           updateGameProfile(gp.localKey, { notes: e.target.value })
                         }
                         placeholder="Ajan havuzu, harita bilgisi, IGL tecrübesi vb."
-                        className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                        className="w-full rounded-lg border border-zinc-700 bg-[#0b0d12] px-2.5 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
                       />
                     </div>
                   </div>
@@ -484,7 +484,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="flex items-center gap-2 text-sm font-semibold tracking-wide text-zinc-200 uppercase">
-                  <Tag className="h-4 w-4 text-rose-400" />
+                  <Tag className="h-4 w-4 text-bozok-primary" />
                   Özel Bilgi Kutuları ({customFields.length})
                 </h3>
                 <p className="text-xs text-zinc-500">
@@ -494,7 +494,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
               <button
                 type="button"
                 onClick={addEmptyCustomField}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-rose-800 hover:bg-rose-950/50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-bozok-primary/35 hover:bg-bozok-primary/10"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Özel Kutu Ekle
@@ -523,7 +523,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
                           updateCustomField(cf.localKey, { title: e.target.value })
                         }
                         placeholder="Örn: Optimi ID"
-                        className="w-full rounded-md border border-zinc-700 bg-[#0b0d12] px-2.5 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                        className="w-full rounded-md border border-zinc-700 bg-[#0b0d12] px-2.5 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
                       />
                     </div>
                     <div className="sm:col-span-4">
@@ -537,7 +537,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
                           updateCustomField(cf.localKey, { value: e.target.value })
                         }
                         placeholder="Örn: OPT-123456"
-                        className="w-full rounded-md border border-zinc-700 bg-[#0b0d12] px-2.5 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                        className="w-full rounded-md border border-zinc-700 bg-[#0b0d12] px-2.5 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
                       />
                     </div>
                     <div className="sm:col-span-4">
@@ -551,14 +551,14 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
                           updateCustomField(cf.localKey, { note: e.target.value })
                         }
                         placeholder="Turnuva hesabı vb."
-                        className="w-full rounded-md border border-zinc-700 bg-[#0b0d12] px-2.5 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-700 focus:outline-none"
+                        className="w-full rounded-md border border-zinc-700 bg-[#0b0d12] px-2.5 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-bozok-primary focus:outline-none"
                       />
                     </div>
                     <div className="flex items-end justify-end sm:col-span-1">
                       <button
                         type="button"
                         onClick={() => removeCustomField(cf.localKey)}
-                        className="rounded-md p-2 text-rose-400 hover:bg-rose-950/60"
+                        className="rounded-md p-2 text-bozok-primary hover:bg-bozok-primary/10"
                         title="Kutuyu Sil"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -580,7 +580,7 @@ export const PlayerFormModal: React.FC<PlayerFormModalProps> = ({
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-rose-800 px-4 py-2 text-sm font-medium text-white hover:bg-rose-700"
+              className="rounded-lg bg-bozok-primary text-[#11100b] px-4 py-2 text-sm font-medium text-white hover:bg-bozok-primary/10"
             >
               {editingPlayer ? 'Oyuncuyu Güncelle' : 'Oyuncuyu Kaydet'}
             </button>
