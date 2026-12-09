@@ -38,6 +38,18 @@ export interface TeamGame {
   name: string;
 }
 
+export interface MyTournamentRow {
+  tournament_id: string;
+  tournament_name: string;
+  game_name: string;
+  starts_at: string | null;
+  tournament_status: string;
+  entry_type: 'individual' | 'team';
+  participation_status: 'pending' | 'approved' | 'rejected' | 'withdrawn' | 'disqualified';
+  team_name: string | null;
+  applied_at: string;
+}
+
 export interface PlayerSearchRow {
   player_code: PlayerCode;
   username: string | null;
@@ -442,4 +454,30 @@ export async function saveMyPlayerProfile(profile: PlayerAccountProfile): Promis
   }), 'Profil kaydetme');
   if (rows.length === 0) throw new Error('Profil kaydedildi ancak oyuncu kimliği doğrulanamadı.');
   return mapIdentity(rows[0]);
+}
+
+
+export async function listMyTournaments(): Promise<MyTournamentRow[]> {
+  const rows = getRows(await callRpc('list_my_tournaments'), 'Turnuva geçmişi');
+  return rows.map((row) => {
+    const entryType = getString(row, 'entry_type');
+    const participationStatus = getString(row, 'participation_status');
+    if (
+      (entryType !== 'individual' && entryType !== 'team') ||
+      !['pending', 'approved', 'rejected', 'withdrawn', 'disqualified'].includes(participationStatus)
+    ) {
+      throw new Error('Supabase turnuva geçmişi yanıtı geçersiz.');
+    }
+    return {
+      tournament_id: getString(row, 'tournament_id'),
+      tournament_name: getString(row, 'tournament_name'),
+      game_name: getString(row, 'game_name'),
+      starts_at: getNullableString(row, 'starts_at'),
+      tournament_status: getString(row, 'tournament_status'),
+      entry_type: entryType,
+      participation_status: participationStatus as MyTournamentRow['participation_status'],
+      team_name: getNullableString(row, 'team_name'),
+      applied_at: getString(row, 'applied_at'),
+    };
+  });
 }
