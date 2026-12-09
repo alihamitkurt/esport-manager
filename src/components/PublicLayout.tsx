@@ -23,7 +23,7 @@ export const PublicLayout: React.FC = () => {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <div className="min-h-screen bg-bozok-bg text-bozok-text">
+    <div className="arena-public-app min-h-screen bg-bozok-bg text-bozok-text">
       <header className="arena-site-header sticky top-0 z-40 border-b border-bozok-border/70 bg-bozok-bg/90 backdrop-blur-2xl">
         <div className="mx-auto flex h-[5rem] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
           <BrandLockup />
