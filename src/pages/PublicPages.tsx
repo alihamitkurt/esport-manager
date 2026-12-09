@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Gamepad2, Heart, MessageCircle, Search, Send, Shield, Trash2, Trophy, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, BarChart3, Gamepad2, Heart, MessageCircle, Search, Send, Shield, Trash2, Trophy, Users } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { useEsports } from '../context/EsportsContext';
 import { isSupabaseConfigured } from '../lib/supabase';
@@ -13,7 +13,7 @@ import { PLATFORM_BRAND } from '../constants/brand';
 import { ensureMyPlayerIdentity } from '../repositories/playerTeamRepository';
 import { createCommunityComment, createCommunityPost, deleteCommunityPost, listCommunityPosts, toggleCommunityReaction, type CommunityPost } from '../repositories/communityRepository';
 import { listPublicEvents, type PublicEvent } from '../repositories/publicEventRepository';
-import { getPublicPlayerProfile, listPublicPlayerProfiles, type PublicProfile, type PublicProfileListItem } from '../repositories/publicProfileRepository';
+import { getPublicPlayerCareer, getPublicPlayerProfile, listPublicPlayerProfiles, type PublicPlayerCareer, type PublicProfile, type PublicProfileListItem } from '../repositories/publicProfileRepository';
 import {
   isPublicTournamentDetail,
   isPublicTournamentListItem,
@@ -205,8 +205,20 @@ export const PublicPlayerDetailPage: React.FC = () => {
   const { db } = useEsports();
   const legacyPlayer = db.players.find((item) => item.id === id && item.status === 'active');
   const [profile, setProfile] = useState<PublicProfile | null>(null);
+  const [career, setCareer] = useState<PublicPlayerCareer | null>(null);
+  const [careerLoading, setCareerLoading] = useState(!legacyPlayer);
   const [loading, setLoading] = useState(!legacyPlayer);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (legacyPlayer) return;
+    let active = true;
+    void getPublicPlayerCareer(id)
+      .then((item) => { if (active) setCareer(item); })
+      .catch(() => { if (active) setCareer(null); })
+      .finally(() => { if (active) setCareerLoading(false); });
+    return () => { active = false; };
+  }, [id, legacyPlayer]);
 
   useEffect(() => {
     if (legacyPlayer) return;
@@ -286,6 +298,27 @@ export const PublicPlayerDetailPage: React.FC = () => {
           </div>
         </div>
         {profile!.bio && <p className="mt-6 border-t border-bozok-border pt-5 text-sm leading-7 text-bozok-muted">{profile!.bio}</p>}
+        <section className="mt-7 border-t border-bozok-border pt-6">
+          <div className="mb-4 flex items-center gap-2"><BarChart3 className="h-5 w-5 text-bozok-primary" /><h2 className="text-lg font-bold text-bozok-text">Oyuncu kariyeri</h2></div>
+          {careerLoading ? <p className="text-sm text-bozok-muted">Kariyer istatistikleri yükleniyor...</p> : career ? (
+            <>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {[
+                  ['Maç', career.matches_played],
+                  ['Galibiyet', career.wins],
+                  ['Mağlubiyet', career.losses],
+                  ['Turnuva', career.tournaments_played],
+                ].map(([label, value]) => <div key={label} className="rounded-xl border border-bozok-border bg-bozok-secondary p-4"><p className="text-xs text-bozok-muted">{label}</p><p className="mt-1 text-2xl font-black text-bozok-text">{value}</p></div>)}
+              </div>
+              <div className="mt-3 rounded-xl border border-bozok-border bg-bozok-secondary p-4">
+                <div className="flex items-center justify-between gap-3 text-sm"><span className="text-bozok-muted">Galibiyet oranı</span><strong className="text-bozok-primary">%{career.win_rate.toLocaleString('tr-TR')}</strong></div>
+                <div className="mt-2 h-2 overflow-hidden rounded-full bg-bozok-bg"><div className="h-full rounded-full bg-bozok-primary transition-all" style={{ width: `${Math.min(100, Math.max(0, career.win_rate))}%` }} /></div>
+              </div>
+              {career.achievements.length > 0 && <div className="mt-5"><h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-bozok-text"><Award className="h-4 w-4 text-bozok-primary" /> Kazanılan başarılar</h3><div className="grid gap-2 sm:grid-cols-2">{career.achievements.map((achievement) => <div key={achievement.id} className="rounded-xl border border-bozok-primary/20 bg-bozok-primary/5 p-3"><p className="text-sm font-bold text-bozok-text">{achievement.title}</p><p className="mt-1 text-xs leading-5 text-bozok-muted">{achievement.description}</p></div>)}</div></div>}
+              {career.matches_played === 0 && <p className="mt-3 text-xs text-bozok-muted">Henüz tamamlanmış ve onaylanmış bireysel turnuva maçı bulunmuyor.</p>}
+            </>
+          ) : <p className="text-sm text-bozok-muted">Kariyer istatistikleri şu anda görüntülenemiyor.</p>}
+        </section>
         {profile!.game_accounts.length > 0 && (
           <section className="mt-7">
             <h2 className="mb-3 text-lg font-bold text-bozok-text">Oyun hesapları</h2>
