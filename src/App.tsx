@@ -387,7 +387,7 @@ export function App({
   storageAdapter?: StorageAdapter;
 } = {}) {
   return (
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <BrowserRouter>
       <EsportsProvider adapter={storageAdapter} initialAuthUser={initialAuthUser}>
         <AppRoutes />
       </EsportsProvider>
