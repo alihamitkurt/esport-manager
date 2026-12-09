@@ -639,3 +639,88 @@ body {
   .arena-admin-main table { display: block; overflow-x: auto; white-space: nowrap; }
   .arena-admin-main thead th,.arena-admin-main tbody td { padding: 11px 12px; }
 }
+
+
+/* Homepage refresh: clearer editorial rhythm, lighter type and distinctive content blocks. */
+.arena-brand-initial {
+  display: inline-block;
+  color: #e5c66f;
+  font-size: 1.24em;
+  font-weight: 600;
+  line-height: .82;
+  text-shadow: 0 0 32px rgb(214 182 95 / 22%);
+}
+.arena-content { position: relative; }
+.arena-content > section { position: relative; }
+.arena-content h2 { font-weight: 600 !important; }
+.arena-content h3 { font-weight: 600 !important; }
+.arena-content p { font-weight: 400; }
+.arena-section-stats {
+  padding: 26px 28px 30px;
+  border: 1px solid rgb(255 255 255 / 7%);
+  border-radius: 22px;
+  background: linear-gradient(115deg, rgb(255 255 255 / 3%), rgb(255 255 255 / 1%));
+}
+.arena-section-stats > div:first-child { margin-bottom: 22px !important; }
+.arena-section-stats > div:last-child > * {
+  border: 0 !important;
+  border-left: 1px solid rgb(214 182 95 / 24%) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 8px 18px !important;
+}
+.arena-section-stats > div:last-child > *:first-child { border-left: 0 !important; }
+.arena-section-stats > div:last-child > * > div:first-child { font-size: 12px; color: #a6a8ae; }
+.arena-section-stats > div:last-child > * > div:last-child { font-size: 2.1rem; font-weight: 500; color: #f0d88f; }
+.arena-section-featured { padding-top: 4px; }
+.arena-section-featured .arena-tournament-card {
+  min-height: 230px;
+  padding: 25px;
+  border-radius: 5px 18px 18px 18px;
+  background:
+    radial-gradient(circle at 100% 0%, rgb(214 182 95 / 10%), transparent 45%),
+    linear-gradient(145deg, #1a1c21, #101115 78%);
+}
+.arena-section-featured .arena-tournament-card h3 { font-size: 1.35rem; font-weight: 600; }
+.arena-section-community {
+  padding: 34px;
+  border: 1px solid rgb(255 255 255 / 7%);
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgb(91 198 194 / 4%), transparent 45%, rgb(139 131 217 / 4%));
+}
+.arena-section-community > div { min-width: 0; }
+.arena-section-community a[class*="rounded-xl"] {
+  border-radius: 13px;
+  background: rgb(255 255 255 / 2%);
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.arena-section-community a[class*="rounded-xl"]:hover {
+  background: rgb(214 182 95 / 6%);
+  transform: translateY(-2px);
+}
+.arena-section-updates > * {
+  border-radius: 22px !important;
+  border-color: rgb(255 255 255 / 8%) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(214 182 95 / 7%), transparent 45%),
+    linear-gradient(145deg, #191b20, #101115) !important;
+  padding: 30px !important;
+}
+.arena-section-updates article {
+  border-radius: 12px;
+  background: rgb(255 255 255 / 3%);
+}
+.arena-section-join {
+  border-radius: 8px 28px 8px 28px !important;
+  border-color: rgb(214 182 95 / 25%) !important;
+  background:
+    radial-gradient(ellipse at 88% 50%, rgb(214 182 95 / 13%), transparent 42%),
+    linear-gradient(105deg, #191a1e, #101115 68%) !important;
+}
+@media (max-width: 767px) {
+  .arena-section-stats,.arena-section-community { padding: 20px; }
+  .arena-section-stats > div:last-child > * { border-left: 0 !important; border-top: 1px solid rgb(214 182 95 / 18%) !important; padding: 14px 4px !important; }
+  .arena-section-stats > div:last-child > *:nth-child(-n+2) { border-top: 0 !important; }
+  .arena-section-updates > * { padding: 22px !important; }
+}
