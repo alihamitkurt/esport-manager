@@ -37,6 +37,8 @@ export async function createLegacyWorkspace(
   });
   if (error) throw error;
 
+  await syncLegacyTournamentProjection(database);
+
   const created = await loadLegacyWorkspace(userId);
   if (!created) throw new Error('Kulüp çalışma alanı kaydedildi ancak geri okunamadı.');
   return created;
@@ -51,4 +53,18 @@ export async function saveLegacyWorkspace(
     p_data: database,
   });
   if (error) throw error;
+
+  await syncLegacyTournamentProjection(database);
+}
+
+async function syncLegacyTournamentProjection(database: EsportsDatabase): Promise<void> {
+  const { error } = await getSupabaseClient().rpc('sync_my_legacy_tournaments', {
+    p_tournaments: database.tournaments,
+  });
+  if (error) {
+    const detail = typeof error.message === 'string' ? error.message : 'Bilinmeyen hata';
+    throw new Error(
+      `Çalışma alanı kaydedildi ancak herkese açık turnuva verileri eşitlenemedi: ${detail}`
+    );
+  }
 }
