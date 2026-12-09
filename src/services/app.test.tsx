@@ -632,7 +632,7 @@ describe('App UI Integration', () => {
       });
       const saved = new LocalStorageAdapter(STORAGE_KEY).load();
       expect(saved.settings.profileImageDataUrl).toContain('data:image/png;base64,');
-      expect(saved.settings.applicationName).toBe('esport-manager');
+      expect(saved.settings.applicationName).toBe('eSport Manager');
       expect(saved.settings.clubName).toBe('BOZOK E-SPOR');
 
       const removeImageButton = Array.from(container.querySelectorAll('button')).find((button) =>
