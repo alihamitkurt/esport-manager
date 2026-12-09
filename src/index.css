@@ -1538,12 +1538,12 @@ body {
 
 
 /* Gold primary actions keep readable dark text even when legacy utility classes remain. */
-.arena-public-app button.bg-bozok-primary,
-.arena-admin-app button.bg-bozok-primary {
+.arena-public-app :is(button, a).bg-bozok-primary,
+.arena-admin-app :is(button, a).bg-bozok-primary {
   color: #11100b;
 }
-.arena-public-app button.bg-bozok-primary:hover,
-.arena-admin-app button.bg-bozok-primary:hover {
+.arena-public-app :is(button, a).bg-bozok-primary:hover,
+.arena-admin-app :is(button, a).bg-bozok-primary:hover {
   background-color: var(--bozok-primary-hover);
   color: #11100b;
 }
